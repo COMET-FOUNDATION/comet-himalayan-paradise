@@ -1,3 +1,5 @@
+import { readLimitedBody } from "@/lib/readLimitedBody";
+import { saveEnquiryBody } from "@/lib/forwardEnquiry";
 import { campActivityCatalog } from "@/data/campActivities";
 
 export const runtime = "nodejs";
@@ -78,14 +80,17 @@ export async function POST(request: Request) {
   const contentLength = Number(request.headers.get("content-length") ?? 0);
   if (contentLength > 64_000) return Response.json({ message: "The booking request is too large." }, { status: 413 });
 
+  const raw = await readLimitedBody(request, 64_000);
+  if (raw === null) return Response.json({ message: "Submission too large." }, { status: 413 });
   let body: unknown;
-  try { body = await request.json(); } catch { return Response.json({ message: "The booking request could not be read." }, { status: 400 }); }
+  try { body = JSON.parse(raw); } catch { return Response.json({ message: "The booking request could not be read." }, { status: 400 }); }
   const validationError = validateBooking(body);
   if (validationError) return Response.json({ message: validationError }, { status: 400 });
 
   const backendUrl = process.env.CHP_BOOKING_API_URL;
   const bookingKey = process.env.CHP_BOOKING_API_KEY;
-  if (!backendUrl || !bookingKey) return Response.json({ message: "Camp booking is not configured yet. Please contact CHP directly to request a booking." }, { status: 503 });
+  const saved = await saveEnquiryBody(raw, "camp-bookings");
+  if (!saved.ok || !backendUrl || !bookingKey) return saved;
 
   let endpoint: URL;
   try {

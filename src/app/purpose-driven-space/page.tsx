@@ -1,5 +1,7 @@
 "use client";
 
+import { useEnquiry } from "@/lib/useEnquiry";
+
 import { FormEvent, useState } from "react";
 import Link from "next/link";
 import { DonationQRCode } from "@/components/social-impact/DonationQRCode";
@@ -171,11 +173,13 @@ function PdfBulletList({ items }: { items: string[] }) {
 }
 
 export default function CometGausevaPage() {
-  const [submitted, setSubmitted] = useState(false);
+  const { submit, loading, error } = useEnquiry("gauseva");
+  const [whatsappUrl, setWhatsappUrl] = useState("");
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
+    setWhatsappUrl("");
     const data = new FormData(event.currentTarget);
     const name = String(data.get("name") || "").trim();
     const email = String(data.get("email") || "").trim();
@@ -195,14 +199,12 @@ export default function CometGausevaPage() {
       message || "No additional message.",
     ].join("\n");
 
-    setSubmitted(true);
+    if (!await submit({ name, email, phone, interest, message })) return;
 
-    window.open(
+    setWhatsappUrl(
       `https://wa.me/${GAUSEVA_WHATSAPP}?text=${encodeURIComponent(
         whatsappMessage,
       )}`,
-      "_blank",
-      "noopener,noreferrer",
     );
   }
 
@@ -559,20 +561,20 @@ export default function CometGausevaPage() {
 
                   <div className="flex flex-col gap-4 pt-2 sm:flex-row sm:items-center sm:justify-between">
                     <p className="max-w-md text-xs leading-5 text-slate-500">
-                      Your enquiry opens in WhatsApp with the information you
-                      enter.
+                      After submitting, you can also send these details on WhatsApp.
                     </p>
+                    {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
                     <button
-                      type="submit"
+                      type="submit" disabled={loading}
                       className="inline-flex items-center justify-center gap-3 rounded-full bg-green-900 px-7 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-green-800"
                     >
                       Send enquiry <ArrowRight className="h-4 w-4" />
                     </button>
                   </div>
 
-                  {submitted && (
+                  {whatsappUrl && (
                     <p className="rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-900">
-                      Your WhatsApp enquiry has been prepared.
+                      Enquiry saved. <a className="underline" href={whatsappUrl} target="_blank" rel="noopener noreferrer">Continue on WhatsApp</a>
                     </p>
                   )}
                 </form>
