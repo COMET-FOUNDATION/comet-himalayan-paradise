@@ -1,5 +1,7 @@
 "use client";
 
+import { useEnquiry } from "@/lib/useEnquiry";
+
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -265,6 +267,7 @@ const whyJoin = [
 ];
 
 export default function GrowthPartnerPage() {
+  const { submit, loading, error } = useEnquiry("growth-partner");
   const [formSubmitted, setFormSubmitted] = useState(false);
 
   const [formData, setFormData] = useState({
@@ -276,9 +279,9 @@ export default function GrowthPartnerPage() {
     message: "",
   });
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setFormSubmitted(true);
+    if (await submit(formData)) setFormSubmitted(true);
   };
 
   return (
@@ -947,8 +950,9 @@ export default function GrowthPartnerPage() {
                     />
                   </Field>
 
+                  {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
                   <button
-                    type="submit"
+                    type="submit" disabled={loading}
                     className="group mt-6 flex w-full items-center justify-center gap-3 rounded-2xl bg-[#f3c96b] px-6 py-4 text-sm font-bold text-slate-900 transition hover:bg-[#ffe09a]"
                   >
                     <Send className="h-4 w-4" />

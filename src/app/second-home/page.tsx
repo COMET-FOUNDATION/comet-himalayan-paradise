@@ -1,5 +1,7 @@
 "use client";
 
+import { useEnquiry } from "@/lib/useEnquiry";
+
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -127,6 +129,7 @@ const testimonials = [
 ];
 
 export default function SecondHomePage() {
+    const { submit, loading, error } = useEnquiry("second-home");
     const [formSubmitted, setFormSubmitted] = useState(false);
     const [formData, setFormData] = useState({
         name: "",
@@ -138,9 +141,9 @@ export default function SecondHomePage() {
         message: "",
     });
 
-    const handleSubmit = (e: React.FormEvent) => {
+    const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        setFormSubmitted(true);
+        if (await submit(formData)) setFormSubmitted(true);
     };
 
     return (
@@ -395,7 +398,8 @@ export default function SecondHomePage() {
                             <label className="block text-xs font-semibold uppercase text-slate-500 mb-1.5">Additional Notes</label>
                             <textarea rows={3} placeholder="Any special requirements, dietary needs, or preferences..." value={formData.message} onChange={(e) => setFormData({ ...formData, message: e.target.value })} className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-slate-800 text-sm focus:outline-none focus:border-emerald-500" />
                         </div>
-                        <button type="submit" className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-xl transition-colors flex items-center justify-center gap-2">
+                        {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
+                        <button type="submit" disabled={loading} className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-xl transition-colors flex items-center justify-center gap-2">
                             <Send className="w-4 h-4" /> Submit Stay Request
                         </button>
                     </form>

@@ -1,5 +1,7 @@
 "use client";
 
+import { useEnquiry } from "@/lib/useEnquiry";
+
 import { useState } from "react";
 import type { ReactNode } from "react";
 import Image from "next/image";
@@ -110,6 +112,7 @@ const investmentModes: InvestmentMode[] = [
    ──────────────────────────────────────────────────────────────── */
 
 export default function BusinessInvestmentPage() {
+  const { submit, loading, error } = useEnquiry("business-investment");
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
@@ -119,9 +122,9 @@ export default function BusinessInvestmentPage() {
     message: "",
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setFormSubmitted(true);
+    if (await submit(formData)) setFormSubmitted(true);
   };
 
   return (
@@ -580,8 +583,9 @@ export default function BusinessInvestmentPage() {
               />
             </div>
 
+            {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
             <button
-              type="submit"
+              type="submit" disabled={loading}
               className="w-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-white font-bold py-4 rounded-xl transition-all duration-200 shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2 text-base"
             >
               <Send className="w-5 h-5" />
