@@ -1,3 +1,4 @@
+import { saveEnquiryBody } from "@/lib/forwardEnquiry";
 import { treks } from "@/data/treks";
 import { readLimitedBody } from "@/lib/readLimitedBody";
 
@@ -189,12 +190,8 @@ export async function POST(request: Request) {
 
   const backendUrl = process.env.CHP_BOOKING_API_URL;
   const bookingKey = process.env.CHP_BOOKING_API_KEY;
-  if (!backendUrl || !bookingKey) {
-    return Response.json(
-      { message: "Trek enquiry submission is not configured yet. Please contact CHP directly." },
-      { status: 503 },
-    );
-  }
+  const saved = await saveEnquiryBody(raw, "trek-enquiries");
+  if (!saved.ok || !backendUrl || !bookingKey) return saved;
 
   let endpoint: URL;
   try {

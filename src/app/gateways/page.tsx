@@ -1,5 +1,7 @@
 "use client";
 
+import { useEnquiry } from "@/lib/useEnquiry";
+
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -136,6 +138,7 @@ const ecosystemGateways = [
 ];
 
 export default function GatewaysPage() {
+    const { submit, loading, error } = useEnquiry("gateways");
     const [formSubmitted, setFormSubmitted] = useState(false);
     const [formData, setFormData] = useState({
         name: "",
@@ -145,9 +148,9 @@ export default function GatewaysPage() {
         message: "",
     });
 
-    const handleSubmit = (e: React.FormEvent) => {
+    const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        setFormSubmitted(true);
+        if (await submit(formData)) setFormSubmitted(true);
     };
 
     return (
@@ -348,8 +351,9 @@ export default function GatewaysPage() {
                             />
                         </div>
 
+                        {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
                         <button
-                            type="submit"
+                            type="submit" disabled={loading}
                             className="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3.5 rounded-xl transition-colors flex items-center justify-center gap-2"
                         >
                             <Send className="w-4 h-4" />

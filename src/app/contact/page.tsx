@@ -1,5 +1,7 @@
 "use client";
 
+import { useEnquiry } from "@/lib/useEnquiry";
+
 import { useState, Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -100,14 +102,11 @@ function SuccessState({ onReset }: { onReset: () => void }) {
 function QueryTab() {
   const [form, setForm] = useState({ name: "", email: "", phone: "", query: "" });
   const [submitted, setSubmitted] = useState(false);
-  const [loading, setLoading] = useState(false);
+  const { submit, loading, error } = useEnquiry("query");
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setLoading(true);
-    await new Promise((r) => setTimeout(r, 1200));
-    setSubmitted(true);
-    setLoading(false);
+    if (await submit(form)) setSubmitted(true);
   };
 
   if (submitted) return <SuccessState onReset={() => setSubmitted(false)} />;
@@ -151,6 +150,7 @@ function QueryTab() {
           className={`${inputCls} resize-none`} />
       </div>
 
+      {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
       <SubmitButton loading={loading} label="Send Query" />
       <FooterNote />
     </form>
@@ -176,14 +176,11 @@ function JourneyTab() {
     days: "", dates: "", message: "",
   });
   const [submitted, setSubmitted] = useState(false);
-  const [loading, setLoading] = useState(false);
+  const { submit, loading, error } = useEnquiry("journey");
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setLoading(true);
-    await new Promise((r) => setTimeout(r, 1200));
-    setSubmitted(true);
-    setLoading(false);
+    if (await submit(form)) setSubmitted(true);
   };
 
   if (submitted) return <SuccessState onReset={() => setSubmitted(false)} />;
@@ -273,6 +270,7 @@ function JourneyTab() {
           className={`${inputCls} resize-none`} />
       </div>
 
+      {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
       <SubmitButton loading={loading} label="Plan My Journey" />
       <FooterNote />
     </form>
@@ -294,14 +292,11 @@ function CottageTab() {
     checkIn: "", checkOut: "", guests: "", requirements: "",
   });
   const [submitted, setSubmitted] = useState(false);
-  const [loading, setLoading] = useState(false);
+  const { submit, loading, error } = useEnquiry("cottage");
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setLoading(true);
-    await new Promise((r) => setTimeout(r, 1200));
-    setSubmitted(true);
-    setLoading(false);
+    if (await submit(form)) setSubmitted(true);
   };
 
   if (submitted) return <SuccessState onReset={() => setSubmitted(false)} />;
@@ -392,6 +387,7 @@ function CottageTab() {
           className={`${inputCls} resize-none`} />
       </div>
 
+      {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
       <SubmitButton loading={loading} label="Book My Cottage" />
       <FooterNote />
     </form>
@@ -414,14 +410,11 @@ function DreamSpaceTab() {
     duration: "", checkIn: "", vision: "",
   });
   const [submitted, setSubmitted] = useState(false);
-  const [loading, setLoading] = useState(false);
+  const { submit, loading, error } = useEnquiry("dreamspace");
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setLoading(true);
-    await new Promise((r) => setTimeout(r, 1200));
-    setSubmitted(true);
-    setLoading(false);
+    if (await submit(form)) setSubmitted(true);
   };
 
   if (submitted) return <SuccessState onReset={() => setSubmitted(false)} />;
@@ -506,6 +499,7 @@ function DreamSpaceTab() {
           className={`${inputCls} resize-none`} />
       </div>
 
+      {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
       <SubmitButton loading={loading} label="Reserve My Dream Space" />
       <FooterNote />
     </form>

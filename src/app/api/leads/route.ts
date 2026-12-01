@@ -1,3 +1,4 @@
+import { saveEnquiryBody } from "@/lib/forwardEnquiry";
 import { readLimitedBody } from "@/lib/readLimitedBody";
 
 export const runtime = "nodejs";
@@ -63,7 +64,8 @@ export async function POST(request: Request) {
 
   const backendUrl = process.env.CHP_LEADS_API_URL;
   const sharedKey = process.env.CHP_LEADS_API_KEY;
-  if (!backendUrl || !sharedKey) return Response.json({ error: "Enquiry submission is not configured yet. Please contact CHP directly." }, { status: 503 });
+  const saved = await saveEnquiryBody(raw, "leads");
+  if (!saved.ok || !backendUrl || !sharedKey) return saved;
 
   let endpoint: URL;
   try {
