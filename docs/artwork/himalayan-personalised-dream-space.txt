@@ -1,0 +1,13 @@
+Asset: public/images/dream-spaces/himalayan-personalised-dream-space.webp
+Tool: Built-in imagegen, edit mode; WebP compression with sharp (quality 88).
+Dimensions: 1254 x 1254 pixels.
+
+Edit target:
+https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/holiday-camps/2056f6b3-7839-4075-9813-7fc3c48a246a-scaled-himalayan-personalized-dream-space.webp
+
+Style references:
+https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/holiday-camps/f7a1bf14-b1a5-4255-859d-5a4ab4bb4d3d-chp-floral-paradise-distinct-cottages-under-500kb.jpg
+https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/comet-gaushala/44561b5a-8c80-467e-9fbe-de81ac7f9b81-himalayan-fruit-orchard-evening-under-500kb.webp
+
+Final prompt:
+Recompose the FIRST image (the very wide Himalayan personalized dream space banner) into a polished SQUARE 1:1 website catalogue card illustration. The SECOND and THIRD images are STYLE REFERENCES ONLY for this existing site's other catalogue cards: match their elegant gold ornaments, dark navy or forest green top/bottom areas, large readable white-and-gold serif title, warm detailed Himalayan chalet illustration and premium travel-poster composition. This is one square asset, not a screenshot, not a collage of cards. The edit target's subject must remain Himalayan personalised second-home living: glowing stone-and-timber cottages, dramatic snowy Himalayan peaks, pine trees, rich flower gardens, fruit orchard trees, vineyard terraces, a small bonsai and a seated family enjoying their dream mountain home. Recompose intelligently for a square canvas instead of letterboxing or squeezing the wide original. Balanced image composition with the mountains in the upper middle, charming cottages and gardens in the main scene, and an inviting stone path. Make the title a carefully typeset readable three-line hierarchy at the top: 'HIMALAYAN' then 'PERSONALISED' then 'DREAM SPACE'. Use exactly the British spelling PERSONALISED. Under the title, one small elegant subtitle: 'Own Your Himalayan Address'. At the bottom, a dark green footer band with the short line 'Create a Himalayan space around what you love.' Keep all text comfortably inside the square with generous safe margins. Do not include other references' names such as Floral Paradise or Fruit Orchard. No extra logos, watermarks, investment claims, fake UI, rounded card edges, padding bars or outer blank border. Artwork must extend to all four edges. The final bitmap should look like a member of the same square image family as reference images 2 and 3.

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { CategoryPdfLink } from "@/components/navigation/CategoryPdfLink";
 import { BackToPreviousPage } from "@/components/navigation/BackToPreviousPage";
 import Image from "next/image";
@@ -6,6 +7,15 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { EcosystemGallery } from "@/components/ecosystem/EcosystemGallery";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { dreamSpaces, dreamSpacesHero } from "@/data/chpEcosystem";
+
+export const metadata: Metadata = {
+  title: "Dream Space",
+  description:
+    "Explore CHP's Himalayan Dream Space collection: floral gardens, fruit orchards, herbal living, bonsai, rare gems and distinctive mountain retreats.",
+  alternates: {
+    canonical: "https://www.thehimalayancamp.com/dream-spaces",
+  },
+};
 
 export default function DreamSpacesPage() {
   return (
@@ -16,7 +26,7 @@ export default function DreamSpacesPage() {
       <section className="relative isolate flex min-h-[420px] items-center overflow-hidden bg-green-950 sm:min-h-[460px]">
         <Image
           src={dreamSpacesHero}
-          alt="CHP Himalayan Dream Spaces"
+          alt="CHP Himalayan Dream Space collection"
           fill
           priority
           sizes="100vw"
@@ -25,18 +35,18 @@ export default function DreamSpacesPage() {
 
         <div className="absolute inset-0 bg-black/55" />
 
-        <div className="relative mx-auto w-full max-w-7xl px-4 py-20 text-center sm:px-6 lg:px-8 -mt-50">
+        <div className="relative mx-auto w-full max-w-7xl px-4 py-20 text-center sm:px-6 lg:px-8">
           <p className="mb-5 inline-block rounded-full bg-green-900 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-white">
-            CHP Dream Spaces
+            CHP Dream Space
           </p>
 
           <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl md:text-6xl">
-            17 Himalayan Dream Spaces
+            Himalayan Dream Space
           </h1>
 
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/80">
-            Envisioned spaces for mountain living, community, reflection,
-            retreats, creativity, and distinctive experiences.
+            Envisioned spaces for garden living, mountain retreats, creativity,
+            and distinctive experiences inspired by Himalayan nature.
           </p>
         </div>
       </section>
@@ -55,6 +65,15 @@ export default function DreamSpacesPage() {
           <div className="mt-12">
             <EcosystemGallery items={dreamSpaces} layout="dream-spaces" />
           </div>
+
+          <nav aria-label="Explore other CHP collections" className="mt-10 flex flex-wrap justify-center gap-3">
+            <Link href="/biz-facilities" className="rounded-full border border-green-900/20 px-5 py-2.5 text-sm font-semibold text-green-900 transition-colors hover:bg-green-900/5">
+              Business Facility
+            </Link>
+            <Link href="/exclusive-private-spaces" className="rounded-full border border-green-900/20 px-5 py-2.5 text-sm font-semibold text-green-900 transition-colors hover:bg-green-900/5">
+              Exclusive Private Spaces
+            </Link>
+          </nav>
 
           {/* ============================================================
               OPERATIONS & COMMON SERVICES BUTTON
@@ -80,7 +99,7 @@ export default function DreamSpacesPage() {
             light
             eyebrow="Begin a conversation"
             title="Find the space that speaks to you."
-            subtitle="Connect with CHP to learn more about the Dream Spaces collection."
+            subtitle="Connect with CHP to learn more about the Dream Space collection."
           />
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">

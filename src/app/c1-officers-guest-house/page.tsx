@@ -99,13 +99,13 @@ export default function C1OfficersGuestHousePage() {
         <div className="absolute inset-0 bg-gradient-to-r from-[#0b1b17]/85 via-[#0b1b17]/48 to-[#0b1b17]/10" />
         <div className="absolute inset-x-0 top-0 z-10 flex items-center justify-between border-b border-white/20 px-5 py-4 sm:px-10">
           <Link
-            href="/dream-spaces"
+            href="/exclusive-private-spaces"
             className="text-[10px] font-semibold uppercase tracking-[0.17em] text-white/80 hover:text-white sm:text-xs"
           >
-            CHP · Dream Spaces
+            CHP · Exclusive Private Spaces
           </Link>
-          <Link href="/dream-spaces" className="inline-flex items-center gap-1.5 text-xs text-white/70 hover:text-white">
-            All dream spaces <ChevronRight className="h-3.5 w-3.5" />
+          <Link href="/exclusive-private-spaces" className="inline-flex items-center gap-1.5 text-xs text-white/70 hover:text-white">
+            All private spaces <ChevronRight className="h-3.5 w-3.5" />
           </Link>
         </div>
         <div className="relative mx-auto grid min-h-[720px] max-w-7xl items-end px-5 pb-16 pt-36 sm:px-9 sm:pb-20 lg:min-h-[790px] lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:px-14 lg:pb-12">
