@@ -191,7 +191,7 @@ export function Footer() {
             reserved.
           </p>
 
-          <div className="flex gap-4">
+          <div className="flex flex-wrap justify-center gap-4">
             <Link
               href="#"
               className="hover:text-slate-300 transition-colors"
@@ -212,6 +212,7 @@ export function Footer() {
             >
               Cookie Policy
             </Link>
+            <Link href="/staff" className="hover:text-slate-300 transition-colors">Admin Panel</Link>
           </div>
         </div>
       </div>
