@@ -1,0 +1,9 @@
+Asset: public/images/exclusive-private-spaces/himalayan-remote-work.webp
+Tool: Built-in imagegen, edit mode; WebP compression with sharp (quality 88).
+Dimensions: 1254 x 1254 pixels.
+
+Edit target:
+https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/comet-education-services/58130cb7-69c5-4fcb-a007-3e7d2ee28ba8-chp-himalayan-mindspace-with-text-85.jpg
+
+Final prompt:
+Make a precise text-only edit to the supplied existing square website card image. Replace the word 'MINDSPACE' with the two words 'REMOTE WORK' in BOTH places where it appears: (1) the large top headline must read exactly 'CHP HIMALAYAN REMOTE WORK', keeping 'CHP HIMALAYAN' dark green and 'REMOTE WORK' red, in the same bold condensed uppercase type style; (2) the perspective building fascia sign must read exactly 'CHP HIMALAYAN REMOTE WORK', in white uppercase lettering aligned to the existing sign perspective. Fit the slightly longer wording cleanly within each existing text area; adjust only letter sizing/spacing as needed, with no clipping. Preserve every other element as closely as possible: the exact tagline 'Work from the clouds, think beyond the noise', green mountain-and-pine emblem, square 1:1 canvas, overall layout, sunrise sky, mountains, pine forest, teal-roof cottages, coworking building, terrace, four seated people, flowers, paving, lighting and colours. Do not redraw or recompose the scene, add any new words, change the tagline, crop the picture, add borders, change the design style, or leave the word Mindspace anywhere. The only requested visual changes are these two replacements of MINDSPACE with REMOTE WORK.

@@ -1,9 +1,19 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { EcosystemGallery } from "@/components/ecosystem/EcosystemGallery";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { bizFacilities, bizFacilitiesHero } from "@/data/chpEcosystem";
+
+export const metadata: Metadata = {
+  title: "Business Facility",
+  description:
+    "Explore CHP's Himalayan business facilities, from dining and hospitality to wellness, learning, adventure, celebrations and film production.",
+  alternates: {
+    canonical: "https://www.thehimalayancamp.com/biz-facilities",
+  },
+};
 
 export default function BizFacilitiesPage() {
   return (
@@ -14,7 +24,7 @@ export default function BizFacilitiesPage() {
       <section className="relative isolate flex min-h-[420px] items-center overflow-hidden bg-green-950 sm:min-h-[460px]">
         <Image
           src={bizFacilitiesHero}
-          alt="CHP 12 Business Facilities"
+          alt="CHP Himalayan Business Facility collection"
           fill
           priority
           sizes="100vw"
@@ -23,13 +33,13 @@ export default function BizFacilitiesPage() {
 
         <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/50 to-black/60" />
 
-        <div className="relative mx-auto w-full max-w-7xl px-4 py-20 text-center sm:px-6 lg:px-8 -mt-50">
+        <div className="relative mx-auto w-full max-w-7xl px-4 py-20 text-center sm:px-6 lg:px-8">
           <p className="mb-5 inline-block rounded-full bg-green-900 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-white">
-            CHP Business Facilities
+            CHP Business Facility
           </p>
 
           <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl md:text-6xl">
-            12 CHP Business Facilities
+            Himalayan Business Facility
           </h1>
 
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/80">
@@ -68,6 +78,15 @@ export default function BizFacilitiesPage() {
           >
             <EcosystemGallery items={bizFacilities} />
           </div>
+
+          <nav aria-label="Explore other CHP collections" className="mt-10 flex flex-wrap justify-center gap-3">
+            <Link href="/dream-spaces" className="rounded-full border border-green-900/20 px-5 py-2.5 text-sm font-semibold text-green-900 transition-colors hover:bg-green-900/5">
+              Dream Space
+            </Link>
+            <Link href="/exclusive-private-spaces" className="rounded-full border border-green-900/20 px-5 py-2.5 text-sm font-semibold text-green-900 transition-colors hover:bg-green-900/5">
+              Exclusive Private Spaces
+            </Link>
+          </nav>
         </div>
       </section>
 
@@ -79,8 +98,8 @@ export default function BizFacilitiesPage() {
           <SectionHeader
             light
             eyebrow="Begin a conversation"
-            title="Find the space that speaks to you."
-            subtitle="Connect with CHP to learn more about the Dream Spaces collection."
+            title="Explore your next business opportunity."
+            subtitle="Connect with CHP to discuss the Business Facility collection and opportunities within the Himalayan ecosystem."
           />
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">

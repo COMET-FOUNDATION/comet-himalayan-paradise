@@ -54,6 +54,30 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+      url: `https://www.thehimalayancamp.com/dream-spaces`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `https://www.thehimalayancamp.com/biz-facilities`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `https://www.thehimalayancamp.com/exclusive-private-spaces`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `https://www.thehimalayancamp.com/nri-community`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
       url: `https://www.thehimalayancamp.com/himalayan-enclaves-for-companies-societies`,
       lastModified: new Date(),
       changeFrequency: "monthly",

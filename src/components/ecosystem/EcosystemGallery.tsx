@@ -59,6 +59,11 @@ export function EcosystemGallery({
             >
               {item.title}
             </h3>
+            {item.description && (
+              <p className="px-5 pb-5 text-center text-sm leading-relaxed text-slate-600">
+                {item.description}
+              </p>
+            )}
           </motion.article>
         );
 
@@ -67,7 +72,7 @@ export function EcosystemGallery({
             key={item.title}
             href={item.href}
             aria-label={`Explore ${item.title}`}
-            className="focus-visible:outline-none"
+            className="h-full rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-800"
           >
             {card}
           </Link>
@@ -78,7 +83,7 @@ export function EcosystemGallery({
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`View ${item.title} proposal`}
-            className="focus-visible:outline-none"
+            className="h-full rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-800"
           >
             {card}
           </a>
