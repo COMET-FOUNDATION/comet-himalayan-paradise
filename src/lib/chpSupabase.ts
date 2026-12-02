@@ -1,2 +1,0 @@
-export const projectUrl = "https://duhvjxxyipcfeywsminh.supabase.co";
-export const anonKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR1aHZqeHh5aXBjZmV5d3NtaW5oIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwOTQ3OTAsImV4cCI6MjExMTY3MDc5MH0.BP3Hm7xfsNdoFBsmWN2LIU9XW4CjdWdt4zgvo1KnsM8";

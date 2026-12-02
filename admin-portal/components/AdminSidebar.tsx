@@ -35,7 +35,6 @@ export function AdminSidebar({ user }: { user: User }) {
       </div>
 
       <div className="flex flex-col gap-1 p-3">
-        {["SUPER_ADMIN","ADMIN"].includes(user.role) && <a className="rounded-md px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100" href="https://www.thehimalayancamp.com/staff">Customer enquiries</a>}
         {NAV_ITEMS.filter((item) => !item.roles || item.roles.includes(user.role)).map((item) => {
           const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
           const Icon = item.icon;

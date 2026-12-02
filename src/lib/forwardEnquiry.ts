@@ -1,8 +1,8 @@
 import { readLimitedBody } from "./readLimitedBody";
 
-import { projectUrl, anonKey } from "./chpSupabase";
-
-const endpoint = projectUrl + "/functions/v1/chp-enquiries";
+const endpoint = "https://duhvjxxyipcfeywsminh.supabase.co/functions/v1/chp-enquiries";
+// This public anonymous key authenticates to the Edge gateway. It has no table privileges.
+const anonKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR1aHZqeHh5aXBjZmV5d3NtaW5oIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwOTQ3OTAsImV4cCI6MjExMTY3MDc5MH0.BP3Hm7xfsNdoFBsmWN2LIU9XW4CjdWdt4zgvo1KnsM8";
 
 export async function forwardEnquiry(request: Request, route: string, maxBytes: number) {
   const body = await readLimitedBody(request, maxBytes);
