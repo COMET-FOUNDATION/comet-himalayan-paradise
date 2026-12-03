@@ -14,7 +14,7 @@ import { bizFacilities, dreamSpaces, type EcosystemItem } from "@/data/chpEcosys
 const descriptions: Record<string, string> = {
   "CHP Floral Paradise": "A Himalayan home concept surrounded by seasonal flowers, native gardens and a shared love of nature.",
   "CHP Fruit Orchard": "Mountain living among fruit trees, with space to enjoy gardening, fresh harvests and slower seasons.",
-  "Herbal World": "A nature-inspired living concept shaped around Himalayan herbs, medicinal plants and thoughtful gardening.",
+  "CHP Herbal World": "A nature-inspired living concept shaped around Himalayan herbs, medicinal plants and thoughtful gardening.",
   "Cosmic Viewpoint": "A breathtaking vantage point for stargazing, sunrise meditation and panoramic Himalayan views.",
   "Floral Escape Maze": "A flower-lined maze and gathering place for shared discovery, recreation and Himalayan experiences.",
   "CHP Food Court": "A vibrant dining hub serving authentic Kumaoni cuisine and farm-fresh Himalayan flavours.",

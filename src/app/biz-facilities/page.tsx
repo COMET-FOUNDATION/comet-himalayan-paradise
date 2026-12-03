@@ -74,6 +74,7 @@ export default function BizFacilitiesPage() {
               mt-12
               [&_img]:!object-contain
               [&_img]:!object-center
+              xl:[&>div>:nth-last-child(2)]:col-start-2
             "
           >
             <EcosystemGallery items={bizFacilities} />

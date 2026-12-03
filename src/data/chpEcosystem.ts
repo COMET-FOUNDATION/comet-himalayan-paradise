@@ -34,7 +34,7 @@ export const dreamSpaces = makeItems([
     "/personalized-dream-space#fruit-orchard",
   ],
   [
-    "Herbal World",
+    "CHP Herbal World",
     "/images/dream-spaces/herbal-world.webp",
     "/organic#what-we-grow",
   ],

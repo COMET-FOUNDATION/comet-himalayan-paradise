@@ -56,6 +56,7 @@ export default function ExclusivePrivateSpacesPage() {
             <EcosystemGallery
               items={exclusivePrivateSpaces}
               layout="dream-spaces"
+              columns={3}
             />
           </div>
           <div className="mt-14 flex justify-center">
