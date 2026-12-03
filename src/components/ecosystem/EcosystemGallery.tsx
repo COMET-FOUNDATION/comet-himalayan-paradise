@@ -7,16 +7,20 @@ import type { EcosystemItem } from "@/data/chpEcosystem";
 export function EcosystemGallery({
   items,
   layout = "default",
+  columns,
 }: {
   items: EcosystemItem[];
   layout?: "default" | "dream-spaces";
+  columns?: 3;
 }) {
   const isDreamSpaces = layout === "dream-spaces";
 
   return (
     <div
       className={
-        isDreamSpaces
+        columns === 3
+          ? "grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3"
+          : isDreamSpaces
           ? "grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-4"
           : "grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
       }
@@ -41,7 +45,9 @@ export function EcosystemGallery({
                 src={item.image}
                 alt={item.title}
                 fill
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                sizes={columns === 3
+                  ? "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"}
                 className={
                   isDreamSpaces
                     ? "object-contain object-center"

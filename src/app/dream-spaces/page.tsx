@@ -62,7 +62,7 @@ export default function DreamSpacesPage() {
             subtitle="Discover CHP concepts designed around nature, connection, and the enduring character of the Himalayas."
           />
 
-          <div className="mt-12">
+          <div className="mt-12 lg:[&>div>:nth-last-child(2)]:col-start-2">
             <EcosystemGallery items={dreamSpaces} layout="dream-spaces" />
           </div>
 
