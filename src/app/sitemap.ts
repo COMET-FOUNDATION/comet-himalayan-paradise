@@ -6,6 +6,12 @@ const BASE_URL = "https://comet-himalayan-paradise.vercel.app";
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages: MetadataRoute.Sitemap = [
     {
+      url: "https://www.thehimalayancamp.com/personalized-dream-space/friends-only-enclave",
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
       url: BASE_URL,
       lastModified: new Date(),
       changeFrequency: "weekly",

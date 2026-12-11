@@ -176,7 +176,7 @@ export const exclusivePrivateSpaces = makeItems([
   [
     "CHP Friends Enclave",
     "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/holiday-camps/4fa2661e-771b-4cc7-b4f7-324c9029a009-chatgpt-image-nov-14-2026-10-50-16-am.jpg",
-    "/personalized-dream-space#friends-only-enclave",
+    "/personalized-dream-space/friends-only-enclave",
     "Create a private Himalayan neighborhood with friends and families you already know, connected through personal invitations.",
   ],
   [
