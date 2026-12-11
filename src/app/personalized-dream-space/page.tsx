@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { CategoryPdfLink } from "@/components/navigation/CategoryPdfLink";
 import { BackToPreviousPage } from "@/components/navigation/BackToPreviousPage";
 import { CategoryHeroImage } from "@/components/navigation/CategoryHeroImage";
@@ -130,15 +131,15 @@ export default function PersonalizedDreamSpacePage() {
           <ol className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {dreamSpaces.map(({ id, number, title }) => (
               <li key={id}>
-                <a
-                  href={`#${id}`}
+                <Link
+                  href={id === "friends-only-enclave" ? "/personalized-dream-space/friends-only-enclave" : `#${id}`}
                   className="group flex h-full items-center gap-3 rounded-xl border border-green-900/10 bg-white px-4 py-4 text-sm font-semibold text-green-950 shadow-sm transition hover:-translate-y-0.5 hover:border-green-900/30 hover:shadow-md"
                 >
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-green-900 text-xs font-bold text-white transition group-hover:bg-orange-600">
                     {number}
                   </span>
                   <span>{title}</span>
-                </a>
+                </Link>
               </li>
             ))}
           </ol>
@@ -170,6 +171,11 @@ export default function PersonalizedDreamSpacePage() {
                 <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
+            {id === "friends-only-enclave" && (
+              <Link href="/personalized-dream-space/friends-only-enclave" className="mt-6 inline-flex rounded-full bg-green-950 px-6 py-3 text-base font-semibold text-white transition hover:bg-green-800">
+                Explore Friends Only Enclave
+              </Link>
+            )}
           </article>
         ))}
       </section>
