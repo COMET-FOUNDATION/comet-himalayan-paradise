@@ -27,6 +27,7 @@ const navGroups = [
       { href: "/camps", label: "Holiday Camp" },
       { href: "/treks", label: "Treks & Trails" },
       { href: "/experiences", label: "Experiences" },
+      { href: "/gallery", label: "CHP Gallery" },
       { href: "/facilities", label: "Remote Work from himalayas" },
       { href: "/health-retreat-program", label: "Health & Wellness Retreats" },
       { href: "/chp-operations", label: "CHP Shared Services" },

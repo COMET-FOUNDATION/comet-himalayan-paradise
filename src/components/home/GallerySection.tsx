@@ -1,61 +1,27 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { galleryImages } from "@/data/gallery";
-
-const images = galleryImages.slice(0, 3);
+import { albums } from "@/data/gallery";
 
 export function GallerySection() {
   return (
-    <section className="py-14 lg:py-20 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="mb-14">
-          <SectionHeader
-            title="CHP Image Gallery"
-            subtitle="A glimpse of the extraordinary moments that await you."
-            align="left"
-          />
-        </div>
-
-        {/* 3 Images Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-          {images.map((img, i) => (
-            <motion.div
-              key={img.id}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.08 }}
-              whileHover={{ y: -5 }}
-              className="group relative overflow-hidden rounded-2xl aspect-[4/3] shadow-sm hover:shadow-xl transition-all duration-300"
-            >
-              <Image
-                src={img.src}
-                alt={img.alt}
-                fill
-                sizes="(max-width: 768px) 100vw, 33vw"
-                className="object-cover transition-transform duration-700 group-hover:scale-110"
-              />
-              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/25 transition-colors duration-300" />
-              <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-                <p className="text-white text-xs font-medium drop-shadow-lg">
-                  {img.alt}
-                </p>
-              </div>
-            </motion.div>
+    <section className="bg-white py-14 lg:py-20">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <SectionHeader title="CHP Gallery" subtitle="From the hills around CHP to the peaks of Munsyari and the streets of Pithoragarh." />
+        <div className="mt-9 grid gap-4 md:grid-cols-3">
+          {albums.map(({ title, slug, photos }) => (
+            <Link key={slug} href={`/gallery#${slug}`}
+              className="group relative isolate flex aspect-[5/3] items-end justify-between overflow-hidden rounded-2xl bg-chp-forest p-6 text-white md:aspect-[4/5]">
+              <Image fill src={photos[0].src} alt="" className="-z-20 object-cover motion-safe:transition-transform motion-safe:duration-700 group-hover:scale-105" />
+              <span className="absolute inset-0 -z-10 bg-linear-to-t from-black/80 via-transparent to-transparent" />
+              <span>
+                <span className="block text-xs tracking-widest uppercase">{photos.length} photos</span>
+                <span className="mt-1 block text-2xl font-semibold">{title}</span>
+              </span>
+              <ArrowUpRight aria-hidden className="mb-1" />
+            </Link>
           ))}
-        </div>
-
-        <div className="mt-10 text-center">
-          <Link
-            href="/gallery"
-            className="inline-flex items-center gap-2 bg-green-900 hover:bg-green-800 text-white font-semibold text-sm px-8 py-3.5 rounded-full transition-all duration-200 hover:shadow-lg hover:shadow-green-900/25 hover:-translate-y-0.5"
-          >
-            View all &rarr;
-          </Link>
         </div>
       </div>
     </section>
