@@ -33,6 +33,11 @@ const nextConfig: NextConfig = {
         hostname: supabaseAssetHostname,
         pathname: "/storage/v1/object/public/**",
       },
+      {
+        protocol: "https",
+        hostname: "duhvjxxyipcfeywsminh.supabase.co",
+        pathname: "/storage/v1/object/public/chp-gallery/**",
+      },
       ...(supabaseHostname
         ? [
           {
