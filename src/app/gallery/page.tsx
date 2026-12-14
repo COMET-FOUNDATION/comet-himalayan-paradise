@@ -56,7 +56,7 @@ function Collection({ album }: { album: typeof albums[number] }) {
   return (
     <section aria-label={title} className="mt-8">
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-4">
-        {photos.map(({ src, alt }, i) => (
+        {photos.map(({ src, alt, credit }, i) => (
           <button key={src} aria-label={`Open photo ${i + 1}: ${alt}`}
             onClick={() => {
               setIndex(i);
@@ -65,6 +65,7 @@ function Collection({ album }: { album: typeof albums[number] }) {
             }}
             className={`group relative isolate cursor-zoom-in overflow-hidden rounded-xl bg-chp-sage sm:rounded-2xl ${i === 0 ? "col-span-2 aspect-[3/2] sm:aspect-auto" : i === 1 ? "col-span-2 aspect-[2/1] sm:col-span-1 sm:aspect-[4/5]" : "aspect-[5/4]"} ${i === 11 ? "sm:col-span-3 sm:aspect-[3/1]" : ""}`}>
             <Image fill src={src} alt={alt} loading={i < 2 ? "eager" : "lazy"}
+              style={{ objectPosition: credit?.position }}
               className="object-cover motion-safe:transition-transform motion-safe:duration-700 group-hover:scale-105" />
             {i === 0 && (
               <span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/80 to-transparent px-5 pt-16 pb-5 text-left text-white sm:p-9 sm:pt-28">
@@ -96,7 +97,20 @@ function Collection({ album }: { album: typeof albums[number] }) {
           </div>
           <div className="flex min-h-24 items-center justify-between gap-3 py-4">
             <button aria-label="Previous photo" className="cursor-pointer rounded-full bg-white/10 p-3" onClick={() => move(-1)}><ChevronLeft /></button>
-            <p aria-live="polite" className="text-center text-sm">{photo.alt}</p>
+            <div aria-live="polite" className="text-center text-sm">
+              <p>{photo.alt}</p>
+              {photo.credit && (
+                <p className="mt-1 text-xs text-white/80">
+                  <a className="underline" target="_blank" rel="noopener noreferrer"
+                    href={`https://commons.wikimedia.org/wiki/File:${photo.credit.file.replaceAll(" ", "_")}`}>
+                    {photo.credit.file.replace(/\.jpg$/i, "")} · {photo.credit.author}
+                  </a>{" · "}
+                  <a className="underline" target="_blank" rel="noopener noreferrer"
+                    href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+                  {" · WebP, cropped in grid"}
+                </p>
+              )}
+            </div>
             <button aria-label="Next photo" className="cursor-pointer rounded-full bg-white/10 p-3" onClick={() => move(1)}><ChevronRight /></button>
           </div>
         </div>

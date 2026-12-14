@@ -1,12 +1,15 @@
 const root = "https://duhvjxxyipcfeywsminh.supabase.co/storage/v1/object/public/chp-gallery";
 
-function album(slug: string, title: string, views: [number, string][]) {
+type Credit = { author: string; file: string; position?: string };
+
+function album(slug: string, title: string, views: [number | string, string, Credit?][]) {
   return {
     slug,
     title,
-    photos: views.map(([id, alt]) => ({
-      src: `${root}/${slug}/view-${id}.webp`,
+    photos: views.map(([id, alt, credit]) => ({
+      src: `${root}/${slug}/${typeof id === "number" ? `view-${id}` : id}.webp`,
       alt,
+      credit,
     })),
   };
 }
@@ -32,13 +35,17 @@ export const albums = [
     [31, "Blue ridges beneath the high peaks"],
     [95, "A flower garden facing the mountains"],
     [26, "Pink light on the peaks above the rooftops"],
-    [0, "A green veranda looking out over the hills"],
+    ["khaliya-snow", "Sunlit snow on the slopes of Khaliya Bugyal",
+      { author: "Vaibhav78545", file: "Khaliya Bugyal Munsiyari.jpg", position: "50% 0%" }],
     [34, "A winter skyline framed by bare branches"],
-    [27, "A courtyard bordered by red and white balconies"],
-    [5, "Evening light above the village rooftops"],
+    ["birthi-rainbow", "A rainbow in the spray above the rocks at Birthi Falls",
+      { author: "Spandan chowdhury", file: "Rainbow at Birthi Falls.jpg" }],
+    ["panchachuli-dawn", "First light behind the Panchachuli peaks from Munsyari",
+      { author: "Suresh Karia", file: "Panchchuli II from Munsiyari.jpg" }],
     [33, "Clouds gathering between two trees"],
     [35, "Mountain slopes seen through winter trees"],
-    [1, "A hillside home with a garden in front"],
+    ["panchachuli-range", "The snow-covered Panchachuli range above the forested ridges of Munsyari",
+      { author: "Arjunhaarith16", file: "Panchachuli peaks.jpg", position: "50% 17%" }],
   ]),
   album("pithoragarh", "Pithoragarh", [
     [21, "Pithoragarh spread across the valley beneath white clouds"],
