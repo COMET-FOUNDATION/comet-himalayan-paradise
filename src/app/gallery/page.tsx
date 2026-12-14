@@ -63,12 +63,12 @@ function Collection({ album }: { album: typeof albums[number] }) {
               dialog.current?.showModal();
               document.body.style.overflow = "hidden";
             }}
-            className={`group relative isolate cursor-zoom-in overflow-hidden rounded-xl bg-chp-sage sm:rounded-2xl ${photos.length === 1 ? "col-span-2 aspect-[3/2] sm:col-span-3 sm:aspect-[2/1]" : i === 0 ? "col-span-2 aspect-[3/2] sm:aspect-auto" : i === 1 ? "col-span-2 aspect-[2/1] sm:col-span-1 sm:aspect-[4/5]" : "aspect-[5/4]"} ${i === 11 ? "sm:col-span-3 sm:aspect-[3/1]" : ""}`}>
+            className={`group relative isolate cursor-zoom-in overflow-hidden rounded-xl bg-chp-sage sm:rounded-2xl ${i === 0 ? "col-span-2 aspect-[3/2] sm:aspect-auto" : i === 1 ? "col-span-2 aspect-[2/1] sm:col-span-1 sm:aspect-[4/5]" : "aspect-[5/4]"} ${i === 11 ? "sm:col-span-3 sm:aspect-[3/1]" : ""}`}>
             <Image fill src={src} alt={alt} loading={i < 2 ? "eager" : "lazy"}
               className="object-cover motion-safe:transition-transform motion-safe:duration-700 group-hover:scale-105" />
             {i === 0 && (
               <span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/80 to-transparent px-5 pt-16 pb-5 text-left text-white sm:p-9 sm:pt-28">
-                <span className="block text-xs tracking-widest uppercase">{slug === "barabisi" ? "Barabisi · " : ""}{photos.length} {photos.length === 1 ? "photo" : "photos"}</span>
+                <span className="block text-xs tracking-widest uppercase">{slug === "barabisi" ? "Barabisi · " : ""}{photos.length} photos</span>
                 <span className="mt-1 block text-2xl font-semibold sm:text-4xl">{title}</span>
               </span>
             )}
@@ -95,9 +95,9 @@ function Collection({ album }: { album: typeof albums[number] }) {
             <Image src={photo.src} alt={photo.alt} fill className="object-contain" />
           </div>
           <div className="flex min-h-24 items-center justify-between gap-3 py-4">
-            {photos.length > 1 && <button aria-label="Previous photo" className="cursor-pointer rounded-full bg-white/10 p-3" onClick={() => move(-1)}><ChevronLeft /></button>}
+            <button aria-label="Previous photo" className="cursor-pointer rounded-full bg-white/10 p-3" onClick={() => move(-1)}><ChevronLeft /></button>
             <p aria-live="polite" className="text-center text-sm">{photo.alt}</p>
-            {photos.length > 1 && <button aria-label="Next photo" className="cursor-pointer rounded-full bg-white/10 p-3" onClick={() => move(1)}><ChevronRight /></button>}
+            <button aria-label="Next photo" className="cursor-pointer rounded-full bg-white/10 p-3" onClick={() => move(1)}><ChevronRight /></button>
           </div>
         </div>
       </dialog>

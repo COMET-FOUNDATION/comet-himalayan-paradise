@@ -16,7 +16,7 @@ export function GallerySection() {
               <Image fill src={photos[0].src} alt="" className="-z-20 object-cover motion-safe:transition-transform motion-safe:duration-700 group-hover:scale-105" />
               <span className="absolute inset-0 -z-10 bg-linear-to-t from-black/80 via-transparent to-transparent" />
               <span>
-                <span className="block text-xs tracking-widest uppercase">{photos.length} {photos.length === 1 ? "photo" : "photos"}</span>
+                <span className="block text-xs tracking-widest uppercase">{photos.length} photos</span>
                 <span className="mt-1 block text-2xl font-semibold">{title}</span>
               </span>
               <ArrowUpRight aria-hidden className="mb-1" />
