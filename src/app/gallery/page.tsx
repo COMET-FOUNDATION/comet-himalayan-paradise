@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { ChevronLeft, ChevronRight, Maximize2, X, Pause, Play } from "lucide-react";
+import { ChevronLeft, ChevronRight, Maximize2, X, Pause, Play, MapPin } from "lucide-react";
 import { albums } from "@/data/gallery";
 
 function subscribe(listener: () => void) {
@@ -14,16 +14,32 @@ export default function GalleryPage() {
   const hash = useSyncExternalStore(subscribe, () => location.hash.slice(1), () => "");
   const album = albums.find(item => item.slug === hash) ?? albums[0];
 
+  const cover = album.slug === "pithoragarh"
+    ? { photo: album.photos[4], label: "Pithoragarh", position: "50% 50%" }
+    : album.slug === "munsyari"
+      ? { photo: album.photos[11], label: "Panchachuli from Munsiyari", position: "50% 60%" }
+      : { photo: album.photos[0], label: "Barabisi", position: "50% 55%" };
+
   return (
     <div className="mx-auto max-w-7xl px-4 pt-28 pb-20 sm:px-8 lg:pt-36">
       <header className="text-center">
-        <p className="text-xs font-semibold tracking-[0.24em] text-[#995127] uppercase">Kumaon · Uttarakhand</p>
-        <h1 className="mt-3 text-4xl font-semibold tracking-tight text-chp-forest sm:text-6xl">CHP Gallery</h1>
-        <nav aria-label="Photo collections" className="mx-auto mt-6 flex w-fit max-w-full flex-wrap items-center justify-center gap-1 rounded-3xl border border-black/10 bg-white p-1">
+        <div className="relative isolate flex h-48 items-end justify-between overflow-hidden rounded-3xl bg-chp-forest p-5 text-left text-white sm:h-64 sm:p-9 lg:h-72">
+          <Image key={cover.photo.src} src={cover.photo.src} alt="" fill loading="eager"
+            style={{ objectPosition: cover.position }} className="object-cover" />
+          <div className="absolute inset-0 bg-linear-to-t from-[#031912]/90 via-[#031912]/25 to-transparent" />
+          <div className="relative">
+            <p className="mb-2 text-[10px] font-semibold tracking-[0.24em] uppercase sm:text-xs">Kumaon · Uttarakhand</p>
+            <h1 className="font-serif text-4xl tracking-tight sm:text-6xl lg:text-7xl">CHP Gallery</h1>
+          </div>
+          <span className="absolute top-4 right-4 flex items-center gap-1.5 rounded-full bg-black/50 px-3 py-2 text-xs backdrop-blur-sm sm:relative sm:top-auto sm:right-auto sm:text-sm">
+            <MapPin size={14} aria-hidden />{cover.label}
+          </span>
+        </div>
+        <nav aria-label="Photo collections" className="mx-auto mt-5 flex w-fit max-w-full flex-wrap items-center justify-center gap-1 rounded-3xl bg-chp-sage p-1.5">
           {albums.map(item => (
             <a key={item.slug} href={`#${item.slug}`}
               aria-current={item === album ? "location" : undefined}
-              className={`rounded-full px-2 py-3 text-xs font-semibold transition-colors max-md:grow max-md:[&:nth-child(2)]:order-last max-md:[&:nth-child(2)]:basis-full md:px-5 md:text-sm ${item === album ? "bg-chp-forest text-white" : "text-chp-forest hover:bg-chp-sage"}`}>
+              className={`rounded-full px-2 py-3 text-xs font-semibold transition-colors max-md:grow max-md:[&:nth-child(2)]:order-last max-md:[&:nth-child(2)]:basis-full md:px-5 md:text-sm ${item === album ? "bg-chp-forest text-white" : "text-chp-forest hover:bg-white"}`}>
               {item.title}
             </a>
           ))}
@@ -74,7 +90,7 @@ function Collection({ album }: { album: typeof albums[number] }) {
   }, []);
 
   return (
-    <section aria-label={title} className="mt-5">
+    <section aria-label={title} className="mt-3">
       {slug === "munsyari" && (
         <div role="group" aria-label="Filter by destination" className="flex flex-wrap justify-center gap-0 sm:gap-1">
           {places.map(place => (
@@ -84,7 +100,7 @@ function Collection({ album }: { album: typeof albums[number] }) {
           ))}
         </div>
       )}
-      <div className="mb-4 flex items-center justify-between gap-2 border-b border-chp-forest/15 py-3 text-chp-forest">
+      <div className="mb-3 flex items-center justify-between gap-2 border-b border-chp-forest/15 py-3 text-chp-forest">
         <p aria-live="polite" className="text-xs font-medium sm:text-sm">
           {slug === "barabisi" ? "Barabisi" : slug === "munsyari" ? filter === "All" ? "Kumaon" : filter : title} · {photos.length} photos
         </p>
@@ -92,15 +108,15 @@ function Collection({ album }: { album: typeof albums[number] }) {
           <Play size={14} fill="currentColor" /> Play slideshow
         </button>
       </div>
-      <div key={filter} className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-4">
+      <div key={filter} className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-5">
         {photos.map(({ src, alt, credit }, i) => (
           <button key={src} aria-label={`Open photo ${i + 1}: ${alt}`}
             onClick={() => open(i)}
-            className="group relative isolate aspect-[4/3] w-full cursor-zoom-in overflow-hidden rounded-xl bg-chp-sage sm:rounded-2xl">
+            className="group relative isolate aspect-[4/3] w-full cursor-zoom-in overflow-hidden rounded-xl bg-chp-sage shadow-sm transition-shadow hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-chp-forest sm:rounded-2xl">
             <Image fill src={src} alt={alt} loading={i < 2 ? "eager" : "lazy"}
               style={{ objectPosition: credit?.position }}
-              className="object-cover motion-safe:transition-transform motion-safe:duration-700 group-hover:scale-105" />
-            <span className={`absolute inset-x-0 bottom-0 bg-linear-to-t from-black/75 to-transparent px-3 pt-9 pb-3 text-left text-xs font-medium text-white motion-safe:transition-opacity sm:px-5 sm:pb-4 sm:text-sm ${slug === "munsyari" ? "" : "hidden sm:block sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100"}`}>
+              className="object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-105" />
+            <span className={`absolute inset-x-0 bottom-0 bg-linear-to-t from-black/75 to-transparent px-3 pt-9 pb-3 text-left text-xs font-medium text-white motion-safe:transition-opacity sm:px-5 sm:pb-4 sm:text-sm ${slug === "munsyari" ? "" : "opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100"}`}>
               {slug === "munsyari" ? destination(src) : alt}
             </span>
             <Maximize2 aria-hidden className="absolute top-3 right-3 rounded-full bg-black/45 p-2 text-white opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100" size={36} />
@@ -124,7 +140,7 @@ function Collection({ album }: { album: typeof albums[number] }) {
             <button aria-label="Close viewer" className="cursor-pointer p-3" onClick={() => dialog.current?.close()}><X /></button>
           </div>
           <div className="relative min-h-0 flex-1">
-            <Image src={photo.src} alt={photo.alt} fill className="object-contain" />
+            <Image src={photo.src} alt={photo.alt} fill style={{ maxWidth: credit?.source ? 960 : undefined, margin: "auto" }} className="object-contain" />
           </div>
           <div className="flex max-h-[40dvh] shrink-0 items-center overflow-auto justify-between gap-3 py-4">
             <button aria-label="Previous photo" className="cursor-pointer rounded-full bg-white/10 p-3" onClick={() => move(-1)}><ChevronLeft /></button>
@@ -134,13 +150,13 @@ function Collection({ album }: { album: typeof albums[number] }) {
                 <p className="mt-1 text-xs text-white/80">
                   <a className="underline" target="_blank" rel="noopener noreferrer"
                     href={credit.source ?? `https://commons.wikimedia.org/wiki/File:${credit.file.replaceAll(" ", "_")}`}>
-                    {credit.license === "NASA" ? "ISS010-E-10625" : credit.file.replace(/\.jpg$/i, "")} · {credit.author}
+                    {credit.file.replace(/\.(jpg|png)$/i, "")} · {credit.author}
                   </a>{" · "}
-                  {credit.license === "NASA" ? "Public domain" : (
+                  {credit.source ? "2011 · Glacier Photograph Collection, National Snow and Ice Data Center, Boulder, CO" : (
                     <a className="underline" target="_blank" rel="noopener noreferrer"
-                      href={`https://creativecommons.org/licenses/${credit.source ? "by" : "by-sa"}/4.0/`}>{credit.license ?? "CC BY-SA 4.0"}</a>
+                      href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
                   )}
-                  {credit.source ? " · Panel cropped, WebP" : " · WebP, cropped in grid"}
+                  {" · WebP, cropped in grid"}
                 </p>
               )}
             </div>
