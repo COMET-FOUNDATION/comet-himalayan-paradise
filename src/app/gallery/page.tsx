@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { ChevronLeft, ChevronRight, Maximize2, X, Pause, Play, MapPin } from "lucide-react";
+import { ChevronLeft, ChevronRight, Maximize2, X, Pause, Play, MapPin, Trees, MountainSnow, Building2, Navigation, Phone, Check } from "lucide-react";
 import { albums } from "@/data/gallery";
 
 function subscribe(listener: () => void) {
@@ -35,16 +35,44 @@ export default function GalleryPage() {
             <MapPin size={14} aria-hidden />{cover.label}
           </span>
         </div>
-        <nav aria-label="Photo collections" className="mx-auto mt-5 flex w-fit max-w-full flex-wrap items-center justify-center gap-1 rounded-3xl bg-chp-sage p-1.5">
-          {albums.map(item => (
-            <a key={item.slug} href={`#${item.slug}`}
-              aria-current={item === album ? "location" : undefined}
-              className={`rounded-full px-2 py-3 text-xs font-semibold transition-colors max-md:grow max-md:[&:nth-child(2)]:order-last max-md:[&:nth-child(2)]:basis-full md:px-5 md:text-sm ${item === album ? "bg-chp-forest text-white" : "text-chp-forest hover:bg-white"}`}>
-              {item.title}
-            </a>
-          ))}
+        <nav aria-label="Photo collections" className="mt-5 grid grid-cols-2 gap-2 md:grid-cols-[1fr_1.6fr_1fr] md:gap-4">
+          {albums.map(item => {
+            const selected = item === album;
+            const Icon = item.slug === "barabisi" ? Trees : item.slug === "munsyari" ? MountainSnow : Building2;
+            return (
+              <a key={item.slug} href={`#${item.slug}`}
+                aria-current={selected ? "location" : undefined}
+                className={`group flex min-h-14 cursor-pointer items-center gap-1.5 rounded-2xl border px-2 py-2.5 text-left text-xs font-semibold shadow-[0_3px_0_#173f3226] transition focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-chp-forest motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0.5 sm:gap-3 sm:px-4 sm:text-sm lg:min-h-16 lg:text-base ${item.slug === "munsyari" ? "max-md:order-last max-md:col-span-2" : ""} ${selected ? "border-chp-forest bg-chp-forest text-white" : "border-chp-forest/35 bg-white text-chp-forest hover:border-chp-forest hover:bg-chp-sage"}`}>
+                <span className={`grid size-7 shrink-0 place-items-center rounded-full sm:size-9 ${selected ? "bg-white/15" : "bg-chp-sage"}`}>
+                  <Icon size={18} aria-hidden />
+                </span>
+                <span className="flex-1">{item.title}</span>
+                {selected ? <Check size={16} aria-hidden className="shrink-0" /> : <ChevronRight size={16} aria-hidden className="shrink-0" />}
+              </a>
+            );
+          })}
         </nav>
       </header>
+      {album.slug === "barabisi" && (
+        <aside aria-label="CHP location and contact" className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-chp-forest/10 bg-chp-sage/70 p-4 text-chp-forest sm:px-5">
+          <div className="flex items-center gap-3">
+            <MapPin aria-hidden size={22} className="shrink-0 text-[#995127]" />
+            <div>
+              <h2 className="text-sm font-semibold sm:text-base">CHP Himalayan Paradise</h2>
+              <p className="mt-0.5 text-xs leading-relaxed sm:text-sm">Pathrauli, Pithoragarh, Uttarakhand 262543</p>
+            </div>
+          </div>
+          <div className="flex w-full gap-2 text-xs font-semibold sm:w-auto sm:text-sm">
+            <a href="https://maps.app.goo.gl/cp62xMS5UiY1udSs8" target="_blank" rel="noopener noreferrer"
+              className="inline-flex min-h-11 flex-auto items-center justify-center gap-1.5 rounded-xl bg-chp-forest px-2 text-white hover:bg-[#275944] sm:px-4">
+              <Navigation size={15} aria-hidden /> Open in Maps
+            </a>
+            <a href="/contact" className="inline-flex min-h-11 flex-auto items-center justify-center gap-1.5 rounded-xl border border-chp-forest/30 bg-white px-2 hover:border-chp-forest sm:px-4">
+              <Phone size={15} aria-hidden /> Contact CHP
+            </a>
+          </div>
+        </aside>
+      )}
       <Collection key={album.slug} album={album} />
     </div>
   );
