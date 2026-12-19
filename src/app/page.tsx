@@ -27,11 +27,11 @@ export default function HomePage() {
       <Hero />
       <WhyCHP />
       <ExperiencesSection />
+      <GallerySection />
       <PopularTreks />
       <CHPFacilities />
       <PurposeDrivenSpace />
       <CHPGatewaysSection />
-      <GallerySection />
       <Testimonials />
       <StatsSection />
      
