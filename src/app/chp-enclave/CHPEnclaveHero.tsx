@@ -2,7 +2,6 @@
 
 import { useRef } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
 
 const HERO_IMAGE_URL =
@@ -32,25 +31,24 @@ export function CHPEnclaveHero() {
           className="object-cover object-center"
         />
       </div>
-      <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/15 to-black/55" />
+      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/40 to-black/55" />
       <motion.div
         style={{ y: contentY, opacity: contentOpacity }}
-        className="absolute inset-0 flex flex-col items-center justify-center px-4 text-center sm:px-6"
+        className="absolute inset-0 flex flex-col items-center justify-center px-5 pb-6 text-center sm:px-8 sm:pb-10"
       >
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-green-900 border border-green-700 text-white text-xs font-semibold uppercase tracking-wider mb-6 -mt-30">
-          <span className="h-px w-8 bg-orange-400/70" />
-          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-white-400">
-            A New Way to Belong
-          </p>
-          <span className="h-px w-8 bg-orange-400/70" />
-        </div>
-        <h1 className="mb-5 max-w-5xl text-[28px] font-bold leading-[1.08] tracking-tight text-white drop-shadow-sm sm:text-[40px] md:text-[50px] xl:text-[62px]">
+        <p className="mb-4 rounded-full border border-white/30 bg-black/25 px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-white sm:mb-5 sm:px-4 sm:text-xs">
+          A New Way to Belong
+        </p>
+        <h1 className="max-w-full font-serif text-[clamp(2.25rem,6vw,5rem)] font-medium leading-[1.06] tracking-[-0.025em] text-white drop-shadow-md">
           CHP Enclave
         </h1>
-        <p className="max-w-3xl text-sm leading-relaxed text-white/90 drop-shadow-sm sm:text-base md:text-lg">
-          <b>Second Home above Clouds.</b>
-          <br />
-          <b>Built for Professionals. Blessed by Himalayas</b>
+        <p className="mt-4 max-w-xl text-white drop-shadow-md sm:mt-5">
+          <span className="block text-base font-medium leading-snug sm:text-xl">
+            Second Home above Clouds.
+          </span>
+          <span className="mt-2 block text-sm font-normal leading-relaxed text-white/90 sm:text-base">
+            Built for Professionals. Blessed by Himalayas
+          </span>
         </p>
       </motion.div>
     </section>
