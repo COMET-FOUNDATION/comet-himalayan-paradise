@@ -25,15 +25,17 @@ export default function HomePage() {
     <>
       <Marquee />
       <Hero />
-      <WhyCHP />
-      <ExperiencesSection />
-      <GallerySection />
-      <PopularTreks />
-      <CHPFacilities />
-      <PurposeDrivenSpace />
-      <CHPGatewaysSection />
-      <Testimonials />
-      <StatsSection />
+      <div className="[&>section:nth-child(odd)]:bg-stone-50 [&>section:nth-child(even)]:bg-white">
+        <WhyCHP />
+        <ExperiencesSection />
+        <GallerySection />
+        <PopularTreks />
+        <CHPFacilities />
+        <PurposeDrivenSpace />
+        <CHPGatewaysSection />
+        <Testimonials />
+        <StatsSection />
+      </div>
      
     </>
   );
