@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, Compass } from "lucide-react";
+import { ArrowLeft, ArrowRight, Compass } from "lucide-react";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { AboutHero } from "@/components/about/AboutHero";
 import type { ReactNode } from "react";
@@ -138,36 +138,19 @@ export default function AboutPage() {
               </div>
 
               <h2 className="text-slate-800 text-3xl sm:text-4xl font-bold mb-6 leading-tight">
-                Welcome to CHP
+                It started with one Himalayan home
               </h2>
 
-              <div className="space-y-4 text-justify text-slate-600 leading-relaxed text-base">
+              <div className="space-y-4 text-slate-600 leading-relaxed text-base">
                 <p>
-                  Comet Himalayan Paradise (CHP) is a unique Himalayan
-                  destination where{" "}
-                  <Highlight>
-                    nature, adventure, wellness, culture, and community living
-                  </Highlight>{" "}
-                  come together in one inspiring ecosystem. Nestled amidst the
-                  pristine mountains of Uttarakhand, CHP offers authentic
-                  experiences ranging from scenic treks, village homestays,
-                  cottage stays, and Himalayan camping to wellness retreats,
-                  organic farming, cultural immersion, and outdoor learning.
+                  Comet Himalayan Paradise (CHP) began with a single traditional
+                  home in Uttarakhand. We welcomed guests who wanted to experience
+                  village life in the mountains.
                 </p>
 
                 <p>
-                  Whether you&apos;re seeking a{" "}
-                  <Highlight>second home in the Himalayas</Highlight>, a
-                  peaceful escape, an adventurous holiday, a remote work
-                  destination, or a meaningful connection with Himalayan life,
-                  CHP provides unforgettable experiences for families,
-                  students, nature lovers, corporate groups, and explorers of
-                  all ages.
-                </p>
-
-                <p className="font-semibold text-slate-800 text-justify rounded-r-xl border-l-4 border-orange-400 bg-orange-50 pl-4 pr-4 py-3">
-                  Experience the Himalayas. Live the Culture. Create Lifelong
-                  Memories.
+                  That first home led to guided walks, treks, and a cottage
+                  community for people who wanted a place to return to.
                 </p>
               </div>
             </ScrollReveal>
@@ -201,119 +184,53 @@ export default function AboutPage() {
       </section>
 
       {/* =====================================================
-          CHP CORP FOOTPRINTS
+          TIMELINE
       ===================================================== */}
-      <section
-        id="corp-footprints"
-        className="py-8 sm:py-10 bg-stone-50 overflow-hidden"
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 items-center gap-8 lg:gap-10">
-            <ScrollReveal direction="left">
-              <div className="group flex w-full justify-center lg:justify-start">
-                <div className="overflow-hidden">
-                  <Image
-                    src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/a83d7a70-f05c-4a6f-8e09-6c3e1dc090ac-scaled-corp-footprints.webp"
-                    alt="Organizations who have chosen CHP"
-                    width={550}
-                    height={390}
-                    sizes="(max-width: 1024px) 100vw, 40vw"
-                    className={IMAGE_FRAME_CLASS}
-                  />
-                </div>
-              </div>
-            </ScrollReveal>
+      <section className="py-8 sm:py-10 bg-white overflow-hidden">
+        <div className="text-center px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-center gap-3 mb-4">
+            <span className="h-px w-8 bg-orange-400" />
 
-            <ScrollReveal direction="right">
-              <div className="flex-1">
-                <h2 className="text-slate-800 text-3xl sm:text-4xl font-bold mb-6 leading-tight">
-                  CHP Corp Footprints
-                </h2>
+            <p className="text-orange-500 text-xs font-semibold uppercase tracking-[0.2em]">
+              Our Journey
+            </p>
 
-                <p className="text-slate-600 leading-relaxed text-lg text-justify">
-                  Working on our mission to connect visionary leaders with the
-                  Himalayas,{" "}
-                  <Highlight>professionals and industry leaders</Highlight> from
-                  the following organizations have already chosen CHP as their
-                  second home.
-                </p>
-
-                <a
-                  href="/contact"
-                  className="mt-4 inline-block text-blue-600 hover:text-blue-800 font-medium underline transition-colors"
-                >
-                  Click here to join the CHP Group
-                </a>
-              </div>
-            </ScrollReveal>
+            <span className="h-px w-8 bg-orange-400" />
           </div>
         </div>
-      </section>
 
-      {/* =====================================================
-          THINGS TO DO
-      ===================================================== */}
-      <section
-        id="things-to-do"
-        className="py-8 sm:py-10 bg-white overflow-hidden"
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-center">
-            <ScrollReveal direction="left">
-              <div className="flex items-center gap-3 mb-4">
-                <span className="h-px w-8 bg-orange-500" />
+        {/* Full-width timeline image */}
+        <div className="relative w-screen left-1/2 -translate-x-1/2 overflow-hidden">
+          <img
+            src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/public/73f1c326-34be-421b-bbce-a927c76250bf-chp-making-of-chp-12-year-wide.webp"
+            alt="The making of CHP - 12 year journey"
+            className="block w-full h-auto object-cover"
+          />
+        </div>
 
-                <p className="text-orange-500 text-xs font-semibold uppercase tracking-[0.2em]">
-                  Experiences
-                </p>
-              </div>
-
-              <h2 className="text-slate-800 text-3xl sm:text-4xl font-bold mb-6 leading-tight">
-                Things to Do
-              </h2>
-
-              <p className="text-slate-600 leading-relaxed text-lg text-justify">
-                CHP offers a{" "}
-                <Highlight>complete Himalayan experience</Highlight> with
-                nature, adventure, wellness, spirituality, and community
-                living. From scenic treks and village walks to remote work,
-                cultural experiences, and wellness retreats, every visit
-                creates lasting memories.
-              </p>
-            </ScrollReveal>
-
-            <ScrollReveal direction="right">
-              <div className="group relative mx-auto mt-6 w-full max-w-md lg:mt-0">
-                <div className="overflow-hidden">
-                  <Image
-                    src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/a87aeb9b-4231-4bf0-a7aa-2987fc4df906-scaled-thingstodo.webp"
-                    alt="Things to do at CHP Himalayan Paradise"
-                    width={640}
-                    height={480}
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    className={IMAGE_FRAME_CLASS}
-                  />
-
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                </div>
-
-                <div className="absolute -top-5 -right-5 bg-green-50 rounded-2xl p-3.5 shadow-xl flex items-center gap-2.5">
-                  <div className="w-9 h-9 rounded-xl bg-green-100 flex items-center justify-center shrink-0">
-                    <Compass className="w-5 h-5 text-green-700" />
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
+          <div className="relative pl-8 border-l-2 border-green-900/15 space-y-6">
+            {timeline.map((item, i) => (
+              <ScrollReveal key={item.year} delay={i * 0.08}>
+                <div className="relative">
+                  <div className="absolute -left-[33px] w-6 h-6 rounded-full bg-green-900 border-4 border-white shadow flex items-center justify-center">
+                    <div className="w-2 h-2 rounded-full bg-white" />
                   </div>
 
-                  <div>
-                    <p className="text-green-900 text-sm font-bold leading-none">
-                      Explore
-                    </p>
+                  <span className="text-green-700 font-bold text-xs uppercase tracking-wider">
+                    {item.year}
+                  </span>
 
-                    <p className="text-slate-500 text-[11px] mt-1">
-                      Every trail & tradition
-                    </p>
-                  </div>
+                  <h3 className="text-slate-800 font-bold text-lg mt-1 mb-2">
+                    {item.title}
+                  </h3>
+
+                  <p className="text-slate-600 text-sm leading-relaxed text-justify">
+                    {item.description}
+                  </p>
                 </div>
-              </div>
-            </ScrollReveal>
+              </ScrollReveal>
+            ))}
           </div>
         </div>
       </section>
@@ -395,68 +312,134 @@ export default function AboutPage() {
       </section>
 
       {/* =====================================================
-          TIMELINE
+          CHP CORP FOOTPRINTS
       ===================================================== */}
-      <section className="py-8 sm:py-10 bg-white overflow-hidden">
-        <div className="text-center px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-center gap-3 mb-4">
-            <span className="h-px w-8 bg-orange-400" />
-
-            <p className="text-orange-500 text-xs font-semibold uppercase tracking-[0.2em]">
-              Our Journey
-            </p>
-
-            <span className="h-px w-8 bg-orange-400" />
-          </div>
-        </div>
-
-        {/* Full-width timeline image */}
-        <div className="relative w-screen left-1/2 -translate-x-1/2 overflow-hidden">
-          <img
-            src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/public/73f1c326-34be-421b-bbce-a927c76250bf-chp-making-of-chp-12-year-wide.webp"
-            alt="The making of CHP - 12 year journey"
-            className="block w-full h-auto object-cover"
-          />
-        </div>
-
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
-          <div className="relative pl-8 border-l-2 border-green-900/15 space-y-6">
-            {timeline.map((item, i) => (
-              <ScrollReveal key={item.year} delay={i * 0.08}>
-                <div className="relative">
-                  <div className="absolute -left-[33px] w-6 h-6 rounded-full bg-green-900 border-4 border-white shadow flex items-center justify-center">
-                    <div className="w-2 h-2 rounded-full bg-white" />
-                  </div>
-
-                  <span className="text-green-700 font-bold text-xs uppercase tracking-wider">
-                    {item.year}
-                  </span>
-
-                  <h3 className="text-slate-800 font-bold text-lg mt-1 mb-2">
-                    {item.title}
-                  </h3>
-
-                  <p className="text-slate-600 text-sm leading-relaxed text-justify">
-                    {item.description}
-                  </p>
+      <section
+        id="corp-footprints"
+        className="py-8 sm:py-10 bg-stone-50 overflow-hidden"
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 items-center gap-8 lg:gap-10">
+            <ScrollReveal direction="left">
+              <div className="group flex w-full justify-center lg:justify-start">
+                <div className="overflow-hidden">
+                  <Image
+                    src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/a83d7a70-f05c-4a6f-8e09-6c3e1dc090ac-scaled-corp-footprints.webp"
+                    alt="Organizations who have chosen CHP"
+                    width={550}
+                    height={390}
+                    sizes="(max-width: 1024px) 100vw, 40vw"
+                    className={IMAGE_FRAME_CLASS}
+                  />
                 </div>
-              </ScrollReveal>
-            ))}
+              </div>
+            </ScrollReveal>
+
+            <ScrollReveal direction="right">
+              <div className="flex-1">
+                <h2 className="text-slate-800 text-3xl sm:text-4xl font-bold mb-6 leading-tight">
+                  CHP Corp Footprints
+                </h2>
+
+                <p className="text-slate-600 leading-relaxed text-lg text-justify">
+                  Working on our mission to connect visionary leaders with the
+                  Himalayas,{" "}
+                  <Highlight>professionals and industry leaders</Highlight> from
+                  the following organizations have already chosen CHP as their
+                  second home.
+                </p>
+
+                <a
+                  href="/contact"
+                  className="mt-4 inline-block text-blue-600 hover:text-blue-800 font-medium underline transition-colors"
+                >
+                  Click here to join the CHP Group
+                </a>
+              </div>
+            </ScrollReveal>
           </div>
         </div>
       </section>
 
       {/* =====================================================
-          BACK TO HOME
-          Simple bottom navigation button — no CTA banner.
+          THINGS TO DO
       ===================================================== */}
+      <section
+        id="things-to-do"
+        className="py-8 sm:py-10 bg-white overflow-hidden"
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-center">
+            <ScrollReveal direction="left">
+              <div className="flex items-center gap-3 mb-4">
+                <span className="h-px w-8 bg-orange-500" />
+
+                <p className="text-orange-500 text-xs font-semibold uppercase tracking-[0.2em]">
+                  Experiences
+                </p>
+              </div>
+
+              <h2 className="text-slate-800 text-3xl sm:text-4xl font-bold mb-6 leading-tight">
+                Things to Do
+              </h2>
+
+              <p className="text-slate-600 leading-relaxed text-lg">
+                Explore guided treks and village walks, spend a night at a
+                Himalayan camp, or slow down at a wellness retreat.
+              </p>
+            </ScrollReveal>
+
+            <ScrollReveal direction="right">
+              <div className="group relative mx-auto mt-6 w-full max-w-md lg:mt-0">
+                <div className="overflow-hidden">
+                  <Image
+                    src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/a87aeb9b-4231-4bf0-a7aa-2987fc4df906-scaled-thingstodo.webp"
+                    alt="Things to do at CHP Himalayan Paradise"
+                    width={640}
+                    height={480}
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className={IMAGE_FRAME_CLASS}
+                  />
+
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                </div>
+
+                <div className="absolute -top-5 -right-5 bg-green-50 rounded-2xl p-3.5 shadow-xl flex items-center gap-2.5">
+                  <div className="w-9 h-9 rounded-xl bg-green-100 flex items-center justify-center shrink-0">
+                    <Compass className="w-5 h-5 text-green-700" />
+                  </div>
+
+                  <div>
+                    <p className="text-green-900 text-sm font-bold leading-none">
+                      Explore
+                    </p>
+
+                    <p className="text-slate-500 text-[11px] mt-1">
+                      Every trail & tradition
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </ScrollReveal>
+          </div>
+        </div>
+      </section>
+
+      {/* Next steps */}
       <section className="border-t border-stone-200 bg-white py-10">
-        <div className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-center gap-4 px-4 sm:flex-row sm:px-6 lg:px-8">
+          <Link
+            href="/chp-enclave"
+            className="inline-flex items-center gap-2 rounded-full bg-green-900 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-green-800"
+          >
+            Explore CHP Enclave
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
           <Link
             href="/"
-            className="inline-flex items-center gap-2 rounded-full border border-green-900 bg-white px-5 py-2.5 text-sm font-semibold text-green-900 shadow-sm transition-all duration-200 hover:bg-green-900 hover:text-white"
+            className="inline-flex items-center gap-2 px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:text-green-900"
           >
-            <ArrowLeft className="h-4 w-4" />
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             Back to Home
           </Link>
         </div>
