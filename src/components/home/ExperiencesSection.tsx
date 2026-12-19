@@ -15,7 +15,6 @@ const experiences = [
       "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/a8e99346-84ba-403f-8890-847ef5f58f17-holiday-camp-realistic-tents-under-500kb.webp",
     href: "/camps",
     badge: "1–45 Days",
-    showCompleteImage: true,
   },
   {
     title: "Wellness Retreats",
@@ -34,7 +33,6 @@ const experiences = [
       "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/14ddf32d-9ae0-4374-ba2a-97138e59261a-wildlife-nature-under-500kb.webp",
     href: "/experiences",
     badge: "All Year",
-    showCompleteImage: true,
   },
   {
     title: "Cultural Experiences",
@@ -92,7 +90,7 @@ export function ExperiencesSection() {
                       alt={exp.title}
                       fill
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      className={`${exp.showCompleteImage ? "object-contain" : "object-cover"} transition-transform duration-500 group-hover:scale-[1.03]`}
+                      className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                     />
                   </div>
 
