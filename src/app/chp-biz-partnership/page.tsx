@@ -441,6 +441,25 @@ export default function CHPBizPartnershipPage() {
         </div>
       </section>
 
+      <section id="partnership-options" className="scroll-mt-20 border-t border-slate-200 bg-white py-12">
+        <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-10">
+          <h2 className="text-3xl font-bold tracking-tight text-slate-950">Partnership Options</h2>
+          <p className="mt-3 text-slate-600">Choose the opportunity you would like to explore.</p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            {[
+              ["Dream Space", "/dream-spaces"],
+              ["Business Facility", "/biz-facilities"],
+              ["Exclusive Private Spaces", "/exclusive-private-spaces"],
+              ["Investment Options", "/business-investment"],
+            ].map(([label, href]) => (
+              <Link key={href} href={href} className="rounded-full bg-emerald-950 px-5 py-3 text-sm font-semibold text-white hover:bg-emerald-800">
+                {label}
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* =========================================================
           WHY PARTNER
       ========================================================== */}

@@ -235,9 +235,19 @@ export default function CHPEnclavePage() {
             </ScrollReveal>
           </div>
 
-          {/* Book a cottage: centered below the spirituality section */}
-          <div className="mt-8 flex justify-center">
-            <Link href="/contact?tab=cottage" className={BUTTON_CLASS}>
+        </div>
+      </section>
+
+      <section id="homestay-services" className="scroll-mt-20 bg-stone-50 py-12">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 className="text-3xl font-bold text-slate-800">Homestay Services</h2>
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-slate-600">
+            Stay with a Kumaoni family, share home-cooked meals, and experience daily life in the hills.
+            You can also explore cottage stays and enquire about dates for your visit.
+          </p>
+          <div className="mt-6 flex flex-wrap items-center gap-5">
+            <Link href="/accommodation" className={BUTTON_CLASS}>Explore homestay options</Link>
+            <Link href="/bookings/cottage" className="inline-flex items-center gap-2 font-semibold text-green-900 underline underline-offset-4">
               <CalendarCheck className="h-4 w-4" /> Book a Cottage
             </Link>
           </div>
