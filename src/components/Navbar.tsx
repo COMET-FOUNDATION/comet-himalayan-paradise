@@ -21,20 +21,20 @@ const navGroups = [
   {
     label: "Explore CHP",
     items: [
-      { href: "/why-chp", label: "Why Choose CHP" },
       { href: "/chp-enclave", label: "CHP Enclave" },
       { href: "/camps", label: "Holiday Camp" },
       { href: "/treks", label: "Treks & Trails" },
-      { href: "/gallery", label: "CHP Gallery" },
       { href: "/facilities", label: "Remote Work from himalayas" },
+      { href: "/why-chp", label: "Why Choose CHP" },
+      { href: "/gallery", label: "CHP Gallery" },
     ],
   },
   {
     label: "CHP Business Opportunities",
     items: [
+      { href: "/group-ownership-model", label: "Group Ownership Model" },
       { href: "/chp-biz-partnership", label: "CHP Business Partnership" },
       { href: "/growth-partner", label: "CHP Growth Partnership" },
-      { href: "/group-ownership-model", label: "Group Ownership Model" },
       { href: "/business-investment", label: "Investment Options" },
     ],
   },
