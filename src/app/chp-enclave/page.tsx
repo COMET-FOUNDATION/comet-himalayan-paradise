@@ -248,7 +248,7 @@ export default function CHPEnclavePage() {
           <div className="mt-6 flex flex-wrap items-center gap-5">
             <Link href="/accommodation" className={BUTTON_CLASS}>Explore homestay options</Link>
             <Link href="/bookings/cottage" className="inline-flex items-center gap-2 font-semibold text-green-900 underline underline-offset-4">
-              <CalendarCheck className="h-4 w-4" /> Book a Cottage
+              <CalendarCheck className="h-4 w-4" /> Homestay Booking
             </Link>
           </div>
         </div>

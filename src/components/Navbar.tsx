@@ -41,9 +41,10 @@ const navGroups = [
   {
     label: "Bookings",
     items: [
-      { href: "/bookings/cottage", label: "Cottage" },
+      { href: "/bookings/cottage", label: "Homestay Booking" },
       { href: "/camp-activities/book?type=stay", label: "Holiday Camp" },
       { href: "/book-a-trek", label: "Treks & Trails" },
+      { href: "/bookings/plot", label: "Plot Booking" },
     ],
   },
 ];
