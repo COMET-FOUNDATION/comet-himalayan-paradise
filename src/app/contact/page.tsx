@@ -5,8 +5,7 @@ import { useEnquiry } from "@/lib/useEnquiry";
 import { useState, Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
-import { useSearchParams } from "next/navigation";
+import { redirect, useSearchParams } from "next/navigation";
 import {
   Phone,
   Mail,
@@ -14,89 +13,10 @@ import {
   Share2,
   Globe,
   Video,
-  Send,
-  CheckCircle2,
-  MessageSquare,
-  Map,
-  Home,
-  Sparkles,
-  Tent,
 } from "lucide-react";
 import { siteEmails } from "@/lib/siteContact";
 
-/* ─── Tab definitions ────────────────────────────────────────────── */
-type TabId = "query" | "journey" | "cottage" | "dreamspace";
-
-interface Tab {
-  id: TabId | "camp";
-  label: string;
-  icon: React.ReactNode;
-  shortLabel: string;
-}
-
-const tabs: Tab[] = [
-  {
-    id: "query",
-    label: "Submit Query",
-    shortLabel: "Query",
-    icon: <MessageSquare className="w-4 h-4" />,
-  },
-  {
-    id: "journey",
-    label: "Plan Your Journey",
-    shortLabel: "Journey",
-    icon: <Map className="w-4 h-4" />,
-  },
-  {
-    id: "cottage",
-    label: "Book for Cottage",
-    shortLabel: "Cottage",
-    icon: <Home className="w-4 h-4" />,
-  },
-  {
-    id: "dreamspace",
-    label: "Book for Dream Space",
-    shortLabel: "Dream Space",
-    icon: <Sparkles className="w-4 h-4" />,
-  },
-  {
-    id: "camp",
-    label: "Book for Holiday Camp",
-    shortLabel: "Holiday Camp",
-    icon: <Tent className="w-4 h-4" />,
-  },
-];
-
-/* ─── Shared input / select styles ──────────────────────────────── */
-const inputCls =
-  "w-full border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-800 placeholder:text-slate-300 focus:outline-none focus:ring-2 focus:ring-green-900/20 focus:border-green-700 transition-colors";
-const labelCls = "block text-xs font-semibold text-slate-600 mb-1.5";
-
-/* ─── Success message ────────────────────────────────────────────── */
-function SuccessState({ onReset }: { onReset: () => void }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.95 }}
-      animate={{ opacity: 1, scale: 1 }}
-      className="flex flex-col items-center justify-center text-center py-16"
-    >
-      <div className="w-16 h-16 bg-green-50 rounded-full flex items-center justify-center mb-4">
-        <CheckCircle2 className="w-8 h-8 text-green-600" />
-      </div>
-      <h3 className="text-slate-800 text-xl font-bold mb-2">Request Sent!</h3>
-      <p className="text-slate-500 text-sm max-w-xs leading-relaxed mb-6">
-        Thank you for reaching out. Our team will get back to you within 24
-        hours with a personalised response.
-      </p>
-      <button
-        onClick={onReset}
-        className="text-green-800 border border-green-800 text-sm font-semibold px-5 py-2 rounded-xl hover:bg-green-50 transition-colors"
-      >
-        Submit Another
-      </button>
-    </motion.div>
-  );
-}
+import { inputCls, labelCls, SuccessState, SubmitButton, FooterNote } from "@/components/enquiries/FormElements";
 
 /* ─── Tab: Submit Query ──────────────────────────────────────────── */
 function QueryTab() {
@@ -277,123 +197,6 @@ function JourneyTab() {
   );
 }
 
-/* ─── Tab: Book for Cottage ──────────────────────────────────────── */
-const cottageTypes = [
-  "Hilltop Cottage",
-  "Forest Cottage",
-  "Valley View Cottage",
-  "Luxury Cottage",
-  "Budget Cottage",
-];
-
-function CottageTab() {
-  const [form, setForm] = useState({
-    name: "", email: "", phone: "", cottageType: "",
-    checkIn: "", checkOut: "", guests: "", requirements: "",
-  });
-  const [submitted, setSubmitted] = useState(false);
-  const { submit, loading, error } = useEnquiry("cottage");
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (await submit(form)) setSubmitted(true);
-  };
-
-  if (submitted) return <SuccessState onReset={() => setSubmitted(false)} />;
-
-  return (
-    <form onSubmit={handleSubmit} className="space-y-5">
-      <div>
-        <h2 className="text-slate-800 text-xl font-bold mb-1">Book a Cottage</h2>
-        <p className="text-slate-400 text-sm">
-          Reserve your cosy Himalayan cottage — wake up to mountain views every morning.
-        </p>
-      </div>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div>
-          <label htmlFor="cottage-name" className={labelCls}>Full Name *</label>
-          <input id="cottage-name" autoComplete="name" required type="text" value={form.name}
-            onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-            placeholder="Your name" className={inputCls} />
-        </div>
-        <div>
-          <label htmlFor="cottage-email" className={labelCls}>Email Address *</label>
-          <input id="cottage-email" autoComplete="email" required type="email" value={form.email}
-            onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
-            placeholder="your@email.com" className={inputCls} />
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div>
-          <label htmlFor="cottage-phone" className={labelCls}>Phone Number *</label>
-          <input id="cottage-phone" autoComplete="tel" required type="tel" value={form.phone}
-            onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))}
-            placeholder="+91 XXXXX XXXXX" className={inputCls} />
-        </div>
-        <div>
-          <label htmlFor="cottage-guests" className={labelCls}>Number of Guests</label>
-          <select id="cottage-guests" value={form.guests}
-            onChange={(e) => setForm((f) => ({ ...f, guests: e.target.value }))}
-            className={inputCls}>
-            <option value="">Select guests</option>
-            <option>1 Guest</option>
-            <option>2 Guests</option>
-            <option>3–4 Guests</option>
-            <option>5–6 Guests</option>
-            <option>7+ Guests</option>
-          </select>
-        </div>
-      </div>
-
-      <div>
-        <p id="cottage-types-label" className={labelCls}>Preferred Cottage Type</p>
-        <div role="group" aria-labelledby="cottage-types-label" className="flex flex-wrap gap-2">
-          {cottageTypes.map((ct) => (
-            <button key={ct} type="button"
-              onClick={() => setForm((f) => ({ ...f, cottageType: f.cottageType === ct ? "" : ct }))}
-              aria-pressed={form.cottageType === ct}
-              className={`min-h-10 text-xs font-semibold px-3.5 py-2 rounded-full border transition-colors ${form.cottageType === ct
-                  ? "bg-green-900 text-white border-green-900"
-                  : "bg-white text-slate-600 border-slate-200 hover:border-green-900/30 hover:text-green-900"
-                }`}>
-              {ct}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div>
-          <label htmlFor="cottage-checkin" className={labelCls}>Check-In Date *</label>
-          <input id="cottage-checkin" required type="date" value={form.checkIn}
-            onChange={(e) => setForm((f) => ({ ...f, checkIn: e.target.value }))}
-            className={inputCls} />
-        </div>
-        <div>
-          <label htmlFor="cottage-checkout" className={labelCls}>Check-Out Date *</label>
-          <input id="cottage-checkout" required type="date" value={form.checkOut}
-            onChange={(e) => setForm((f) => ({ ...f, checkOut: e.target.value }))}
-            className={inputCls} />
-        </div>
-      </div>
-
-      <div>
-        <label htmlFor="cottage-requirements" className={labelCls}>Special Requirements</label>
-        <textarea id="cottage-requirements" rows={3} value={form.requirements}
-          onChange={(e) => setForm((f) => ({ ...f, requirements: e.target.value }))}
-          placeholder="Dietary preferences, accessibility needs, celebration setup, etc."
-          className={`${inputCls} resize-none`} />
-      </div>
-
-      {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
-      <SubmitButton loading={loading} label="Book My Cottage" />
-      <FooterNote />
-    </form>
-  );
-}
-
 /* ─── Tab: Book for Dream Space ──────────────────────────────────── */
 const dreamSpaceTypes = [
   "Remote Work Studio",
@@ -506,49 +309,11 @@ function DreamSpaceTab() {
   );
 }
 
-/* ─── Shared sub-components ──────────────────────────────────────── */
-function SubmitButton({ loading, label }: { loading: boolean; label: string }) {
-  return (
-    <button type="submit" disabled={loading}
-      className="w-full bg-green-900 hover:bg-green-800 disabled:opacity-60 text-white font-semibold py-4 rounded-xl transition-colors flex items-center justify-center gap-2">
-      {loading ? (
-        <>
-          <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-          Sending…
-        </>
-      ) : (
-        <>
-          <Send className="w-4 h-4" />
-          {label}
-        </>
-      )}
-    </button>
-  );
-}
-
-function FooterNote() {
-  return (
-    <p className="text-slate-400 text-xs text-center">
-      We respond within 24 hours · No spam · Your information is secure
-    </p>
-  );
-}
-
 /* ─── Page ───────────────────────────────────────────────────────── */
 function ContactPageInner() {
   const searchParams = useSearchParams();
-  const initialTab = (searchParams.get("tab") as TabId) ?? "query";
-  const validTabs: TabId[] = ["query", "journey", "cottage", "dreamspace"];
-  const [activeTab, setActiveTab] = useState<TabId>(
-    validTabs.includes(initialTab) ? initialTab : "query"
-  );
-
-  const tabContent: Record<TabId, React.ReactNode> = {
-    query: <QueryTab />,
-    journey: <JourneyTab />,
-    cottage: <CottageTab />,
-    dreamspace: <DreamSpaceTab />,
-  };
+  const tab = searchParams.get("tab");
+  if (tab === "cottage") redirect("/bookings/cottage");
 
   return (
     <>
@@ -569,10 +334,10 @@ function ContactPageInner() {
             Get in Touch
           </p>
           <h1 className="text-white text-4xl sm:text-5xl font-bold tracking-tight mb-3">
-            Enter the CHP Himalayan Paradise Ecosystem
+            Contact CHP
           </h1>
           <p className="text-white/75 text-base max-w-xl">
-            Your Himalayan Dream Is Closer Than You Think — Connect with CHP Today.
+            Find our address, call the team, or send a general enquiry.
           </p>
         </div>
       </section>
@@ -720,54 +485,22 @@ function ContactPageInner() {
               </div>
             </div>
 
-            {/* ── Right: Tabbed forms ────────────────────────────── */}
+            {/* ── Right: Enquiry form ────────────────────────────── */}
             <div className="lg:col-span-3">
               <div className="bg-white rounded-2xl shadow-sm overflow-hidden">
 
-                {/* Tab bar */}
-                <div className="flex overflow-x-auto border-b border-slate-100" aria-label="Contact request types">
-                  {tabs.map((tab) => (
-                    tab.id === "camp" ? (
-                      <Link
-                        key={tab.id}
-                        href="/camp-activities/book?type=stay"
-                        className="flex min-h-12 items-center gap-1.5 border-b-2 border-transparent px-4 py-4 text-xs font-semibold whitespace-nowrap text-slate-600 transition-colors hover:text-slate-800"
-                      >
-                        {tab.icon}
-                        <span className="hidden sm:inline">{tab.label}</span>
-                        <span className="sm:hidden">{tab.shortLabel}</span>
-                      </Link>
-                    ) : (
-                      <button
-                        key={tab.id}
-                        onClick={() => { if (tab.id !== "camp") setActiveTab(tab.id); }}
-                        aria-pressed={activeTab === tab.id}
-                        className={`flex min-h-12 items-center gap-1.5 border-b-2 -mb-px px-4 py-4 text-xs font-semibold whitespace-nowrap transition-colors ${activeTab === tab.id
-                            ? "border-green-800 text-green-800"
-                            : "border-transparent text-slate-400 hover:text-slate-700"
-                          }`}
-                      >
-                        {tab.icon}
-                        <span className="hidden sm:inline">{tab.label}</span>
-                        <span className="sm:hidden">{tab.shortLabel}</span>
-                      </button>
-                    )
-                  ))}
-                </div>
-
-                {/* Tab content */}
                 <div className="p-5 sm:p-8">
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      key={activeTab}
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -6 }}
-                      transition={{ duration: 0.2 }}
-                    >
-                      {tabContent[activeTab]}
-                    </motion.div>
-                  </AnimatePresence>
+                  {tab === "dreamspace" ? <DreamSpaceTab /> : tab === "journey" ? <JourneyTab /> : <QueryTab />}
+                </div>
+                <div className="flex flex-wrap gap-5 border-t border-stone-100 px-5 py-4 text-sm font-medium text-green-900 sm:px-8">
+                  {tab === "journey" || tab === "dreamspace" ? (
+                    <Link href="/contact" className="underline underline-offset-4">General enquiry</Link>
+                  ) : (
+                    <>
+                      <Link href="/contact?tab=journey" className="underline underline-offset-4">Plan your journey</Link>
+                      <Link href="/contact?tab=dreamspace" className="underline underline-offset-4">Enquire about a dream space</Link>
+                    </>
+                  )}
                 </div>
               </div>
             </div>

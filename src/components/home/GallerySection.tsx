@@ -23,6 +23,11 @@ export function GallerySection() {
             </Link>
           ))}
         </div>
+        <div className="mt-8 text-center">
+          <Link href="/gallery" className="inline-flex rounded-full bg-green-900 px-6 py-3 text-sm font-semibold text-white hover:bg-green-800">
+            View complete gallery
+          </Link>
+        </div>
       </div>
     </section>
   );
