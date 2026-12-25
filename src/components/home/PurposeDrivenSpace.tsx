@@ -11,20 +11,12 @@ import {
 
 const spaces = [
   {
-    title: "Comet Services",
+    title: "Comet Educational Services",
     description:
-      "Concierge support for travel, stay, and on-ground logistics — handled end-to-end by the Comet team.",
+      "Mentoring, career guidance, and IT training for students in remote and underserved communities.",
     image:
       "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/91ae7f82-7142-4620-b99a-76043a52f9fe-education-square.webp",
     href: "/comet-educational-services",
-  },
-  {
-    title: "Gaushala",
-    description:
-      "A traditional cattle farm woven into daily life at CHP, reflecting our commitment to rural Himalayan heritage.",
-    image:
-      "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/6afaa741-dd2f-4bb3-b145-ebc25d58448e-cow-care-square.webp",
-    href: "/purpose-driven-space",
   },
   {
     title: "Sanatan Dev Sthal",
@@ -33,14 +25,6 @@ const spaces = [
     image:
       "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/comet-gaushala/80b82943-02a1-446b-b910-6a81bd8e44ae-sanatan-dev-sthal-header.webp",
     href: "/sanaatan-isht-dev-sthal",
-  },
-  {
-    title: "Himalayan Organic & Medicinal Farming",
-    description:
-      "Sustainable Himalayan farming that preserves traditional knowledge and nurtures natural wellness.",
-    image:
-      "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/8970d740-c10c-40fb-8c3f-b28b0678d484-organic-herbal-farm-square.webp",
-    href: "/organic",
   },
 ];
 
@@ -57,7 +41,7 @@ export function PurposeDrivenSpace() {
         />
 
         <StaggerContainer
-          className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4"
+          className="mx-auto mt-10 grid max-w-4xl gap-6 sm:grid-cols-2"
           staggerDelay={0.08}
         >
           {spaces.map((space) => (
@@ -70,13 +54,13 @@ export function PurposeDrivenSpace() {
                 <motion.article
                   whileHover={{ y: -5 }}
                   transition={{ duration: 0.25 }}
-                  className="group relative aspect-square h-full cursor-pointer overflow-hidden rounded-2xl shadow-sm transition-shadow duration-300 hover:shadow-xl hover:shadow-black/12"
+                  className="group relative aspect-[4/3] h-full cursor-pointer overflow-hidden rounded-2xl shadow-sm transition-shadow duration-300 hover:shadow-xl hover:shadow-black/12"
                 >
                   <Image
                     src={space.image}
                     alt={space.title}
                     fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 440px"
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                   />
 

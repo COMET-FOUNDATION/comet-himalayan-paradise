@@ -28,13 +28,13 @@ export default function HomePage() {
       <div className="[&>section:nth-child(odd)]:bg-stone-50 [&>section:nth-child(even)]:bg-white">
         <WhyCHP />
         <ExperiencesSection />
-        <GallerySection />
         <PopularTreks />
         <CHPFacilities />
         <PurposeDrivenSpace />
         <CHPGatewaysSection />
         <Testimonials />
         <StatsSection />
+        <GallerySection />
       </div>
      
     </>

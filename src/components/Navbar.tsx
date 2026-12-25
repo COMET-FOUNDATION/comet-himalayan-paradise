@@ -21,38 +21,29 @@ const navGroups = [
   {
     label: "Explore CHP",
     items: [
-      { href: "/why-chp", label: "Why Choose CHP" },
       { href: "/chp-enclave", label: "CHP Enclave" },
-      { href: "/accommodation", label: "Homestay" },
       { href: "/camps", label: "Holiday Camp" },
       { href: "/treks", label: "Treks & Trails" },
-      { href: "/experiences", label: "Experiences" },
-      { href: "/gallery", label: "CHP Gallery" },
       { href: "/facilities", label: "Remote Work from himalayas" },
-      { href: "/health-retreat-program", label: "Health & Wellness Retreats" },
-      { href: "/chp-operations", label: "CHP Shared Services" },
+      { href: "/why-chp", label: "Why Choose CHP" },
+      { href: "/gallery", label: "CHP Gallery" },
     ],
   },
   {
     label: "CHP Business Opportunities",
     items: [
+      { href: "/group-ownership-model", label: "Group Ownership Model" },
       { href: "/chp-biz-partnership", label: "CHP Business Partnership" },
       { href: "/growth-partner", label: "CHP Growth Partnership" },
-      { href: "/group-ownership-model", label: "Group Ownership Model" },
       { href: "/business-investment", label: "Investment Options" },
-      { href: "/dream-spaces", label: "Dream Space" },
-      { href: "/biz-facilities", label: "Business Facility" },
-      { href: "/exclusive-private-spaces", label: "Exclusive Private Spaces" },
-      { href: "/gateways", label: "Associate with CHP" },
     ],
   },
   {
-    label: "CHP Social Impact",
+    label: "Bookings",
     items: [
-      { href: "/comet-educational-services", label: "Comet Educational Services" },
-      { href: "/purpose-driven-space", label: "CHP Gauseva" },
-      { href: "/organic", label: "Himalayan Organic & Herbal Farms" },
-      { href: "/sanaatan-isht-dev-sthal", label: "Sanatan Dev Sthal" },
+      { href: "/bookings/cottage", label: "Cottage" },
+      { href: "/camp-activities/book?type=stay", label: "Holiday Camp" },
+      { href: "/book-a-trek", label: "Treks & Trails" },
     ],
   },
 ];
@@ -188,7 +179,7 @@ export function Navbar() {
                 const isGroupActive = group.items.some(
                   (item) =>
                     item.href &&
-                    (item.href === pathname ||
+                    (item.href.split("?")[0] === pathname ||
                       pathname.startsWith(`${item.href}/`))
                 );
 
