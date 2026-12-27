@@ -79,18 +79,17 @@ export class CampBookingsService {
     const children = participants.children;
     const groupType = participants.groupType;
     if (!Number.isSafeInteger(adults) || (adults as number) < 0 || !Number.isSafeInteger(children) || (children as number) < 0 || (adults as number) + (children as number) < 1) fail('Participant counts are invalid.');
-    if (typeof groupType !== 'string' || !validGroupTypes.has(groupType)) fail('Group type is invalid.');
+    if (participants.bookingType === 'Individual') {
+      if ((adults as number) + (children as number) !== 1 || groupType !== null) fail('Individual bookings are for one person.');
+    } else if (participants.bookingType !== 'Group' || (adults as number) + (children as number) < 2 ||
+               typeof groupType !== 'string' || !validGroupTypes.has(groupType)) {
+      fail('Check the booking type, group type and participant counts.');
+    }
     if ((groupType === 'Corporate' || groupType === 'School/College') && (typeof participants.organization !== 'string' || !participants.organization.trim())) fail('Organization name is required for this group type.');
     if ((participants.organization !== null && participants.organization !== undefined && (typeof participants.organization !== 'string' || participants.organization.length > 200)) || (participants.ageGroups !== null && participants.ageGroups !== undefined && (typeof participants.ageGroups !== 'string' || participants.ageGroups.length > 300))) fail('Participant notes are too long.');
 
-    if (dto.mode === 'stay') {
-      const accommodation = dto.accommodation;
-      if (!record(accommodation)) throw new BadRequestException('Accommodation preferences are required for a stay request.');
-      if (accommodation.rooms !== null && accommodation.rooms !== undefined && (!Number.isSafeInteger(accommodation.rooms) || (accommodation.rooms as number) < 1)) fail('Requested room count is invalid.');
-      if (accommodation.guests !== null && accommodation.guests !== undefined && (!Number.isSafeInteger(accommodation.guests) || (accommodation.guests as number) < 1 || (accommodation.guests as number) > (adults as number) + (children as number))) fail('Accommodation guest count is invalid.');
-      for (const field of ['preference', 'notes'] as const) if (accommodation[field] !== null && accommodation[field] !== undefined && (typeof accommodation[field] !== 'string' || accommodation[field].length > 1500)) fail('Accommodation notes are too long.');
-    } else if (dto.accommodation !== null) {
-      fail('Accommodation preferences are only valid for a stay request.');
+    if (dto.mode !== 'activities' || dto.accommodation !== null) {
+      fail('Please use Homestay Booking for accommodation.');
     }
 
     if (!Array.isArray(dto.activitySelections) || dto.activitySelections.length !== expected.length) fail('Add activity selections for each date.');
@@ -99,11 +98,13 @@ export class CampBookingsService {
       if (!record(selection) || typeof selection.date !== 'string' || !expected.includes(selection.date) || seen.has(selection.date)) fail('Activity selection dates are invalid.');
       seen.add(selection.date as string);
       const selected = selection.activityIds;
-      if (!Array.isArray(selected) || selected.length > 6 || selected.some((id) => typeof id !== 'string' || id.length < 1 || id.length > 100) || new Set(selected).size !== selected.length) fail('Choose no more than six distinct activities per day.');
+      if (!Array.isArray(selected) || selected.length > 4 || selected.some((id) => typeof id !== 'string' || id.length < 1 || id.length > 100 || id === 'ice-breakers' || id === 'closing-ceremony') || new Set(selected).size !== selected.length) fail('Choose no more than four distinct activities per day.');
     }
 
     const contact = dto.contact;
     if (!record(contact) || typeof contact.name !== 'string' || contact.name.trim().length < 2 || contact.name.length > 120) fail('Contact name is invalid.');
+    if (typeof contact.age !== 'number' || !Number.isInteger(contact.age) || contact.age < 1 || contact.age > 125) fail('Age is invalid.');
+    if (contact.aadhaarLast4 != null && (typeof contact.aadhaarLast4 !== 'string' || !/^\d{4}$/.test(contact.aadhaarLast4))) fail('Enter only the last four digits of Aadhaar.');
     if (typeof contact.email !== 'string' || contact.email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact.email)) fail('Contact email is invalid.');
     if (typeof contact.phone !== 'string' || contact.phone.length > 40 || contact.phone.replace(/\D/g, '').length < 7) fail('Contact phone is invalid.');
     if (typeof contact.preferredMethod !== 'string' || !validContactMethods.has(contact.preferredMethod)) fail('Preferred contact method is invalid.');

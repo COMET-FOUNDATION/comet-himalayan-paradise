@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
-import { campActivityCatalog, getCampActivityBySlug } from "@/data/campActivities";
+import { bookableCampActivities, campActivityCatalog, getCampActivityBySlug } from "@/data/campActivities";
 import ClosingCeremonyPage from "@/components/camp-activities/ClosingCeremonyPage";
 
 interface Props {
@@ -106,12 +106,14 @@ export default async function CampActivityDetailPage({ params }: Props) {
             >
               Camp activities
             </Link>
-            <Link
-              href={`/camp-activities/book?activity=${activity.slug}`}
-              className="inline-flex min-h-12 items-center justify-center rounded-full border border-green-900 bg-white px-6 py-3 text-sm font-semibold text-green-900 transition-colors hover:bg-green-50"
-            >
-              Book a Camp Activity
-            </Link>
+            {bookableCampActivities.some((item) => item.slug === slug) && (
+              <Link
+                href={`/camp-activities/book?activity=${activity.slug}`}
+                className="inline-flex min-h-12 items-center justify-center rounded-full border border-green-900 bg-white px-6 py-3 text-sm font-semibold text-green-900 transition-colors hover:bg-green-50"
+              >
+                Book a Camp Activity
+              </Link>
+            )}
           </div>
         </div>
       </section>

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { campActivityGroups } from "@/data/campActivities";
+import { bookableCampGroups } from "@/data/campActivities";
 
 export default function CampActivitiesPage() {
   return (
@@ -32,7 +32,7 @@ export default function CampActivitiesPage() {
 
       <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
         <div className="space-y-10">
-          {campActivityGroups.map((group) => (
+          {bookableCampGroups.map((group) => (
             <div key={group.title} className="scroll-mt-24">
               <div className="mb-5 text-center">
                 <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
@@ -56,18 +56,13 @@ export default function CampActivitiesPage() {
                         className="object-contain"
                       />
                     </div>
-                    <div className="flex grow flex-col p-5">
+                    <div className="flex grow flex-col items-start justify-between gap-4 p-5">
                       <h3 className="text-lg font-bold text-slate-900 group-hover:text-green-900">
                         {activity.title}
                       </h3>
-                      {activity.description && (
-                        <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                          {activity.description}
-                        </p>
-                      )}
-                      <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-green-900 transition-colors group-hover:text-green-700">
-                        Explore More
-                        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                      <span className="inline-flex min-h-10 items-center gap-2 rounded-full border border-green-900/25 px-4 text-sm font-semibold text-chp-forest transition-colors group-hover:bg-chp-forest group-hover:text-white">
+                        View Details<span className="sr-only"> for {activity.title}</span>
+                        <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" />
                       </span>
                     </div>
                   </Link>
