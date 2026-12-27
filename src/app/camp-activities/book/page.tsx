@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { bookableCampActivities, getCampActivityBySlug } from "@/data/campActivities";
+import { isBookableActivity } from "@/lib/campBookingRules";
+import { campActivityCatalog, getCampActivityBySlug } from "@/data/campActivities";
 import CampBookingForm from "@/components/camp-activities/CampBookingForm";
 
 export const metadata: Metadata = {
@@ -13,7 +14,8 @@ interface Props {
 
 export default async function CampBookingPage({ searchParams }: Props) {
   const { activity } = await searchParams;
-  const initial = bookableCampActivities.find((item) => item.slug === activity);
+  const choices = campActivityCatalog.filter(isBookableActivity);
+  const initial = choices.find((item) => item.slug === activity);
   const notice = activity && !initial
     ? getCampActivityBySlug(activity)
       ? "This session is already included in your camp."
@@ -22,7 +24,7 @@ export default async function CampBookingPage({ searchParams }: Props) {
 
   return (
     <CampBookingForm
-      activities={bookableCampActivities.map(({ title, thumbnailImage, slug, group }) => ({
+      activities={choices.map(({ title, thumbnailImage, slug, group }) => ({
         id: slug,
         title,
         image: thumbnailImage,

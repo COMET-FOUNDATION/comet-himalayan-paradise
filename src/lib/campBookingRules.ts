@@ -4,6 +4,11 @@ export const MAX_ACTIVITIES_PER_DAY = 4;
 export const groupTypes = ["Family", "Friends", "Corporate", "School/College", "Other"] as const;
 const dayMs = 24 * 60 * 60 * 1000;
 
+// Both sessions are included by default. Only filter the booking choices.
+export function isBookableActivity({ slug }: { slug: string }) {
+  return slug !== "ice-breakers" && slug !== "closing-ceremony";
+}
+
 export function isRecord(value: unknown): value is JsonRecord {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }

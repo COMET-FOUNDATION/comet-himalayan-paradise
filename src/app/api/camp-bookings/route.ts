@@ -1,11 +1,11 @@
 import { readLimitedBody } from "@/lib/readLimitedBody";
 import { saveEnquiryBody } from "@/lib/forwardEnquiry";
-import { bookableCampActivities } from "@/data/campActivities";
-import { validateBooking } from "@/lib/campBookingRules";
+import { campActivityCatalog } from "@/data/campActivities";
+import { isBookableActivity, validateBooking } from "@/lib/campBookingRules";
 
 export const runtime = "nodejs";
 
-const activityIds = new Set(bookableCampActivities.map((activity) => activity.slug));
+const activityIds = new Set(campActivityCatalog.filter(isBookableActivity).map((activity) => activity.slug));
 
 export async function POST(request: Request) {
   const contentLength = Number(request.headers.get("content-length") ?? 0);

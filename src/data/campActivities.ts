@@ -431,12 +431,3 @@ export const getCampActivityBySlug = (slug: string) =>
 
 export const getCampActivityByTitle = (title: string) =>
   campActivityCatalog.find((activity) => activity.title === title);
-
-// Keep permanent detail URLs for the two standard sessions, but never offer them
-// as choices or let them use a slot in a guest's daily plan.
-const includedSessions = new Set(["ice-breakers", "closing-ceremony"]);
-export const bookableCampGroups = campActivityGroups
-  .map((group) => ({ ...group, items: group.items.filter((item) => !includedSessions.has(item.slug)) }))
-  .filter((group) => group.items.length > 0);
-
-export const bookableCampActivities = campActivityCatalog.filter((item) => !includedSessions.has(item.slug));

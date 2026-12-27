@@ -1,8 +1,8 @@
 import { failure, save } from "./save.ts";
-import { bookableCampActivities } from "../../../src/data/campActivities.ts";
-import { isRecord, validateBooking } from "../../../src/lib/campBookingRules.ts";
+import { campActivityCatalog } from "../../../src/data/campActivities.ts";
+import { isBookableActivity, isRecord, validateBooking } from "../../../src/lib/campBookingRules.ts";
 
-const activityIds = new Set(bookableCampActivities.map((activity) => activity.slug));
+const activityIds = new Set(campActivityCatalog.filter(isBookableActivity).map((activity) => activity.slug));
 
 export async function submit(body: unknown) {
   const error = validateBooking(body, activityIds);
