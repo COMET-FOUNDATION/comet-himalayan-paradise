@@ -1,33 +1,38 @@
 import type { Metadata } from "next";
+import { isBookableActivity } from "@/lib/campBookingRules";
 import { campActivityCatalog, getCampActivityBySlug } from "@/data/campActivities";
 import CampBookingForm from "@/components/camp-activities/CampBookingForm";
 
 export const metadata: Metadata = {
-  title: "Plan Your Camp Experience",
-  description: "Choose camp activities or plan a holiday camp stay in the Kumaon Himalayas.",
+  title: "Holiday Camp Booking",
+  description: "Plan a day or a longer visit to CHP Holiday Camp in the Kumaon Himalayas.",
 };
 
 interface Props {
-  searchParams: Promise<{ type?: string; activity?: string }>;
+  searchParams: Promise<{ activity?: string }>;
 }
 
 export default async function CampBookingPage({ searchParams }: Props) {
-  const params = await searchParams;
-  const activity = params.activity ? getCampActivityBySlug(params.activity) : undefined;
-  const initialMode = params.type === "stay" ? "stay" : activity ? "activities" : undefined;
+  const { activity } = await searchParams;
+  const choices = campActivityCatalog.filter(isBookableActivity);
+  const initial = choices.find((item) => item.slug === activity);
+  const notice = activity && !initial
+    ? getCampActivityBySlug(activity)
+      ? "This session is already included in your camp."
+      : "We couldn’t find that activity. You can choose another one in the next step."
+    : undefined;
 
   return (
     <CampBookingForm
-      activities={campActivityCatalog.map(({ title, description, thumbnailImage, slug, group }) => ({
+      activities={choices.map(({ title, thumbnailImage, slug, group }) => ({
         id: slug,
         title,
-        description,
         image: thumbnailImage,
         category: group,
       }))}
-      initialMode={initialMode}
-      initialActivityId={activity?.slug}
-      hasInvalidActivity={Boolean(params.activity && !activity)}
+      initialActivityId={initial?.slug}
+      notice={notice}
+      preview={process.env.CHP_CAMP_PREVIEW === "true"}
     />
   );
 }
