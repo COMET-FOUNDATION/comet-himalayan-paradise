@@ -3,13 +3,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, CalendarDays, Check, CheckCircle2, MapPin, TentTree, UsersRound } from "lucide-react";
+import { ArrowLeft, ArrowRight, CalendarDays, Check, CheckCircle2, ExternalLink, MapPin, TentTree, UsersRound } from "lucide-react";
 import { MAX_ACTIVITIES_PER_DAY as limit } from "@/lib/campBookingRules";
 import { todayInIndia } from "@/lib/homestay";
 import CampContact, { emptyContact, participantsFor } from "./CampContact";
 import CampActivityPicker, { type Activity, type Selections, formatDate } from "./CampActivityPicker";
 
-const steps = ["Contact", "Activities", "Review"];
+const steps = ["Contact", "Activities", "Stay", "Review"] as const;
 const button = "inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold transition-colors disabled:opacity-60";
 const primary = `${button} bg-chp-forest text-white hover:bg-green-900`;
 const secondary = `${button} border border-stone-200 text-chp-forest hover:bg-stone-50`;
@@ -26,12 +26,17 @@ function getDates(start: string, end: string) {
 
 function Stay() {
   return (
-    <section aria-label="Stay" className="border-t border-stone-200 pt-4 text-sm leading-relaxed text-stone-600">
-      For accommodation, please visit{" "}
-      <Link href="/bookings/cottage" target="_blank" rel="noopener noreferrer"
-        className="whitespace-nowrap font-semibold text-chp-forest underline underline-offset-4">
-        Homestay Booking<span className="sr-only"> in a new tab</span>
-      </Link>.
+    <section aria-labelledby="stay-heading" className="py-3 sm:py-5">
+      <h2 id="stay-heading" className="font-serif text-3xl text-chp-forest">Accommodation</h2>
+      <p className="mt-3 text-sm leading-relaxed text-stone-700 sm:text-base">
+        Please visit{" "}
+        <Link href="/bookings/cottage" target="_blank" rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 font-semibold text-chp-forest hover:text-green-800">
+          <span className="underline underline-offset-4">Homestay Booking.</span>
+          <ExternalLink size={15} aria-hidden />
+          <span className="sr-only"> (opens in a new tab)</span>
+        </Link>
+      </p>
     </section>
   );
 }
@@ -46,6 +51,7 @@ type Props = {
 export default function CampBookingForm({ activities, initialActivityId, notice, preview }: Props) {
   const [data, setData] = useState(emptyContact);
   const [step, setStep] = useState(0);
+  const currentStep = steps[step];
   const [activeDay, setActiveDay] = useState("");
   const [selections, setSelections] = useState<Selections>({});
   const [requests, setRequests] = useState("");
@@ -212,12 +218,12 @@ export default function CampBookingForm({ activities, initialActivityId, notice,
       <div className="mx-auto max-w-6xl px-4 sm:px-8">
         <nav aria-label="Booking progress" ref={progress} tabIndex={-1}
           className="scroll-mt-16 py-5 focus:outline-none sm:py-7">
-          <ol className="flex items-center gap-2 sm:gap-4">
+          <ol className="grid grid-cols-4 sm:flex sm:items-center sm:gap-4">
             {steps.map((title, i) => (
               <li key={title} aria-current={step === i ? "step" : undefined}
-                className={`flex items-center gap-2 sm:gap-4 ${i < 2 ? "grow" : ""}`}>
+                className={`relative flex items-center justify-center sm:gap-4 ${i < steps.length - 1 ? "sm:grow" : ""}`}>
                 <button type="button" disabled={i >= step || submitting} onClick={() => moveTo(i)}
-                  className={`flex items-center gap-1.5 text-xs font-semibold sm:gap-2.5 sm:text-sm ${
+                  className={`flex flex-col items-center gap-1.5 text-xs font-semibold sm:flex-row sm:gap-2.5 sm:text-sm ${
                     i > step ? "text-stone-500" : "text-chp-forest"
                   }`}>
                   <span className={`grid size-6 place-items-center rounded-full text-xs sm:size-8 sm:text-sm ${
@@ -225,7 +231,9 @@ export default function CampBookingForm({ activities, initialActivityId, notice,
                   }`}>{i < step ? <Check size={15} aria-hidden /> : i + 1}</span>
                   {title}
                 </button>
-                {i < 2 && <span aria-hidden className={`h-px grow ${i < step ? "bg-chp-forest" : "bg-stone-300"}`} />}
+                {i < steps.length - 1 && (
+                  <span aria-hidden className={`absolute top-3 left-[calc(50%+1.125rem)] h-px w-[calc(100%-2.25rem)] sm:static sm:w-auto sm:grow ${i < step ? "bg-chp-forest" : "bg-stone-300"}`} />
+                )}
               </li>
             ))}
           </ol>
@@ -236,21 +244,22 @@ export default function CampBookingForm({ activities, initialActivityId, notice,
             {preview && <p className="mb-5 border-l-2 border-chp-orange pl-3 text-sm text-stone-600">
               <strong className="text-chp-forest">Preview</strong> · Use sample details. Camp requests won’t be saved.
             </p>}
-            {step === 0 && notice && <p className="mb-4 text-sm text-stone-700" role="status">{notice}</p>}
+            {currentStep === "Contact" && notice && <p className="mb-4 text-sm text-stone-700" role="status">{notice}</p>}
 
-            {step === 0 && (
+            {currentStep === "Contact" && (
               <form onSubmit={chooseActivities} id="contact-details">
                 <CampContact data={data} onChange={(next) => { setData(next); setError(""); }} />
-                <div className="mt-5 lg:hidden"><Stay /></div>
               </form>
             )}
 
-            {step === 1 && (
+            {currentStep === "Activities" && (
               <CampActivityPicker activities={activities} dates={dates} selections={selections} day={day}
                 onDay={setActiveDay} onChangeDays={changeDays} onToggle={toggle} />
             )}
 
-            {step === 2 && (
+            {currentStep === "Stay" && <Stay />}
+
+            {currentStep === "Review" && (
               <form id="camp-review" onSubmit={submit}>
                 <h2 className="font-serif text-3xl text-chp-forest">Review your request</h2>
                 <div className="mt-6 space-y-5 divide-y divide-stone-200 text-sm">
@@ -297,26 +306,29 @@ export default function CampBookingForm({ activities, initialActivityId, notice,
 
             {error && <p role="alert" className="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-800">{error}</p>}
             <div className={`mt-6 flex flex-wrap items-center justify-end gap-2 border-t border-stone-200 bg-white pt-5 ${
-              step === 1 ? "sticky bottom-0 z-10 pb-3" : ""
+              currentStep === "Activities" ? "sticky bottom-0 z-10 pb-3" : ""
             }`}>
-              {step > 0 && <button type="button" className={`${secondary} mr-auto px-3`} onClick={() => moveTo(step - 1)} disabled={submitting}>
+              {step > 0 && <button type="button" className={`${secondary} mr-auto max-sm:px-3`} onClick={() => moveTo(step - 1)} disabled={submitting}>
                 <ArrowLeft size={16} aria-hidden /> Back
               </button>}
-              {step === 0 && <button type="submit" form="contact-details" className={`${primary} w-full sm:w-auto`}>
+              {currentStep === "Contact" && <button type="submit" form="contact-details" className={`${primary} w-full sm:w-auto`}>
                 Choose activities <ArrowRight size={16} aria-hidden />
               </button>}
-              {step === 1 && <button type="button" onClick={() => moveTo(2)} className={primary}>
-                Review <ArrowRight size={16} aria-hidden />
-              </button>}
-              {step === 2 && <button type="submit" form="camp-review" disabled={submitting} className={primary}>
-                {submitting ? "Checking…" : preview ? "Test booking" : "Submit My Booking"}
+              {(currentStep === "Activities" || currentStep === "Stay") && (
+                <button type="button" onClick={() => moveTo(step + 1)} className={`${primary} max-sm:px-3`}>
+                  {currentStep === "Activities" ? "Continue to Stay" : "Review booking"}
+                  <ArrowRight size={16} aria-hidden />
+                </button>
+              )}
+              {currentStep === "Review" && <button type="submit" form="camp-review" disabled={submitting} className={`${primary} max-sm:px-3`}>
+                {submitting ? "Submitting…" : "Submit My Booking"}
               </button>}
             </div>
           </div>
 
           <aside className="sticky top-24 hidden max-h-[calc(100dvh-8rem)] overflow-y-auto rounded-2xl border border-stone-200 bg-white p-6 lg:block">
             <h2 className="flex items-center gap-2.5 font-serif text-2xl text-chp-forest"><TentTree size={24} aria-hidden /> Your camp plan</h2>
-            <dl className="my-5 space-y-4 text-sm">
+            <dl className="mt-5 space-y-4 text-sm">
               <div>
                 <dt className="flex items-center gap-2 text-stone-500"><UsersRound size={16} aria-hidden /> Booking type</dt>
                 <dd className="mt-1 font-semibold">{people.bookingType} · {total} {total === 1 ? "participant" : "participants"}</dd>
@@ -326,8 +338,7 @@ export default function CampBookingForm({ activities, initialActivityId, notice,
                 <dd className="mt-1 font-semibold">{when}</dd>
               </div>
             </dl>
-            {step === 1 && <div className="mb-3 border-t border-stone-200">{itinerary}</div>}
-            <Stay />
+            {currentStep === "Activities" && <div className="mt-5 border-t border-stone-200">{itinerary}</div>}
           </aside>
         </div>
       </div>
