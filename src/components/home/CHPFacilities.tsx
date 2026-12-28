@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { StaggerContainer, StaggerItem } from "@/components/ui/ScrollReveal";
+import { homeImage } from "./homeImage";
 import { bizFacilities, dreamSpaces, type EcosystemItem } from "@/data/chpEcosystem";
 
 // ============================================================
@@ -31,6 +32,7 @@ const dreamSpacePreviews = dreamSpaces.slice(0, 3).map((space) => ({
 
 const facilityPreviews = bizFacilities.slice(0, 3).map((facility) => ({
   ...facility,
+  image: homeImage(facility.image),
   description: descriptions[facility.title] ?? "Discover a business opportunity within CHP's wider Himalayan hospitality and experience ecosystem.",
 }));
 
