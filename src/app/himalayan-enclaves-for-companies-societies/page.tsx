@@ -4,9 +4,6 @@ import { ArrowRight } from "lucide-react";
 import { CategoryHeroImage } from "@/components/navigation/CategoryHeroImage";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
-const imageBase =
-  "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/";
-
 export const metadata: Metadata = {
   title: "Himalayan Retreats for Communities & Companies",
   description:
@@ -22,7 +19,7 @@ export const metadata: Metadata = {
     url: "https://www.thehimalayancamp.com/himalayan-enclaves-for-companies-societies",
     images: [
       {
-        url: "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/holiday-camps/84aec177-106f-4d8c-9580-b0c9cd4f03c6-scaled-himalayan-enclaves-for-companies-and-societies.webp",
+        url: "/images/chp-local/hoa-aoa-guest-house.webp",
         width: 1200,
         height: 630,
         alt: "Himalayan enclaves for companies and societies",
@@ -52,7 +49,7 @@ const pathways = [
       "Give your organisation a dedicated Himalayan base for team retreats, remote working, leadership gatherings and meaningful experiences beyond the office.",
     cta: "Explore Corporate Retreats",
     href: "/corporate-guest-house-remote-work",
-    image: `${imageBase}14eefa7f-c26b-4634-9341-25d2d15816b6-team-building-header.jpg`,
+    image: `/images/camp-activities/team-building.webp`,
     alt: "A team enjoying an outdoor group activity in the Himalayas",
     position: "center",
   },
@@ -63,7 +60,7 @@ export default function HimalayanEnclavesForCompaniesSocietiesPage() {
     <main className="bg-[#f8f7f3] pt-16 text-[#26352f]">
       <header className="relative overflow-hidden bg-green-950">
         <CategoryHeroImage
-          src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/holiday-camps/84aec177-106f-4d8c-9580-b0c9cd4f03c6-scaled-himalayan-enclaves-for-companies-and-societies.webp"
+          src="/images/chp-local/hoa-aoa-guest-house.webp"
           alt="Company and society guest house and remote work setup in the CHP community"
         />
       </header>

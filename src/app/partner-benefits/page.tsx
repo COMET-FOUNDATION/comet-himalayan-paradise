@@ -266,7 +266,7 @@ export default function PartnerBenefitsPage() {
             >
               
               <img
-  src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/3d1774f4-adc0-44b4-99ce-fc5beccf5d01-chp-pertners-benefits.webp"
+  src="/images/chp-local/friends-enclave.webp"
   alt="CHP Partner Benefits"
   className="w-full h-64 sm:h-80 lg:h-96 object-cover rounded-2xl mb-8"
 />

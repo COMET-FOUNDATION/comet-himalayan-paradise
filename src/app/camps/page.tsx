@@ -70,13 +70,13 @@ const KEY = "font-bold text-black";
 
 export default function CampsPage() {
   const trekkingImage =
-    "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/f648cc02-54ed-4667-90e3-c902f07103b6-scaled-panchachuli-base-camp.webp";
+    "/images/chp-local/panchachuli-base-camp.webp";
 
   const campfireImage =
-    "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/4dc30f8c-3ced-4516-b042-c8f5f559339c-scaled-campfire-evenings.webp";
+    "/images/camp-activities/evening-campfire.webp";
 
   const wildlifeImage =
-    "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/2c4f9283-5476-4a35-80cf-d3ddda2787ba-scaled-bird-watching-1.webp";
+    "/images/chp-local/flora-exploration.webp";
 
   return (
     <>
@@ -85,7 +85,7 @@ export default function CampsPage() {
           ========================================================= */}
       <section className="relative h-[65vh] min-h-[480px] overflow-hidden">
         <Image
-          src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/38f2e4c5-2d33-48f0-9695-8f607faf69d8-scaled-holiday-camp-header-1.webp"
+          src="/images/chp-local/holiday-camp-header-1.webp"
           alt="Himalayan holiday camp"
           fill
           priority
@@ -156,7 +156,7 @@ export default function CampsPage() {
             <ScrollReveal direction="right">
               <div className={`${IMAGE_BOX} overflow-hidden rounded-2xl`}>
                 <Image
-                  src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/homepage/91989445-ea0f-458a-9793-71263e6e3cab-chp-holiday-camp-banner-under-500kb.webp"
+                  src="/images/chp-local/rivercamp.webp"
                   alt="Himalayan camp aerial view"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
@@ -455,7 +455,7 @@ export default function CampsPage() {
             {/* Image */}
             <div className={`${IMAGE_BOX} overflow-hidden rounded-2xl`}>
               <Image
-                src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/976486cc-548b-42f2-ae8d-b2d827dc3448-scaled-schedule.webp"
+                src="/images/chp-local/schedule.png"
                 alt="Himalayan camp schedule"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"

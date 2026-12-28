@@ -74,7 +74,7 @@ function PageSectionHeader({
 }
 
 const HEADER_IMAGE =
-  "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/0b45cbdc-5b11-46c7-bd43-5b97ffa36ae9-group-ownership-1.webp";
+  "/group ownership.png";
 
 const advantages = [
   {

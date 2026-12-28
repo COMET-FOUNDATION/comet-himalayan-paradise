@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import Image from "next/image";
+import { ProfileImage } from "@/components/ui/ProfileImage";
 import Link from "next/link";
 import {
     GraduationCap,
@@ -492,7 +492,7 @@ export default function CometEducationalServicesPage() {
             <section className="relative w-full overflow-hidden">
                 {/* Supplied header image — natural aspect ratio, never cropped */}
                 <img
-                    src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/47ac4747-8af6-43b8-a00a-35d08e567d4d-scaled-comet-svc.webp"
+                    src="/Comet Services 2.webp"
                     alt="Comet Educational Services in the Himalayas"
                     fetchPriority="high"
                     decoding="async"
@@ -1206,7 +1206,7 @@ export default function CometEducationalServicesPage() {
                                 >
                                     {/* Identical size for every image */}
                                     <div className="w-24 h-24 rounded-2xl overflow-hidden shrink-0">
-                                        <Image
+                                        <ProfileImage
                                             src={leader.photo}
                                             alt={leader.name}
                                             width={96}

@@ -17,7 +17,7 @@ export const experiences: Experience[] = [
       "Live like a local in stone-and-wood mountain homes, cosy homestays, and heritage cottages set against sweeping Himalayan views.",
     icon: "Home",
     image:
-      "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/public/images/21ce77df-8ab2-4920-a9eb-f7ca749c5cee-chp-enclave.png",
+      "/images/chp-local/chp-enclave.webp",
     duration: "1–5 Days",
     category: "culture",
     highlights: [
@@ -34,7 +34,7 @@ export const experiences: Experience[] = [
       "Immerse yourself in pristine forests, alpine meadows, and untouched Himalayan wilderness through guided nature encounters.",
     icon: "Leaf",
     image:
-      "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/homepage/d7bba640-d857-4f11-b5e0-3a1aa1b47fc4-chp-ecosystem-header-under-500kb.webp",
+      "/images/chp-local/chp-enclave.webp",
     duration: "Half–Full Day",
     category: "nature",
     highlights: [
@@ -51,7 +51,7 @@ export const experiences: Experience[] = [
       "From high-altitude treks to river crossings and rock scrambles, chase adrenaline across the Kumaon Himalayas.",
     icon: "Mountain",
     image:
-      "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/e2f6218f-1fd8-4ef6-b33c-3f8a921c0467-adventure-and-exploration.png",
+      "/images/chp-local/adventure-club.webp",
     duration: "1–7 Days",
     category: "adventure",
     highlights: [
@@ -68,7 +68,7 @@ export const experiences: Experience[] = [
       "Reconnect with yourself through sunrise yoga, guided meditation, and pranayama in the stillness of the mountains.",
     icon: "Heart",
     image:
-      "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/holiday-camps/2f042686-f530-4008-abba-f1f06a67a846-wellness.webp",
+      "/images/chp-local/yoga-camp.webp",
     duration: "3–14 Days",
     category: "wellness",
     highlights: [
@@ -85,7 +85,7 @@ export const experiences: Experience[] = [
       "Group games, bonfire nights, and playful outdoor activities designed to bring people together in nature.",
     icon: "PartyPopper",
     image:
-      "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/ea8e57de-0cd0-4a41-969c-3197dcb7af69-fun-games-and-recreation.png",
+      "/images/chp-local/sports.webp",
     duration: "Half–Full Day",
     category: "adventure",
     highlights: [
@@ -119,7 +119,7 @@ export const experiences: Experience[] = [
       "Discover centuries of Kumaoni heritage — ancient temples, folk art, festivals, and mountain traditions.",
     icon: "Landmark",
     image:
-      "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/b72a9397-894d-4a6e-8215-0a4084bf8852-padadi-culture-and-heritage.png",
+      "/images/chp-local/ukheritage.webp",
     duration: "Full Day",
     category: "culture",
     highlights: [
@@ -136,7 +136,7 @@ export const experiences: Experience[] = [
       "Get your hands in the soil of high-altitude farms — planting, harvesting, and organic cultivation with local families.",
     icon: "Sprout",
     image:
-      "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/086c4037-0ab4-4ad4-8298-2f29d68eedcc-farming-and-rural-experience.png",
+      "/images/chp-local/himalayan-crop-discovery.webp",
     duration: "Half–Full Day",
     category: "nature",
     highlights: [
@@ -153,7 +153,7 @@ export const experiences: Experience[] = [
       "Connect with fellow travellers and local communities through shared meals, storytelling, and collaborative projects.",
     icon: "Users",
     image:
-      "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/520d00a8-692d-4f9c-8e05-62ea77917da7-social-community-experiences-under-500kb.webp",
+      "/images/chp-local/friends-enclave.webp",
     duration: "Half–Full Day",
     category: "culture",
     highlights: [
@@ -170,7 +170,7 @@ export const experiences: Experience[] = [
       "Work remotely with reliable connectivity, mountain views, and a slower pace — built for extended Himalayan stays.",
     icon: "Laptop",
     image:
-      "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/5bb04353-bfaa-4083-a85a-0078ba83e606-workation-and-long-stay.png",
+      "/images/exclusive-private-spaces/nri-community-hero.webp",
     duration: "7–45 Days",
     category: "culture",
     highlights: [
@@ -187,7 +187,7 @@ export const experiences: Experience[] = [
       "Capture golden-hour peaks, village portraits, and star-filled skies with guidance to the best Himalayan vantage points.",
     icon: "Camera",
     image:
-      "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/72beed31-cb35-4f55-a733-2757f389c0c3-wld.webp",
+      "/images/treks/night-jungle-forest.webp",
     duration: "1–7 Days",
     category: "nature",
     highlights: [
@@ -204,7 +204,7 @@ export const experiences: Experience[] = [
       "Witness clear Himalayan night skies through stargazing sessions and guided night safaris away from city lights.",
     icon: "Moon",
     image:
-      "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/f2c397b5-a54c-4fd4-9295-df1db3ad9313-sky-stars-and-night-experiences.png",
+      "/images/chp-local/cosmic-vp.webp",
     duration: "Evening–Night",
     category: "nature",
     highlights: [
@@ -221,7 +221,7 @@ export const experiences: Experience[] = [
       "Visit sacred Himalayan temples and pilgrimage sites steeped in centuries of spiritual tradition and mountain devotion.",
     icon: "Landmark",
     image:
-      "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/aa46e2d7-0ac1-48d9-bb0b-80625e0fd438-spiritual-pilgrimage-experiences-under-500kb.webp",
+      "/images/treks/dhwaj-temple-trek.webp",
     duration: "Half–Full Day",
     category: "culture",
     highlights: [

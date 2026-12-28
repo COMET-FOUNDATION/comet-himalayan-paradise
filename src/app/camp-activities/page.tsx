@@ -8,7 +8,7 @@ export default function CampActivitiesPage() {
     <main className="min-h-screen bg-stone-50 text-slate-800">
       <section className="relative isolate flex min-h-[360px] w-full items-center justify-center overflow-hidden bg-slate-900 px-4 py-14 text-white sm:min-h-[420px] sm:px-6 sm:py-16 lg:aspect-[2.81/1] lg:min-h-[430px] lg:px-8 lg:py-20">
         <Image
-          src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/2d1cc31a-a93d-4e1e-85c0-aaefc5c2b49d-chp-camp-activities-header-q85.jpg"
+          src="/images/chp-local/holiday-camp-header-1.webp"
           alt="Himalayan holiday camp at golden hour"
           fill
           priority
