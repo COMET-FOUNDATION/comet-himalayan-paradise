@@ -3,20 +3,20 @@ import Link from "next/link";
 import { ArrowDown, ArrowRight, Camera, CirclePlay, Heart, Sparkles, Star } from "lucide-react";
 
 const highlights = [
-  { title: "Recognition & Rewards", description: "A moment to recognise achievements and celebrate the dedication shown throughout camp.", image: "/images/camp-activities/closing-ceremony.webp", icon: Star },
-  { title: "Best-in-Category Awards", description: "Celebrate standout contributions across the different creative and camp experiences.", image: "/images/camp-activities/team-building.webp", icon: Sparkles },
-  { title: "Celebrating Every Effort", description: "Every attempt, encouraging word, and step outside a comfort zone deserves a cheer.", image: "/images/camp-activities/race-the-speed-circuit.webp", icon: Heart },
-  { title: "Top 3 Reel Stars", description: "A cheerful spotlight on three memorable camp reels and the moments they captured.", image: "/images/camp-activities/creativity.webp", icon: Camera },
-  { title: "Appreciation for Every Participant", description: "Thank every camper for the energy, kindness, and spirit they brought to the group.", image: "/images/camp-activities/communication.webp", icon: Heart },
-  { title: "Group Memories & Celebrations", description: "Bring everyone together for group photographs, cheerful moments, shared laughter, and a collective celebration of the friendships formed during the camp.", image: "/images/camp-activities/cultural-social.webp", icon: Camera },
-  { title: "Gratitude & Farewell", description: "Close the camp with gratitude for shared experiences and a warm farewell to new friends.", image: "/images/camp-activities/evening-campfire.webp", icon: Heart },
+  { title: "Recognition & Rewards", description: "A moment to recognise achievements and celebrate the dedication shown throughout camp.", image: "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/0dcaf936-433c-4c0f-bf40-22656c8abfe5-chp-recognition-rewards-under-500kb.webp", icon: Star },
+  { title: "Best-in-Category Awards", description: "Celebrate standout contributions across the different creative and camp experiences.", image: "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/51361d87-5597-44ce-8303-88eec9e28cdd-chp-best-in-category-awards-under-500kb.webp", icon: Sparkles },
+  { title: "Celebrating Every Effort", description: "Every attempt, encouraging word, and step outside a comfort zone deserves a cheer.", image: "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/b63f003d-93bc-491a-91c1-c7198d25be2f-chp-celebrating-every-effort-under-500kb.webp", icon: Heart },
+  { title: "Top 3 Reel Stars", description: "A cheerful spotlight on three memorable camp reels and the moments they captured.", image: "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/518f4618-e07a-4b19-8128-d38960898a4d-chp-top-3-reel-stars-under-500kb.webp", icon: Camera },
+  { title: "Appreciation for Every Participant", description: "Thank every camper for the energy, kindness, and spirit they brought to the group.", image: "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/d026e834-0c57-4a66-9648-a2c4f05b22d5-chp-appreciation-every-participant-under-500kb.webp", icon: Heart },
+  { title: "Group Memories & Celebrations", description: "Bring everyone together for group photographs, cheerful moments, shared laughter, and a collective celebration of the friendships formed during the camp.", image: "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/b9506796-3837-474e-b8d1-8fe72641849d-chp-group-memories-celebrations-under-500kb.webp", icon: Camera },
+  { title: "Gratitude & Farewell", description: "Close the camp with gratitude for shared experiences and a warm farewell to new friends.", image: "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/06e40f52-d164-4519-9c98-116b11829b06-chp-gratitude-and-farewell-under-500kb.webp", icon: Heart },
 ];
 
 export default function ClosingCeremonyPage() {
   return (
     <main className="bg-[#faf9f5] text-slate-800">
       <section className="relative isolate flex min-h-[610px] items-start justify-center overflow-hidden pt-28 sm:min-h-[680px] sm:pt-32">
-        <Image src="/images/chp-local/holiday-camp-header-1.webp" alt="Closing ceremony celebration at CHP Holiday Camp" fill priority sizes="100vw" className="object-fill" />
+        <Image src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/comet-gaushala/d7aa25df-d600-4fad-894c-5c5442e2c5cb-download-1.webp" alt="Closing ceremony celebration at CHP Holiday Camp" fill priority sizes="100vw" className="object-fill" />
         <div className="absolute inset-0 bg-black/35" />
         <div className="relative mx-auto w-full max-w-7xl px-5 text-center sm:px-8 lg:px-12">
           <p className="mx-auto mb-5 inline-flex rounded-full bg-green-900 px-4 py-1.5 text-xs font-semibold uppercase tracking-[.2em] text-white shadow-sm">CHP Himalayan Paradise · Holiday Camp</p>
@@ -34,7 +34,7 @@ export default function ClosingCeremonyPage() {
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1.02fr_.98fr] lg:gap-20 lg:px-12">
           <div className="relative mx-auto w-full max-w-xl lg:order-2">
             <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] bg-green-100 shadow-xl shadow-green-950/10">
-              <Image src="/images/camp-activities/closing-ceremony.webp" alt="CHP Holiday Camp participants celebrating together" fill sizes="(max-width: 1024px) 90vw, 42vw" className="object-cover" />
+              <Image src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/190ef1d0-831e-453c-be60-a6ccbd646f58-chp-closing-ceremony-under-500kb.webp" alt="CHP Holiday Camp participants celebrating together" fill sizes="(max-width: 1024px) 90vw, 42vw" className="object-cover" />
             </div>
             <p className="absolute -bottom-5 left-5 rounded-full bg-white px-5 py-3 text-xs font-semibold uppercase tracking-[.15em] text-green-900 shadow-lg sm:left-10">A moment for everyone</p>
           </div>
@@ -68,7 +68,7 @@ export default function ClosingCeremonyPage() {
       <section className="bg-white py-16 sm:py-20">
         <div className="mx-auto grid max-w-7xl items-center gap-9 px-5 sm:px-8 lg:grid-cols-[.78fr_1.22fr] lg:px-12">
           <div><p className="text-xs font-semibold uppercase tracking-[.22em] text-amber-700">Press play, remember together</p><h2 className="mt-3 text-3xl font-semibold tracking-tight text-green-950 sm:text-4xl">Video Memories</h2><p className="mt-4 leading-7 text-slate-600">Relive the Closing Ceremony through a highlights video or a compilation of the best camp reels.</p><ul className="mt-5 space-y-2 text-sm font-medium text-green-900"><li className="flex items-center gap-2"><CirclePlay className="h-4 w-4" /> Closing ceremony highlights video</li><li className="flex items-center gap-2"><CirclePlay className="h-4 w-4" /> Compilation of the best camp reels</li></ul></div>
-          <div className="relative aspect-video overflow-hidden rounded-3xl border border-green-950/10 bg-[#f4f3ed] shadow-lg"><Image src="/images/camp-activities/musical-arena.webp" alt="CHP Holiday Camp video memories" fill sizes="(max-width: 1024px) 100vw, 60vw" className="object-cover" /></div>
+          <div className="relative aspect-video overflow-hidden rounded-3xl border border-green-950/10 bg-[#f4f3ed] shadow-lg"><Image src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/a5eb3470-384e-4290-9785-0aaff2feb00b-chp-video-memories-under-500kb.webp" alt="CHP Holiday Camp video memories" fill sizes="(max-width: 1024px) 100vw, 60vw" className="object-cover" /></div>
         </div>
       </section>
 

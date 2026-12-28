@@ -46,7 +46,7 @@ export function Hero() {
         style={{ y: bgY }}
       >
         <Image
-          src="/chp-social.jpg"
+          src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/ddcc4252-ab86-4945-8a5f-8be2e830e121-hp.webp"
           alt="CHP Himalayan Paradise"
           fill
           priority

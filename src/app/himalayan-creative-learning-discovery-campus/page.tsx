@@ -45,7 +45,7 @@ export default function HimalayanCreativeLearningDiscoveryCampusPage() {
   return (
     <main className="bg-[#f7f8f2] pt-16 text-slate-800">
       <header className="relative overflow-hidden bg-green-950">
-        <CategoryHeroImage src="/images/chp-local/creative-mind-studio.webp" alt="Creative learning and discovery space in the Himalayas" />
+        <CategoryHeroImage src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/holiday-camps/ead5b592-ca2a-4427-876e-9013592612bc-scaled-creative-learning-and-discovery-space.webp" alt="Creative learning and discovery space in the Himalayas" />
       </header>
 
       <div className="mx-auto max-w-6xl space-y-8 px-5 py-12 sm:px-8 sm:py-16">

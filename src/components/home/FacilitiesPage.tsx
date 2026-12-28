@@ -55,71 +55,71 @@ const proposalLinks = {
 const dreamSpaces: EcosystemItem[] = [
   [
     "Himalayan Paradise Enclave",
-    "/images/chp-local/chp-enclave.webp",
+    "f38297cb-a584-4da2-9303-6693dbf268b3-scaled-chp-enclave.webp",
   ],
   [
     "Himalayan Mind-space",
-    "/images/chp-local/mind-space.webp",
+    "c2fffd03-8a8d-46d8-86e9-e26f8574c63e-scaled-mind-space.webp",
   ],
   [
     "Corporate Guest House",
-    "/images/chp-local/corp-guest-house.webp",
+    "a3af37eb-ebca-4a9e-ac59-7396a612b0aa-scaled-corp-guest-house.webp",
   ],
   [
     "C1 Officers Enclave",
-    "/images/chp-local/corp-guest-house.webp",
+    "a3af37eb-ebca-4a9e-ac59-7396a612b0aa-scaled-corp-guest-house.webp",
   ],
   [
     "Housing Societies & Communities Guest House",
-    "/images/chp-local/hoa-aoa-guest-house.webp",
+    "62e1636b-fd9e-4f7c-8ebb-ed605d3a6174-scaled-hoa-aoa-guest-hosue-1.webp",
   ],
   [
     "Cosmic Viewpoint",
-    "/images/chp-local/cosmic-vp.webp",
+    "0ee3f3bc-9fd1-478b-92d4-f94a431a91ea-scaled-cosmic-vp.webp",
   ],
   [
     "Pyramid Living Space",
-    "/images/chp-local/pyramid.webp",
+    "e770d426-2790-4436-80fd-b34474021506-scaled-pyramid.webp",
   ],
   [
     "Himalayan Vine Yard Commune",
-    "/images/chp-local/vineyard.webp",
+    "676b5680-61f4-4d34-be82-20ba1f859afc-scaled-vineyard.webp",
   ],
   [
     "Himalayan Bonsai World",
-    "/images/chp-local/bonsai-world.webp",
+    "44e49421-7208-4238-a753-6414b54ca485-scaled-bonsai-world.webp",
   ],
   [
     "Himalayan Rare Gems",
-    "/images/chp-local/rare-gems.webp",
+    "977519dc-6c63-44fd-b09d-db6f2785b495-scaled-rare-gems.webp",
   ],
   [
     "CHP Floral Paradise",
-    "/images/chp-local/floral-paradise.webp",
+    "42be2f0f-86c2-498b-8285-9ac90298b77f-scaled-floral-paradise.webp",
   ],
   [
     "CHP Fruit Orchard",
-    "/images/chp-local/fruit-orchard.webp",
+    "0f37b63b-1489-4c26-85d7-4f4d7ee77086-scaled-fruit-orchard.webp",
   ],
   [
     "Floral Escape Maze",
-    "/images/chp-local/floral-escape-maze.webp",
+    "dcb9d03d-60ff-445c-9388-3184734035c4-scaled-floral-escape-maze.webp",
   ],
   [
     "CHP Friends Enclave",
-    "/images/chp-local/friends-enclave.webp",
+    "4a0eea30-ac24-4429-ba76-1c94a4c31633-scaled-chp-friends-enclave.webp",
   ],
   [
     "Mystic Cave Retreat",
-    "/images/chp-local/cave-retreat.webp",
+    "7df7f4cd-f903-4d37-9333-6b1777b484b2-scaled-cave-retreat.webp",
   ],
   [
     "Sky Nest Retreat",
-    "/images/chp-local/treehouse.webp",
+    "7d91fd8b-e861-496d-9ac4-7c994437e112-scaled-tree-house.webp",
   ],
   [
     "Uttarakhand Heritage Retreat",
-    "/images/chp-local/ukheritage.webp",
+    "58d19f5b-3498-42c6-aea8-56129d97d7ce-scaled-ukheritage.webp",
   ],
 ].map(([title, filename]) => {
   let href = proposalLinks.dream;
@@ -204,16 +204,16 @@ const dreamSpaces: EcosystemItem[] = [
   return {
     title,
     image: title === "C1 Officers Enclave"
-      ? "/images/chp-local/corp-guest-house.webp"
+      ? "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/holiday-camps/e13b10e3-aea8-43a4-81de-3939c37880f5-c1-officers-enclave-table-under-500kb.jpg"
       : title === "CHP Floral Paradise"
-        ? "/images/chp-local/floral-paradise.webp"
+        ? "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/holiday-camps/f7a1bf14-b1a5-4255-859d-5a4ab4bb4d3d-chp-floral-paradise-distinct-cottages-under-500kb.jpg"
         : title === "Floral Escape Maze"
-          ? "/images/chp-local/floral-escape-maze.webp"
+          ? "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/holiday-camps/b3aaf6f8-8971-47f4-97a0-782c4b90ace7-chatgpt-image-nov-14-2026-10-46-33-am.jpg"
           : title === "CHP Friends Enclave"
-            ? "/images/chp-local/friends-enclave.webp"
+            ? "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/holiday-camps/4fa2661e-771b-4cc7-b4f7-324c9029a009-chatgpt-image-nov-14-2026-10-50-16-am.jpg"
             : title === "Mystic Cave Retreat"
-              ? "/images/chp-local/cave-retreat.webp"
-              : filename,
+              ? "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/holiday-camps/57f9273b-4179-49dd-a527-f7b015e2183e-chatgpt-image-nov-14-2026-10-55-04-am.jpg"
+              : `https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/${filename}`,
     href,
   };
 });
@@ -225,51 +225,51 @@ const dreamSpaces: EcosystemItem[] = [
 const facilities: EcosystemItem[] = [
   [
     "CHP Food Court",
-    "/images/chp-local/food-court.webp",
+    "19f81fcf-5d1a-4734-9438-5e7057fc8f73-scaled-food-court.webp",
   ],
   [
     "Cliff-edge Restaurant",
-    "/images/chp-local/cliff-edge-restaurant.webp",
+    "a11524bd-14ef-490f-807e-52db725e50e9-scaled-him-cliff-edge-restaurant.webp",
   ],
   [
     "CHP Holiday Resort",
-    "/images/chp-local/holiday-resort.webp",
+    "07565577-ae72-41ad-9905-0dc30374ef9a-scaled-holiday-resort.webp",
   ],
   [
     "STEM Lab",
-    "/images/chp-local/stem-lab.webp",
+    "05257850-858e-411a-9051-5e72eb6cafd3-scaled-stem-lab.webp",
   ],
   [
     "Yoga Camp",
-    "/images/chp-local/yoga-camp.webp",
+    "ca2dac62-9a2b-4663-972a-066e6f6b3cfe-scaled-yoga-camp.webp",
   ],
   [
     "Creative Mind Studio",
-    "/images/chp-local/creative-mind-studio.webp",
+    "c6a8cf0b-e403-4d29-8cc3-6f49bfd61ff0-scaled-creative-mind-studio.webp",
   ],
   [
     "Himalayan Destination Wedding",
-    "/images/chp-local/destination-wedding.webp",
+    "64b7df55-9de7-4417-b92e-d2ca5ea1b2f3-scaled-destination-wedding.webp",
   ],
   [
     "CHP Sports Arena",
-    "/images/chp-local/sports.webp",
+    "e1c32090-2d3f-497c-9943-3eed33d0af52-scaled-sports.webp",
   ],
   [
     "CHP Himalayan Adventure Club",
-    "/images/chp-local/adventure-club.webp",
+    "6b4639aa-6587-42b1-b090-25528b23f341-scaled-adventure-club.webp",
   ],
   [
     "CHP River Adventures",
-    "/images/chp-local/rivercamp.webp",
+    "29038f8a-40b2-4d3d-9808-a5b9aa443cf6-scaled-river-camping.webp",
   ],
   [
     "CHP Gravity slide",
-    "/images/chp-local/gravityslide.webp",
+    "a5795aba-9388-4c8b-a65e-f821987db23c-scaled-gravityslide.webp",
   ],
   [
     "Himalayan Film Studio",
-    "/images/chp-local/filmstudio.webp",
+    "f1663470-7fd2-4ffc-94f2-cfc26d6f4a7a-scaled-filmstudio.webp",
   ],
 ].map(([title, filename]) => {
   let href = proposalLinks.adventure;
@@ -354,7 +354,7 @@ const facilities: EcosystemItem[] = [
 
   return {
     title,
-    image: filename,
+    image: `https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/${filename}`,
     href,
   };
 });
@@ -507,7 +507,7 @@ export function FacilitiesPage() {
 
         {/* Text-free background image */}
         <Image
-          src="/images/chp-local/chp-enclave.webp"
+          src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/homepage/d7bba640-d857-4f11-b5e0-3a1aa1b47fc4-chp-ecosystem-header-under-500kb.webp"
           alt="CHP Ecosystem"
           fill
           priority

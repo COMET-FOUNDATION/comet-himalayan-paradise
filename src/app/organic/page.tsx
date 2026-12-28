@@ -34,9 +34,9 @@ export const metadata: Metadata = {
 
 /* Images */
 const heroImage =
-  "/images/chp-local/himalayan-crop-discovery.webp";
+  "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/comet-gaushala/9c3d67bd-9105-4f53-b773-e7c3285f1def-organic-farming.png";
 const farmImage =
-  "/images/chp-local/gaushla-and-medicinal-farm.webp";
+  "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/e4dbb3a1-ab40-4c3e-bde8-4da3a12f57fb-scaled-gaushla-and-medicinal-farm.webp";
 
 const tilt =
   "[transform-style:preserve-3d] transition-all duration-500 ease-out hover:shadow-2xl hover:[transform:perspective(1000px)_rotateX(3deg)_rotateY(-3deg)_translateY(-4px)]";

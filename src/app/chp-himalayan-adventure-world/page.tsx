@@ -66,7 +66,7 @@ export default function HimalayanAdventureWorldPage() {
   return (
     <main className="bg-[#f7f8f2] pt-16 text-slate-800">
       <header className="relative overflow-hidden bg-green-950">
-        <CategoryHeroImage src="/images/chp-local/adventure-club.webp" alt="Himalayan Adventure World" />
+        <CategoryHeroImage src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/holiday-camps/360dec10-613e-4398-9f05-d3b4e311267c-scaled-himalayan-adventure-world.webp" alt="Himalayan Adventure World" />
       </header>
 
       <div className="mx-auto max-w-6xl space-y-8 px-5 py-12 sm:px-8 sm:py-16">

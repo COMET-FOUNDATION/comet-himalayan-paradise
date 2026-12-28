@@ -30,7 +30,7 @@ import {
 } from "lucide-react";
 
 const HEADER_IMAGE =
-  "/images/exclusive-private-spaces/nri-community-hero.webp";
+  "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/ef39ec48-1b22-4b32-9fb6-83caf51fa84e-chp-growth-partnership-header-under-500kb.webp";
 
 const CARD_BG = "bg-white";
 const CARD_BORDER = "border-slate-200/80";
@@ -40,56 +40,56 @@ const ecosystem = [
     title: "Hospitality",
     text: "Hospitality opportunities within the CHP Himalayan Ecosystem.",
     image:
-      "/images/chp-local/homestay.webp",
+      "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/ea9d5a29-444d-466f-9c4e-c6e97d747ec2-hospitality-stays-1.webp",
     icon: Building2,
   },
   {
     title: "Himalayan Experiences",
     text: "Experiences and offerings connected to the Himalayan ecosystem.",
     image:
-      "/images/treks/khalia-top-trek.webp",
+      "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/affa9b38-a1fd-48ba-8040-f954839807b5-himalayan-experiences.jpg",
     icon: Mountain,
   },
   {
     title: "Tourism & Adventure",
     text: "Tourism and adventure opportunities within the integrated ecosystem.",
     image:
-      "/images/chp-local/adventure-club.webp",
+      "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/6a94f636-fbe3-498a-a43a-8eb27a69761d-adventure-tourism.jpg",
     icon: Target,
   },
   {
     title: "Wellness",
     text: "Wellness opportunities connected with the CHP ecosystem.",
     image:
-      "/images/chp-local/yoga-camp.webp",
+      "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/4b7c56df-d9d5-4eed-98e8-ae8bcdd4e8a6-wellness-retreats.jpg",
     icon: Sparkles,
   },
   {
     title: "Agriculture",
     text: "Agriculture and purpose-driven rural opportunities.",
     image:
-      "/images/chp-local/fruit-orchard.webp",
+      "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/ea158d98-ba6f-4911-bfdc-a17f411e4409-agriculture-local-products.jpg",
     icon: Leaf,
   },
   {
     title: "Events",
     text: "Events and opportunities that connect people with the ecosystem.",
     image:
-      "/images/chp-local/destination-wedding.webp",
+      "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/85ede835-5902-4f80-9a9d-58aba6710810-events-experiences.jpg",
     icon: CalendarDays,
   },
   {
     title: "Infrastructure",
     text: "Infrastructure and development opportunities within CHP.",
     image:
-      "/images/chp-local/corp-guest-house.webp",
+      "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/e557bbdd-20e8-4bdb-9fce-9a48196598d8-infrastructure-development.jpg",
     icon: Building2,
   },
   {
     title: "Purpose-Driven Initiatives",
     text: "Purpose-driven initiatives within the integrated CHP ecosystem.",
     image:
-      "/images/chp-local/yoga-camp.webp",
+      "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/4b7c56df-d9d5-4eed-98e8-ae8bcdd4e8a6-wellness-retreats.jpg",
     icon: Handshake,
   },
 ];

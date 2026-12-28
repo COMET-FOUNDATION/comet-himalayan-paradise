@@ -3,6 +3,9 @@ import Link from "next/link";
 import { ArrowUpRight, ChevronRight, MoveDownRight } from "lucide-react";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
+const imageBase =
+  "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/";
+
 export const metadata: Metadata = {
   title: "Corporate Guest House & Remote Work Retreat",
   description:
@@ -17,7 +20,7 @@ export const metadata: Metadata = {
     url: "https://www.thehimalayancamp.com/corporate-guest-house-remote-work",
     images: [
       {
-        url: `/images/exclusive-private-spaces/himalayan-remote-work.webp`,
+        url: `${imageBase}baa1b671-abe3-4bc1-b818-6cc9500327e8-chp-remote-work-himalayas-header.webp`,
         width: 1200,
         height: 630,
         alt: "Remote work in the Himalayas with CHP",
@@ -65,7 +68,7 @@ const stories = [
     label: "A setting to focus",
     title: "Himalayan Mind-space",
     text: "The CHP ecosystem presents a Himalayan Mind-space as part of its remote-work vision. Organisations can discuss a work-friendly setup for selected stays, with practical requirements planned to match how their teams work.",
-    image: `/images/exclusive-private-spaces/himalayan-remote-work.webp`,
+    image: `${imageBase}baa1b671-abe3-4bc1-b818-6cc9500327e8-chp-remote-work-himalayas-header.webp`,
     alt: "Himalayan Mind-space concept for remote work",
     detail: "Remote work · Project stays · Focus time",
   },
@@ -74,7 +77,7 @@ const stories = [
     label: "A setting to reconnect",
     title: "Nature, wellness & team experiences",
     text: "CHP’s broader destination includes outdoor adventures, team-building activities, holiday camps, nature trails, organic farming and yoga programmes. These can add shared experiences around a company stay, subject to the selected programme and availability.",
-    image: "/images/camp-activities/team-building.webp",
+    image: "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/14eefa7f-c26b-4634-9341-25d2d15816b6-team-building-header.jpg",
     alt: "Team building and outdoor experiences in the Himalayas",
     detail: "Team activities · Outdoor time · Wellness",
   },
@@ -121,7 +124,7 @@ export default function CorporateGuestHouseRemoteWorkPage() {
           aria-label="A remote-work retreat in the Himalayas"
           className="absolute inset-0 bg-cover bg-[center_52%]"
           style={{
-            backgroundImage: `url("/images/exclusive-private-spaces/himalayan-remote-work.webp")`,
+            backgroundImage: `url("${imageBase}baa1b671-abe3-4bc1-b818-6cc9500327e8-chp-remote-work-himalayas-header.webp")`,
           }}
         />
         <div className="absolute inset-0 bg-[#0b1b17]/50" />

@@ -12,7 +12,7 @@ const experiences = [
     description:
       "Multi-day immersive camps combining adventure, wellness, culture, and nature in stunning Himalayan settings.",
     image:
-      "/images/chp-local/rivercamp.webp",
+      "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/a8e99346-84ba-403f-8890-847ef5f58f17-holiday-camp-realistic-tents-under-500kb.webp",
     href: "/camps",
     badge: "1–45 Days",
   },
@@ -21,7 +21,7 @@ const experiences = [
     description:
       "Yoga, meditation, pranayama, and mindfulness in the natural cathedral of the Himalayas.",
     image:
-      "/images/chp-local/yoga-camp.webp",
+      "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/88d0aea8-8ca9-46d9-8b2d-6bb8d906a95c-wellness-retreat-under-500kb.webp",
     href: "/experiences",
     badge: "3–14 Days",
   },
@@ -30,7 +30,7 @@ const experiences = [
     description:
       "Birding walks, jungle safaris, night safaris, and wildlife observation with expert naturalists.",
     image:
-      "/images/treks/night-jungle-forest.webp",
+      "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/14ddf32d-9ae0-4374-ba2a-97138e59261a-wildlife-nature-under-500kb.webp",
     href: "/experiences",
     badge: "All Year",
   },

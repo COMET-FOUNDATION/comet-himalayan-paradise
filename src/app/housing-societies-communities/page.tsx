@@ -4,6 +4,9 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
+const imageBase =
+  "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/";
+
 export const metadata: Metadata = {
   title: "Housing Society Guest House in the Himalayas",
   description:
@@ -18,7 +21,7 @@ export const metadata: Metadata = {
     url: "https://www.thehimalayancamp.com/housing-societies-communities",
     images: [
       {
-        url: "/images/chp-local/friends-enclave.webp",
+        url: "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/holiday-camps/bc21e1a4-2bff-4e6d-b6b9-ad7c7893bc64-housing-societies-communities-header.webp",
         width: 2161,
         height: 728,
         alt: "Housing societies and communities guest house in the CHP community",
@@ -62,7 +65,7 @@ const benefits = [
 
 const experiences = [
   {
-    image: `/images/chp-local/gaushla-and-medicinal-farm.webp`,
+    image: `${imageBase}e4dbb3a1-ab40-4c3e-bde8-4da3a12f57fb-scaled-gaushla-and-medicinal-farm.webp`,
     alt: "CHP Gaushala and organic farming experience",
     label: "Living with the land",
     title: "Organic farming & Gaushala",
@@ -76,7 +79,7 @@ const experiences = [
     text: "Yoga and wellness programmes, open-air time and nature trails offer gentle ways to pause, move and enjoy the landscape together.",
   },
   {
-    image: `/images/treks/dhwaj-temple-trek.webp`,
+    image: `${imageBase}0028597f-8c77-44d9-af2f-8becf794e97e-scaled-dhwaj-temple-trek.webp`,
     alt: "Temples and spiritual destinations near CHP",
     label: "Explore Kumaon",
     title: "Local trails & temples",
@@ -152,7 +155,7 @@ export default function HousingSocietiesCommunitiesPage() {
     <main className="overflow-hidden bg-[#f7f3ea] pt-16 font-sans text-[#26352f]">
       <section className="w-full overflow-hidden bg-[#173f32]">
         <Image
-          src="/images/chp-local/friends-enclave.webp"
+          src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/holiday-camps/bc21e1a4-2bff-4e6d-b6b9-ad7c7893bc64-housing-societies-communities-header.webp"
           alt="Housing societies and communities guest house in the CHP community"
           width={2161}
           height={728}

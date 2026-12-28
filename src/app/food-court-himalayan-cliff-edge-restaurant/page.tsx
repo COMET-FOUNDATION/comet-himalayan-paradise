@@ -24,7 +24,7 @@ export default function FoodCourtHimalayanCliffEdgeRestaurantPage() {
   return (
     <main className="bg-stone-50 pt-16 text-slate-800">
       <header className="relative overflow-hidden bg-green-950">
-        <CategoryHeroImage src="/images/chp-local/cliff-edge-restaurant.webp" alt="Food court and cliff edge restaurant in the Himalayas" />
+        <CategoryHeroImage src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/holiday-camps/fad73fa1-1431-458f-bbc2-98f455c2a8ae-scaled-foodcourt-and-cliff-edge-restaurant.webp" alt="Food court and cliff edge restaurant in the Himalayas" />
       </header>
 
       <div className="mx-auto max-w-5xl space-y-8 px-5 py-12 sm:px-8 sm:py-16">

@@ -205,7 +205,7 @@ export default function WhyCHPPage() {
                 className="relative min-h-[460px] overflow-hidden"
                 style={{
                     backgroundImage:
-                        "url('/chp-social.jpg')",
+                        "url('https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/homepage/764956a7-3f03-45a0-82e4-36d68cba3d0c-why-choose-chp-under-500kb.webp')",
                     backgroundSize: "cover",
                     backgroundPosition: "center",
                 }}

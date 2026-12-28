@@ -176,7 +176,7 @@ export default function FacilitiesPage() {
           ========================================================= */}
       <section className="relative mt-[72px] h-[430px] overflow-hidden sm:h-[470px] lg:h-[510px]">
         <Image
-          src="/images/exclusive-private-spaces/himalayan-remote-work.webp"
+          src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/baa1b671-abe3-4bc1-b818-6cc9500327e8-chp-remote-work-himalayas-header.webp"
           alt="Remote work from the Himalayas"
           fill
           priority

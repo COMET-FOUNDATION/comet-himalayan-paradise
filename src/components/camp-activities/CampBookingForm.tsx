@@ -203,7 +203,7 @@ export default function CampBookingForm({ activities, initialActivityId, notice,
   return (
     <div className="min-h-screen bg-chp-cream pt-16 pb-16 text-stone-800">
       <header className="relative isolate flex min-h-44 items-center overflow-hidden bg-chp-forest text-white sm:min-h-56 lg:min-h-60">
-        <Image src="/images/chp-local/holiday-camp-header-1.webp"
+        <Image src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/38f2e4c5-2d33-48f0-9695-8f607faf69d8-scaled-holiday-camp-header-1.webp"
           alt="" fill loading="eager" sizes="100vw" className="-z-20 object-cover object-[57%_58%]" />
         <div className="absolute inset-0 -z-10 bg-linear-to-r from-[#0c271f]/90 via-[#0c271f]/55 to-black/10 sm:via-[#0c271f]/30" />
         <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-8">

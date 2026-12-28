@@ -207,7 +207,7 @@ export default function PromotionsPage() {
 
                 {/* TODO: replace with a suitable header image at this path */}
                 <img
-                    src="/gallery/soar-morning.webp"
+                    src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/fc9a776c-be54-4eff-b6ad-8d5ba922bf8f-promotion.webp"
                     alt="Himalayan landscape"
                     className="absolute inset-0 h-full w-full object-cover scale-[1.03] transition-transform duration-[1800ms] ease-out"
                 />

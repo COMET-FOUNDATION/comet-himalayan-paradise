@@ -120,7 +120,7 @@ export default function HealthRetreatProgramPage() {
             <section className="relative mt-[72px] h-[80vh] min-h-[560px] overflow-hidden">
 
                 <Image
-                    src="/images/chp-local/yoga-camp.webp"
+                    src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/d24cfc6e-0194-484b-b5ad-ddff2560a032-wrt.webp"
                     alt="Health Retreat Program at CHP"
                     fill
                     priority
