@@ -8,6 +8,7 @@ import {
   StaggerItem,
 } from "@/components/ui/ScrollReveal";
 import { TrekCard } from "@/components/TrekCard";
+import { homeImage } from "./homeImage";
 import { popularTreks } from "@/data/treks";
 
 export function PopularTreks() {
@@ -31,7 +32,10 @@ export function PopularTreks() {
         >
           {popularTreks.slice(0, 3).map((trek) => (
             <StaggerItem key={trek.id}>
-              <TrekCard trek={trek} className="h-full" />
+              <TrekCard
+                trek={{ ...trek, image: homeImage(trek.image) }}
+                className="h-full"
+              />
             </StaggerItem>
           ))}
         </StaggerContainer>
