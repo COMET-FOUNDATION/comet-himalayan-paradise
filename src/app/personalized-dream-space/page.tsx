@@ -83,7 +83,7 @@ export default function PersonalizedDreamSpacePage() {
   return (
     <main className="bg-stone-50 pt-16 text-slate-800">
       <section className="relative overflow-hidden bg-green-950">
-        <CategoryHeroImage src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/holiday-camps/2056f6b3-7839-4075-9813-7fc3c48a246a-scaled-himalayan-personalized-dream-space.webp" alt="Himalayan personalized dream space" />
+        <CategoryHeroImage src="/images/dream-spaces/himalayan-personalised-dream-space.webp" alt="Himalayan personalized dream space" />
       </section>
 
       <section className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">

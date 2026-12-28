@@ -25,7 +25,7 @@ export function CHPGatewaysSection() {
 >
     <div className="group relative w-full max-w-[680px] overflow-hidden rounded-2xl">
         <Image
-            src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/60c714e9-e1a2-466f-93dd-e59079967b8f-gateways-header-1.png"
+            src="/images/chp-local/chp-gateways.webp"
             alt="CHP Gateways"
             width={1200}
             height={800}

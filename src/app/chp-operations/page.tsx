@@ -16,7 +16,7 @@ import {
   Zap,
 } from "lucide-react";
 
-const HEADER_IMAGE = "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/homepage/edcb6c24-3c36-4a7a-b58f-51f4bd3d0bb1-chp-operations-header-under-500kb.webp"; // Add the final CHP Operations header image URL here.
+const HEADER_IMAGE = "/images/chp-local/holiday-resort.webp"; // Add the final CHP Operations header image URL here.
 
 const sharedServices = [
   {

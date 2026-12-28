@@ -35,7 +35,7 @@ export default function ExperiencesPage() {
       <section className="relative mt-[72px] h-[60vh] min-h-[420px] overflow-hidden bg-black">
         {/* Hero image */}
         <Image
-          src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/ab74ec0a-4d09-40a2-b3d5-e249041fed33-chatgpt-image-sep-3-2026-02-25-33-am.webp"
+          src="/gallery/panchachuli-clouds.webp"
           alt="Himalayan Experiences"
           fill
           priority

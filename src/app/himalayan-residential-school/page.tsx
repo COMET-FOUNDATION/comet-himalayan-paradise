@@ -94,7 +94,7 @@ export default function HimalayanResidentialSchoolPage() {
   return (
     <main className="min-h-screen bg-stone-50 pt-16">
       <header className="relative isolate overflow-hidden bg-green-950">
-        <CategoryHeroImage src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/holiday-camps/e5565ad8-b14f-4258-96d8-db41eccf6c09-scaled-himalayan-residential-school-business-opportunity.webp" alt="Himalayan residential school business opportunity" />
+        <CategoryHeroImage src="/comet-edu-hero.png" alt="Himalayan residential school business opportunity" />
       </header>
 
       <div className="mx-auto max-w-6xl space-y-6 px-4 py-12 sm:px-6 sm:py-16 lg:px-8">

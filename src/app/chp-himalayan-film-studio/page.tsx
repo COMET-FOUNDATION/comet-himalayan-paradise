@@ -91,7 +91,7 @@ export default function ChpHimalayanFilmStudioPage() {
   return (
     <main className="min-h-screen bg-stone-50 pt-16">
       <header className="relative isolate overflow-hidden bg-green-950">
-        <CategoryHeroImage src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/holiday-camps/4c8e81d4-a9ee-4358-a3dd-21a743cd8e5b-scaled-himalayan-film-studio.webp" alt="Himalayan film studio" />
+        <CategoryHeroImage src="/images/chp-local/filmstudio.webp" alt="Himalayan film studio" />
       </header>
 
       <div className="mx-auto max-w-6xl space-y-6 px-4 py-12 sm:px-6 sm:py-16 lg:px-8">

@@ -54,7 +54,7 @@ const stays: {
       </>
     ),
     image:
-      "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/d6e7b927-f6b1-4320-9c7c-320e04e15101-scaled-traditinoal-house.webp",
+      "/images/chp-local/ukheritage.webp",
     amenities: [
       "Home-cooked traditional meals",
       "Cultural immersion activities",
@@ -77,7 +77,7 @@ const stays: {
       </>
     ),
     image:
-      "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/fb51f723-c566-4148-84a4-99c66ea3e7a4-camping-tents.webp",
+      "/images/chp-local/rivercamp.webp",
     amenities: [
       "Insulated premium tents",
       "Comfortable sleeping bags & mattresses",
@@ -101,7 +101,7 @@ const stays: {
       </>
     ),
     image:
-      "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/7b1e8f4c-e165-4c62-bef8-3165e7352ace-scaled-chp-cottages.webp",
+      "/images/chp-local/homestay.webp",
     amenities: [
       "Private mountain-view deck",
       "King-size beds",
@@ -121,7 +121,7 @@ export default function AccommodationPage() {
       {/* Hero */}
       <section className="relative w-full aspect-[3/1] min-h-[320px] overflow-hidden">
         <Image
-          src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/31bf3277-1044-4d6e-95b8-7b996904a4cc-gemini-generated-image-15sib15sib15sib1-1.png"
+          src="/images/chp-local/holiday-resort.webp"
           alt="Himalayan Accommodation"
           fill
           priority
