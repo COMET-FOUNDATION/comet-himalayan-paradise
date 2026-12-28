@@ -162,7 +162,7 @@ export default function PartnershipProposalsPage() {
 
                     <div className="mt-10 overflow-hidden rounded-2xl shadow-sm">
                         <Image
-                            src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/b2869511-6cdc-45c1-a203-9fb69daca2ba-pp.webp"
+                            src="/images/chp-local/chp-enclave.webp"
                             alt="CHP Himalayan Paradise partnership proposals"
                             width={1600}
                             height={700}

@@ -5,7 +5,7 @@ import { BriefcaseBusiness, Flower2, Home } from "lucide-react";
 import { motion } from "framer-motion";
 
 const HEADER_IMAGE =
-  "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/bd529247-a2c2-48fc-8ac8-06cda264ecb0-gemini-generated-image-v7i446v7i446v7i4-1.png";
+  "/gallery/soar-morning.webp";
 
 const pathways = [
   {

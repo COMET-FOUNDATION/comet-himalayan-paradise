@@ -77,7 +77,7 @@ export default function HimalayanDestinationWeddingPage() {
   return (
     <main className="min-h-screen bg-stone-50 pt-16">
       <header className="relative isolate overflow-hidden bg-green-950">
-        <CategoryHeroImage src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/holiday-camps/9e0e1f97-789b-4f31-9788-46b6c556901e-scaled-himalayan-destination-wedding.webp" alt="Himalayan destination wedding setting" />
+        <CategoryHeroImage src="/images/chp-local/destination-wedding.webp" alt="Himalayan destination wedding setting" />
       </header>
 
       <div className="mx-auto max-w-5xl space-y-6 px-4 py-12 sm:px-6 sm:py-16 lg:px-8">

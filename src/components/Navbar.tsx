@@ -143,7 +143,7 @@ export function Navbar() {
               )}
             >
               <Image
-                src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/08b454d2-5e62-4605-aee2-8ae096e4718f-chatgpt-image-sep-3-2026-02-41-24-am.webp"
+                src="/images/chp-local/logo-final-2026.webp"
                 alt="CHP Himalayan Paradise"
                 width={166}
                 height={49}

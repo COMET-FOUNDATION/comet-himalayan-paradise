@@ -49,7 +49,7 @@ export const treks: Trek[] = [
     description:
       "A rich cultural and nature walk combining centuries-old Kumaoni village traditions with mindful immersion in mountain ecology. Walk through traditional stone villages, share home-cooked meals with local families, and explore native medicinal plants, mountain streams, and forest bathing paths guided by local naturalists.",
     image:
-      "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/4f6a2f86-a8fc-441a-a79d-657e92ca7a5e-scaled-village-heritage-tour.webp",
+      "/images/chp-local/village-heritage-tour.png",
     category: "cultural",
     isPopular: true,
   },
@@ -75,7 +75,7 @@ export const treks: Trek[] = [
     description:
       "Explore the birding hotspots and vibrant agricultural terraces of the Kumaon Himalayas. Spot the resplendent Himalayan Monal and over 200 other bird species while discovering traditional farming practices, mountain crops, herbs, and the deep connection between Himalayan soil and local community life.",
     image:
-      "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/2c4f9283-5476-4a35-80cf-d3ddda2787ba-scaled-bird-watching-1.webp",
+      "/images/chp-local/flora-exploration.webp",
     category: "nature",
     isPopular: true,
   },
@@ -101,7 +101,7 @@ export const treks: Trek[] = [
     description:
       "A comprehensive forest and botanical exploration through ancient pine, oak, and rhododendron canopies. Guided by naturalists and traditional Himalayan vaidyas (herbalists), learn about forest ecosystems, mycorrhizal networks, wildlife tracking, and ancient Ayurvedic medicinal plants like Tejpat, Kutki, and Jatamansi.",
     image:
-      "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/ccaff259-4530-4541-87b0-bad911d54579-scaled-herbal-medicinal-trail.webp",
+      "/images/chp-local/herbal-medicinal-trail.webp",
     category: "nature",
     isPopular: true,
   },
@@ -126,7 +126,7 @@ export const treks: Trek[] = [
     description:
       "Experience the rhythm of Himalayan agricultural life. Visit a traditional Gaushala, help with organic farming activities, witness how local families produce everything from dairy to vegetables entirely from their land.",
     image:
-      "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/e4dbb3a1-ab40-4c3e-bde8-4da3a12f57fb-scaled-gaushla-and-medicinal-farm.webp",
+      "/images/chp-local/gaushla-and-medicinal-farm.webp",
     category: "cultural",
   },
 
@@ -150,7 +150,7 @@ export const treks: Trek[] = [
     description:
       "Experience the thrill of cycling through Himalayan terrain on high-altitude routes with jaw-dropping views. Suitable for intermediate cyclists, the routes wind through forests, villages, and mountain passes.",
     image:
-      "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/aadc0bc3-dfb1-448e-aace-a05fcd7df376-scaled-mountain-cycling.webp",
+      "/images/chp-local/mountain-cycling.webp",
     category: "adventure",
     isPopular: true,
   },
@@ -175,7 +175,7 @@ export const treks: Trek[] = [
     description:
       "Camp on the banks of the pristine Ramganga river as it rushes down from Himalayan glaciers. Fish for trout, swim in crystal-clear pools, and spend evenings around a crackling fire under a star-filled sky.",
     image:
-      "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/29038f8a-40b2-4d3d-9808-a5b9aa443cf6-scaled-river-camping.webp",
+      "/images/treks/ram-ganga-river-camping-hero.webp",
     category: "adventure",
     isPopular: true,
   },
@@ -391,7 +391,7 @@ export const treks: Trek[] = [
     description:
       "One of the most spiritually significant treks in the Indian Himalayas. Adi Kailash mirrors the shape of Mount Kailash in Tibet, while Om Parvat carries a naturally formed Om symbol in snow—a sight that has drawn pilgrims for centuries.",
     image:
-      "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/f22a5ca5-f78c-4727-b9c3-66d3198b1350-scaled-adi-kailash-om-parvat-trek.webp",
+      "/images/treks/adi-kailash-om-parvat-hero.jpg",
     category: "major",
     isPopular: true,
     itinerary: [
@@ -444,7 +444,7 @@ export const treks: Trek[] = [
     description:
       "The Panchachuli massif—five peaks mythologically representing the five Pandavas' cooking fires—is among the most spectacular in the Himalayas. This trek takes you to the base of these giants through wild, remote terrain.",
     image:
-      "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/f648cc02-54ed-4667-90e3-c902f07103b6-scaled-panchachuli-base-camp.webp",
+      "/images/chp-local/panchachuli-base-camp.webp",
     category: "major",
     isPopular: true,
   },
@@ -470,7 +470,7 @@ export const narayanAshramPending: Trek = {
   description:
     "Founded in 1936 by Sri Narayan Swami, this high-altitude ashram at Sarmoli offers a profound experience of Himalayan spirituality. Set amid oak forests with views toward Tibet, it remains a centre for meditation, education, and simple living.",
   image:
-    "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/ffa9b132-9ba3-44f1-8727-6fe6b2afef61-scaled-narayan-ashram.webp",
+    "/images/chp-local/narayan-ashram.webp",
   category: "major",
 };
 

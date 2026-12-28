@@ -87,7 +87,7 @@ export function Footer() {
             >
               <div className="bg-white/95 backdrop-blur-sm p-2 rounded-xl inline-flex items-center shadow-md border border-white/20">
                 <Image
-                  src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/79abc1c0-afd2-4cfe-bfe3-c8ce0b20faf5-chatgpt-image-aug-31-2026-11-56-21-pm.png"
+                  src="/images/chp-local/logo-final-2026.webp"
                   alt="CHP Himalayan Paradise"
                   width={200}
                   height={60}

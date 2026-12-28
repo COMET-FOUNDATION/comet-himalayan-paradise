@@ -28,13 +28,13 @@ export const metadata: Metadata = {
     title: "CHP Enclave | CHP Himalayan Paradise",
     description: "A thoughtfully planned Himalayan mountain community — premium cottages, sweeping views, and a shared-services lifestyle.",
     url: "https://comet-himalayan-paradise.vercel.app/chp-enclave",
-    images: [{ url: "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/8a2998d6-8c90-4122-848d-917500bfc92d-scaled-chp-enclave-2.webp", width: 1200, height: 630, alt: "CHP Enclave" }],
+    images: [{ url: "/CHPEnclave2.png", width: 1200, height: 630, alt: "CHP Enclave" }],
   },
 };
 
 const locationHighlights = [
-  { src: "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/f0841be0-04b5-4136-ae0f-da5e299c6ae7-scaled-zero-risk-zone.webp", alt: "Zero risk zone" },
-  { src: "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/218a7bc0-de4b-47ee-81f2-3dfec8de611b-scaled-location2.webp", alt: "CHP Enclave location" },
+  { src: "/zero risk zone.png", alt: "Zero risk zone" },
+  { src: "/location2.png", alt: "CHP Enclave location" },
 ];
 
 export default function CHPEnclavePage() {
@@ -64,7 +64,7 @@ export default function CHPEnclavePage() {
             <ScrollReveal direction="right">
               <div className="flex w-full justify-center lg:justify-start">
                 <Image
-                  src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/62177696-0ba9-4d9f-aaf5-75b042433e8f-scaled-chp-enclave-2.webp"
+                  src="/CHPEnclave2.png"
                   alt="CHP Enclave"
                   width={640}
                   height={480}
@@ -150,7 +150,7 @@ export default function CHPEnclavePage() {
             <ScrollReveal direction="left">
               <div className="flex w-full justify-center lg:justify-start">
                 <Image
-                  src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/98ed1fbb-3c18-468e-a819-01a7af55bd32-scaled-shared-services.webp"
+                  src="/sharedservices.png"
                   alt="Shared Services"
                   width={640}
                   height={480}
@@ -224,7 +224,7 @@ export default function CHPEnclavePage() {
             <ScrollReveal direction="right">
               <div className="flex w-full justify-center lg:justify-start">
                 <Image
-                  src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/2725e0fe-1197-442c-96ff-fd337bc4d6e0-scaled-temples.webp"
+                  src="/temples.png"
                   alt="Nearby Temples & Spiritual Destinations"
                   width={640}
                   height={480}

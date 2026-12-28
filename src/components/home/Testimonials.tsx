@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { ProfileImage } from "@/components/ui/ProfileImage";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Star, Quote, ArrowRight } from "lucide-react";
@@ -45,7 +45,7 @@ export function Testimonials() {
               {/* Author */}
               <div className="flex items-center gap-3 mt-6 pt-5 border-t border-slate-100">
                 <div className="relative w-12 h-12 rounded-full overflow-hidden ring-2 ring-green-900/10 shrink-0">
-                  <Image
+                  <ProfileImage
                     src={t.avatar}
                     alt={t.name}
                     fill

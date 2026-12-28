@@ -4,7 +4,7 @@ import { ArrowDownRight, ArrowUpRight, ChevronRight } from "lucide-react";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
 const c1HeaderImage =
-  "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/comet-education-services/2be04451-1158-4086-8f9e-7334a1247b35-c1-officers-guesthouse-header.webp";
+  "/images/chp-local/corp-guest-house.webp";
 
 export const metadata: Metadata = {
   title: "C1 Officers Guest House | A Himalayan Retreat by CHP",

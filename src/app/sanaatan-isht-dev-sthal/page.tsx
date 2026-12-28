@@ -176,7 +176,7 @@ export default function SanaatanIshtDevSthalPage() {
                 <div className="relative aspect-[1000/333] w-full overflow-hidden">
                     {/* Header Background Image */}
                     <Image
-                        src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/comet-gaushala/80b82943-02a1-446b-b910-6a81bd8e44ae-sanatan-dev-sthal-header.webp"
+                        src="/Isht Dev Sthal.webp"
                         alt="Sanatan Dev Sthal – sacred shrine complex in the Himalayas"
                         fill
                         priority

@@ -136,7 +136,7 @@ export default function BusinessInvestmentPage() {
       {/* ── FULL-WIDTH HEADER IMAGE (with menu-name pill) ── */}
       <div className="relative w-full h-[340px] sm:h-[400px] lg:h-[600px] overflow-hidden">
         <Image
-          src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/13d7ffa0-d45d-40ab-9147-2369efa927e0-investment-opportunities.webp"
+          src="/images/chp-local/corp-guest-house.webp"
           alt="CHP Business and Investment"
           width={1920}
           height={600}
@@ -253,7 +253,7 @@ export default function BusinessInvestmentPage() {
                 onError={(e) => {
                   (e.target as HTMLElement).setAttribute(
                     "src",
-                    "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/6795ec9f-92e1-4c10-9e4f-afcc051f4d03-investment.webp"
+                    "/investment.png"
                   );
                 }}
               />
