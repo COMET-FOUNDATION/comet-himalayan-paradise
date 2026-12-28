@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 
 const HEADER_IMAGE =
-  "/gaushala.webp";
+  "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/01569ff4-8efa-48c1-9c0b-d50061386f3a-chp-cow-care-under-500kb.webp";
 
 const GAUSEVA_WHATSAPP = "919949994989";
 

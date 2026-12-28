@@ -40,7 +40,7 @@ const partnerRoleGroups = [
             "Local Tourist Guides",
             "Taxi / Transport Operators",
         ],
-        image: "/images/treks/khalia-top-trek.webp",
+        image: "/images/chp/network/travel-tourism.jpg",
     },
     {
         number: "02",
@@ -57,7 +57,7 @@ const partnerRoleGroups = [
             "School / College Tour Coordinators / Operators",
             "Society Office Bearers",
         ],
-        image: "/images/chp-local/friends-enclave.webp",
+        image: "/images/chp/network/group-business.jpg",
         note:
             "These partners can be particularly valuable for CHP Holiday Camps, Family Camps and Group Stays.",
     },
@@ -76,7 +76,7 @@ const partnerRoleGroups = [
             "Corporate Wellness Consultants",
             "Spiritual Travel Organizers",
         ],
-        image: "/images/chp-local/yoga-camp.webp",
+        image: "/images/chp/network/wellness.jpg",
         note:
             "For CHP's Yoga Camps, Wellness Retreats and Himalayan experiences.",
     },
@@ -96,7 +96,7 @@ const partnerRoleGroups = [
             "City-based Property Consultants",
             "NRI Advisors",
         ],
-        image: "/images/chp-local/chp-enclave.webp",
+        image: "/images/chp/network/second-home.jpg",
         note:
             "They can introduce CHP to people already considering a second home in the Himalayas.",
     },
@@ -113,7 +113,7 @@ const partnerRoleGroups = [
             "Homestay Association Members",
             "Retired Government Officers with Local Networks",
         ],
-        image: "/images/chp-local/holiday-resort.webp",
+        image: "/images/chp/network/facility-acquisition.jpg",
     },
     {
         number: "06",
@@ -131,7 +131,7 @@ const partnerRoleGroups = [
             "Bloggers",
             "Local Destination Websites",
         ],
-        image: "/images/exclusive-private-spaces/himalayan-remote-work.webp",
+        image: "/images/chp/network/digital-marketing.jpg",
         note: "For generating continuous online leads.",
     },
     {
@@ -150,7 +150,7 @@ const partnerRoleGroups = [
             "Lions Club Members",
             "Ex-Servicemen Associations",
         ],
-        image: "/images/chp-local/ukheritage.webp",
+        image: "/images/chp/network/community.jpg",
         note:
             "One well-connected community administrator can potentially introduce CHP to hundreds of families.",
     },
@@ -167,7 +167,7 @@ const partnerRoleGroups = [
             "Corporate Wellness Managers",
             "CSR Managers",
         ],
-        image: "/images/chp-local/corp-guest-house.webp",
+        image: "/images/chp/network/corporate.jpg",
         note:
             "For camps, retreats, conferences and long-term facility usage.",
     },
@@ -185,7 +185,7 @@ const partnerRoleGroups = [
             "Local Journalists",
             "Local NGO Representatives",
         ],
-        image: "/images/camp-activities/cultural-social.webp",
+        image: "/images/chp/network/local-influencers.jpg",
         note:
             "They often have strong word-of-mouth networks even without being formal salespeople.",
     },
@@ -249,7 +249,7 @@ export default function PartnerNetworkPage() {
             <section className="relative flex min-h-[720px] items-end overflow-hidden bg-slate-950">
 
                 <img
-                    src="/images/chp-local/corp-guest-house.webp"
+                    src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/9be3c020-8034-410f-8625-5b3d8f0b41bc-chp-partner-network.webp"
                     alt="Himalayan landscape"
                     className="absolute inset-0 h-full w-full object-cover"
                 />
@@ -391,7 +391,7 @@ export default function PartnerNetworkPage() {
             <section className="relative h-[480px] overflow-hidden">
 
                 <img
-                    src="/gallery/panchachuli-clouds.webp"
+                    src="/images/chp/network/network-middle.jpg"
                     alt="Himalayan experience"
                     className="absolute inset-0 h-full w-full object-cover"
                 />
@@ -578,7 +578,7 @@ export default function PartnerNetworkPage() {
 
                         <div className="absolute right-0 top-0 h-full w-1/2 opacity-30">
                             <img
-                                src="/images/chp-local/floral-paradise.webp"
+                                src="/images/chp/network/community-highlight.jpg"
                                 alt=""
                                 className="h-full w-full object-cover"
                             />
@@ -623,7 +623,7 @@ export default function PartnerNetworkPage() {
 
                     <div className="absolute inset-0">
                         <img
-                            src="/chp-social.jpg"
+                            src="/images/chp/network/network-cta.jpg"
                             alt=""
                             className="h-full w-full object-cover opacity-30"
                         />

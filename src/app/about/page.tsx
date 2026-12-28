@@ -159,7 +159,7 @@ export default function AboutPage() {
               <div className="relative mx-auto mt-6 w-full max-w-md lg:mt-0">
                 <div className="overflow-hidden">
                   <Image
-                    src="/chp intro 2.png"
+                    src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/7ff715ce-30a4-4356-baa6-3055fdf0caa8-scaled-chp-intro-2.webp"
                     alt="CHP Himalayan Paradise experience"
                     width={640}
                     height={480}
@@ -202,7 +202,7 @@ export default function AboutPage() {
         {/* Full-width timeline image */}
         <div className="relative w-screen left-1/2 -translate-x-1/2 overflow-hidden">
           <img
-            src="/chp intro image.png"
+            src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/public/73f1c326-34be-421b-bbce-a927c76250bf-chp-making-of-chp-12-year-wide.webp"
             alt="The making of CHP - 12 year journey"
             className="block w-full h-auto object-cover"
           />
@@ -303,7 +303,7 @@ export default function AboutPage() {
             </div>
 
             <img
-              src="/gallery/panchachuli-clouds.webp"
+              src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/57c52a5a-8cff-4f4a-aba1-f59591d5a443-scaled-vision-mission-values.webp"
               alt="CHP Vision Mission Values"
               className={`mx-auto mix-blend-multiply ${IMAGE_FRAME_CLASS}`}
             />
@@ -324,7 +324,7 @@ export default function AboutPage() {
               <div className="group flex w-full justify-center lg:justify-start">
                 <div className="overflow-hidden">
                   <Image
-                    src="/corp footprints.png"
+                    src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/a83d7a70-f05c-4a6f-8e09-6c3e1dc090ac-scaled-corp-footprints.webp"
                     alt="Organizations who have chosen CHP"
                     width={550}
                     height={390}
@@ -393,7 +393,7 @@ export default function AboutPage() {
               <div className="group relative mx-auto mt-6 w-full max-w-md lg:mt-0">
                 <div className="overflow-hidden">
                   <Image
-                    src="/thingstodo.png"
+                    src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/a87aeb9b-4231-4bf0-a7aa-2987fc4df906-scaled-thingstodo.webp"
                     alt="Things to do at CHP Himalayan Paradise"
                     width={640}
                     height={480}

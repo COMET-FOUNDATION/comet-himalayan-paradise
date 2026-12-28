@@ -58,7 +58,7 @@ export default function MysticalHimalayanRetreatPage() {
   return (
     <main className="bg-stone-50 pt-16 text-slate-800">
       <header className="relative overflow-hidden bg-green-950">
-        <CategoryHeroImage src="/images/chp-local/cave-retreat.webp" alt="Panoramic view of a mystical Himalayan retreat" />
+        <CategoryHeroImage src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/holiday-camps/ba39c5af-acf6-428c-804f-9038c1a80524-scaled-mystical-himalayan-retreat-panorama.webp" alt="Panoramic view of a mystical Himalayan retreat" />
       </header>
 
       <div className="mx-auto max-w-6xl space-y-8 px-5 py-14 sm:px-8 sm:py-20">

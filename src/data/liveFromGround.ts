@@ -42,7 +42,7 @@ export const groundCategories: GroundCategory[] = [
     description:
       "Step into the daily rhythm of our gaushala, animal care and the people working toward a more sustainable Himalayan community.",
     image:
-      "/images/chp-local/himalayan-crop-discovery.webp",
+      "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/comet-gaushala/9c3d67bd-9105-4f53-b773-e7c3285f1def-organic-farming.png",
     imageAlt: "The CHP gaushala and its surrounding green landscape",
     relatedHref: "",
     updates: [],
@@ -54,7 +54,7 @@ export const groundCategories: GroundCategory[] = [
     description:
       "Explore Himalayan medicinal plants, cultivation practices and the people nurturing a more sustainable relationship with the land.",
     image:
-      "/images/chp-local/gaushla-and-medicinal-farm.webp",
+      "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/e4dbb3a1-ab40-4c3e-bde8-4da3a12f57fb-scaled-gaushla-and-medicinal-farm.webp",
     imageAlt: "Himalayan medicinal farming at CHP",
     relatedHref: "",
     updates: [],

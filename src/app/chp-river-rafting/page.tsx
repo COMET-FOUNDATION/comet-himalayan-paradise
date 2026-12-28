@@ -32,7 +32,7 @@ const experiences = [
   },
   {
     title: "River Camping",
-    image: "/images/treks/ram-ganga-river-camping-hero.webp",
+    image: "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/29038f8a-40b2-4d3d-9808-a5b9aa443cf6-scaled-river-camping.webp",
     alt: "Riverside camping concept in a Himalayan setting",
     text: "Explore the possibility of combining time beside the river with considered outdoor stays and local experiences.",
   },
@@ -50,7 +50,7 @@ const experiences = [
   },
   {
     title: "Corporate Adventure Outings",
-    image: "/images/camp-activities/team-building.webp",
+    image: "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/14eefa7f-c26b-4634-9341-25d2d15816b6-team-building-header.jpg",
     alt: "Corporate team taking part in an outdoor group experience",
     text: "Explore team experiences that could bring river discovery and outdoor collaboration together for organisations.",
   },

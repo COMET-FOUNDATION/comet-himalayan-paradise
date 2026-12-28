@@ -158,7 +158,7 @@ export default function GatewaysPage() {
             {/* Hero Section */}
             <section className="relative h-[70vh] min-h-[480px] overflow-hidden">
                 <Image
-                    src="/images/chp-local/chp-gateways.webp"
+                    src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/homepage/35824223-1985-4a96-9326-9a020092fcbe-chp-gateways-header-under-500kb.webp"
                     alt="CHP Gateways"
                     fill
                     priority

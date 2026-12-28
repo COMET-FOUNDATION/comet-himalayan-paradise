@@ -78,7 +78,7 @@
 .ground-index-note { display: flex; justify-content: space-between; padding-top: 15px; color: #8a8d82; font-size: 8px; letter-spacing: .17em; text-transform: uppercase; }
 
 .ground-manifesto { min-height: 450px; position: relative; display: grid; grid-template-columns: 1fr 1fr; color: #fff; background: var(--ground-green-deep); isolation: isolate; }
-.ground-manifesto-image { min-height: 450px; background: url('/images/chp-local/gaushla-and-medicinal-farm.webp') center 55%/cover; }
+.ground-manifesto-image { min-height: 450px; background: url('https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/e4dbb3a1-ab40-4c3e-bde8-4da3a12f57fb-scaled-gaushla-and-medicinal-farm.webp') center 55%/cover; }
 .ground-manifesto-copy { align-self: center; max-width: 560px; padding: 70px clamp(32px, 8vw, 118px); }
 .ground-quote { margin-top: 28px !important; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(32px, 4.3vw, 56px); letter-spacing: -.035em; line-height: 1.14; }
 .ground-manifesto-copy > p:last-child { max-width: 390px; margin-top: 21px; color: rgba(255,255,255,.68); font-size: 12px; line-height: 1.85; }

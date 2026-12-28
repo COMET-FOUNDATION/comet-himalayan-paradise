@@ -15,7 +15,7 @@ const spaces = [
     description:
       "Mentoring, career guidance, and IT training for students in remote and underserved communities.",
     image:
-      "/comet-edu-hero.png",
+      "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/91ae7f82-7142-4620-b99a-76043a52f9fe-education-square.webp",
     href: "/comet-educational-services",
   },
   {
@@ -23,7 +23,7 @@ const spaces = [
     description:
       "A sacred space for prayer and reflection, honoring the spiritual traditions of the Himalayan region.",
     image:
-      "/Isht Dev Sthal.webp",
+      "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/comet-gaushala/80b82943-02a1-446b-b910-6a81bd8e44ae-sanatan-dev-sthal-header.webp",
     href: "/sanaatan-isht-dev-sthal",
   },
 ];

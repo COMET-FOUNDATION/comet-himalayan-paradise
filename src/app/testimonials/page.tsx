@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ProfileImage } from "@/components/ui/ProfileImage";
+import Image from "next/image";
 import { Star, Quote } from "lucide-react";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { testimonials } from "@/data/testimonials";
@@ -44,7 +44,7 @@ export default function TestimonialsPage() {
                 {/* Author */}
                 <div className="flex items-center gap-3 mt-6 pt-5 border-t border-slate-100">
                   <div className="relative w-12 h-12 rounded-full overflow-hidden ring-2 ring-green-900/10 shrink-0">
-                    <ProfileImage
+                    <Image
                       src={t.avatar}
                       alt={t.name}
                       fill
