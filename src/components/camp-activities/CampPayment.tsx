@@ -1,5 +1,5 @@
-import { QRCodeSVG } from "qrcode.react";
-import { BusFront, CalendarDays, Check, Clock3, QrCode, UsersRound, Utensils } from "lucide-react";
+import Link from "next/link";
+import { BusFront, CalendarDays, Check, Clock3, ExternalLink, UsersRound, Utensils } from "lucide-react";
 import { CAMP_RATE, campQuote } from "@/lib/campBookingRules";
 
 export function money(paise: number) {
@@ -93,13 +93,6 @@ const refunds = [
 export default function CampPayment({ count, days, preview }: CostProps & { preview: boolean }) {
   const quote = campQuote(count, days);
   if (!quote) return null;
-  // Plain text only. Do not encode a payment URI, personal data or a live merchant account.
-  const sample = [
-    "COMET | CHP CAMP | TEST ONLY",
-    `Camp fee INR ${(quote.total / 100).toFixed(2)}`,
-    `Deposit INR ${(quote.deposit / 100).toFixed(2)}`,
-    "No payment.",
-  ].join("\n");
 
   return (
     <section aria-labelledby="payment-heading">
@@ -109,19 +102,12 @@ export default function CampPayment({ count, days, preview }: CostProps & { prev
       </p>
       <div className="mt-5 rounded-xl bg-stone-50 p-4 lg:hidden"><CampCost count={count} days={days} /></div>
       {preview ? (
-        <div className="mt-5 flex flex-col items-center gap-4 rounded-2xl border border-[#cddfd4] bg-[#f0f6f2] p-5 text-center sm:flex-row sm:gap-7 sm:text-left">
-          <QRCodeSVG value={sample} title="Test QR showing only the sample booking amounts" fgColor="#102e24" marginSize={4}
-            size={196} level="M" minVersion={6} className="shrink-0 rounded-lg ring-1 ring-green-900/10" />
-          <div className="min-w-0">
-            <p className="flex items-center justify-center gap-2 text-xs font-semibold tracking-wider text-chp-forest uppercase sm:justify-start">
-              <QrCode size={16} aria-hidden /> Comet · Test QR
-            </p>
-            <h3 className="my-2 break-words text-3xl font-semibold text-chp-forest">{money(quote.deposit)}</h3>
-            <p className="text-sm leading-relaxed text-stone-700">
-              Scan to see the sample amounts. This code cannot take a payment or reserve a place.
-            </p>
-          </div>
-        </div>
+        <Link href="/contact" target="_blank" rel="noopener noreferrer" prefetch={false}
+          className="mt-5 flex min-h-12 items-center justify-between gap-3 rounded-xl border border-[#cddfd4] bg-[#f0f6f2] px-4 py-4 text-sm font-semibold text-chp-forest transition-colors hover:bg-chp-sage">
+          <span><span className="underline underline-offset-4">Contact CHP</span> for payment instructions</span>
+          <ExternalLink className="shrink-0" size={17} aria-hidden />
+          <span className="sr-only"> (opens in a new tab)</span>
+        </Link>
       ) : (
         <div className="mt-5 rounded-2xl border border-[#cddfd4] bg-[#f0f6f2] p-5 text-chp-forest">
           <h3 className="text-sm font-semibold">Deposit after confirmation</h3>
