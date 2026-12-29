@@ -3,6 +3,19 @@ type JsonRecord = Record<string, unknown>;
 export const MAX_ACTIVITIES_PER_DAY = 4;
 export const BATCH_MINIMUM = 10;
 export const CAMP_RATE = 1499;
+// The booking records which document to bring. Identification takes place at check-in.
+export const campPhotoIds = ["Aadhaar", "Passport", "Driving licence", "Voter ID"] as const;
+
+export function photoIdError(value: unknown) {
+  if (!campPhotoIds.some((type) => type === value)) return "Choose the photo ID you’ll show at check-in.";
+}
+
+export function campNotesError(notes: string) {
+  if (/(?:^|[^\d+])\d{4}[\s-]*\d{4}[\s-]*\d{4}(?!\d)/.test(notes)) {
+    return "Remove the 12-digit number from special requests. Show your ID at check-in instead.";
+  }
+}
+
 export const boardingPoints = [
   "Delhi Airport", "Delhi Railway Station", "Bareilly Airport", "Pantnagar Airport",
   "Pithoragarh Airport", "Pithoragarh City", "Other",
@@ -112,10 +125,11 @@ export function validateBooking(body: unknown, activityIds: ReadonlySet<string>,
     if (selection.activityIds.some((id) => typeof id !== "string" || !activityIds.has(id))) return "One or more selected activities are not available in the activity list.";
   }
 
-  if (!isRecord(body.contact) || !onlyKeys(body.contact, ["name", "age", "email", "phone", "city", "aadhaarLast4", "preferredMethod"])) return "Add valid contact details.";
-  const { name, email, phone, age, aadhaarLast4 } = body.contact;
+  if (!isRecord(body.contact) || !onlyKeys(body.contact, ["name", "age", "email", "phone", "city", "photoIdType", "preferredMethod"])) return "Add valid contact details without ID numbers.";
+  const { name, email, phone, age, photoIdType } = body.contact;
   if (typeof age !== "number" || !Number.isInteger(age) || age < 1 || age > 125) return "Enter a valid age.";
-  if (aadhaarLast4 != null && (typeof aadhaarLast4 !== "string" || !/^\d{4}$/.test(aadhaarLast4))) return "Enter only the last four digits of Aadhaar or leave it blank.";
+  const idError = photoIdError(photoIdType);
+  if (idError) return idError;
   if (typeof name !== "string" || name.trim().length < 2 || name.length > 120) return "Enter a valid full name.";
   if (typeof email !== "string" || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return "Enter a valid email address.";
   if (typeof phone !== "string" || phone.length > 40 || phone.replace(/\D/g, "").length < 7) return "Enter a valid phone number.";
@@ -123,5 +137,6 @@ export function validateBooking(body: unknown, activityIds: ReadonlySet<string>,
   if (body.contact.city !== null && body.contact.city !== undefined && (typeof body.contact.city !== "string" || body.contact.city.length > 200)) return "City or country value is too long.";
   if (body.termsAccepted !== true) return "Acknowledge the booking terms before submitting.";
   if (body.specialRequests != null && (typeof body.specialRequests !== "string" || body.specialRequests.length > 4000)) return "Special requests are too long.";
+  if (typeof body.specialRequests === "string") return campNotesError(body.specialRequests);
   return undefined;
 }
