@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
+import SiteLogo from "@/components/ui/SiteLogo";
 import { Mail, Phone, MapPin } from "lucide-react";
 import { SocialBrandIcon } from "@/components/ui/SocialBrandIcon";
 import { siteEmails } from "@/lib/siteContact";
@@ -86,7 +86,7 @@ export function Footer() {
               aria-label="CHP Himalayan Paradise Home"
             >
               <div className="bg-white/95 backdrop-blur-sm p-2 rounded-xl inline-flex items-center shadow-md border border-white/20">
-                <Image
+                <SiteLogo
                   src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/79abc1c0-afd2-4cfe-bfe3-c8ce0b20faf5-chatgpt-image-aug-31-2026-11-56-21-pm.png"
                   alt="CHP Himalayan Paradise"
                   width={200}

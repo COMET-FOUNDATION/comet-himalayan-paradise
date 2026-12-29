@@ -12,6 +12,19 @@ interface Props {
   searchParams: Promise<{ activity?: string }>;
 }
 
+// These eight catalogue thumbnails live in remote storage. Keep the booking
+// picker usable with CHP's corresponding bundled artwork during the outage.
+const bookingArtwork: Record<string, string> = {
+  "blindfold-challenges": "blindfold-courses",
+  "rope-olympics": "rope-riders",
+  "wheel-olympics": "tyre-games",
+  "balloon-olympics": "balloon-olympic",
+  "aqua-olympics": "water-games",
+  "target-warriors": "toss-and-shot",
+  "desi-khel-and-masti": "desi-khel",
+  "musical-masti": "musical-arena",
+};
+
 export default async function CampBookingPage({ searchParams }: Props) {
   const { activity } = await searchParams;
   const choices = campActivityCatalog.filter(isBookableActivity);
@@ -27,7 +40,7 @@ export default async function CampBookingPage({ searchParams }: Props) {
       activities={choices.map(({ title, thumbnailImage, slug, group }) => ({
         id: slug,
         title,
-        image: thumbnailImage,
+        image: bookingArtwork[slug] ? `/images/camp-activities/${bookingArtwork[slug]}.webp` : thumbnailImage,
         category: group,
       }))}
       initialActivityId={initial?.slug}

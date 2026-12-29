@@ -1,8 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Check, ExternalLink, Minus, Plus, Search } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { MAX_ACTIVITIES_PER_DAY as limit } from "@/lib/campBookingRules";
+import { dailyRate } from "./CampPayment";
 
 export type Activity = { id: string; title: string; image: string; category: string };
 export type Selections = Record<string, string[]>;
@@ -28,6 +29,14 @@ export default function CampActivityPicker({
 }: Props) {
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("");
+  const active = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    const button = active.current;
+    const strip = button?.parentElement;
+    if (strip && button) {
+      strip.scrollLeft = button.offsetLeft - (strip.clientWidth - button.clientWidth) / 2;
+    }
+  }, [day]);
   const categories = Array.from(new Set(activities.map((item) => item.category)));
   const shown = activities.filter((item) =>
     (!category || category === item.category) &&
@@ -39,23 +48,25 @@ export default function CampActivityPicker({
   return (
     <>
       <h2 className="font-serif text-3xl text-chp-forest">Choose activities</h2>
-      <div className="mt-2 flex flex-wrap items-center justify-between gap-x-3 text-sm">
-        <p className="text-stone-600">Choose up to {limit} activities for each day.</p>
-        <div className="flex flex-wrap items-center gap-4 font-semibold text-chp-forest">
-          {dates.length > 1 && (
-            <button type="button" onClick={() => onChangeDays(-1)} className="flex min-h-10 items-center gap-1">
-              <Minus size={15} aria-hidden /> Remove last day
-            </button>
-          )}
-          <button type="button" onClick={() => onChangeDays(1)} className="flex min-h-10 items-center gap-1">
-            <Plus size={15} aria-hidden /> Add day
+      <p className="mt-3 rounded-xl bg-[#edf5f1] px-4 py-3 text-sm leading-5 text-chp-forest">
+        <strong>* {dailyRate} per person per day</strong>, including food and transportation.
+      </p>
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 text-sm">
+        <p className="text-stone-600">Choose up to {limit} activities per day.</p>
+        <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-chp-forest sm:text-sm">
+          <button type="button" onClick={() => onChangeDays(1)} className="flex min-h-11 items-center gap-1 rounded-xl bg-chp-forest px-3 text-white hover:bg-green-900">
+            <Plus size={15} aria-hidden /> Add a Day
+          </button>
+          <button type="button" onClick={() => onChangeDays(-1)} disabled={dates.length === 1} title="Remove the last day"
+            className="flex min-h-11 items-center gap-1 rounded-xl border border-chp-forest/30 px-3 enabled:hover:bg-chp-sage disabled:opacity-45">
+            <Minus size={15} aria-hidden /> Remove a Day
           </button>
         </div>
       </div>
 
-      <div className="mt-3 flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Choose a camp day">
+      <div className="relative mt-3 flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Choose a camp day">
         {dates.map((date, index) => (
-          <button key={date} type="button" aria-pressed={date === day} onClick={() => onDay(date)}
+          <button key={date} ref={date === day ? active : undefined} type="button" aria-pressed={date === day} onClick={() => onDay(date)}
             className="shrink-0 rounded-xl border border-stone-200 px-4 py-2.5 text-left text-sm text-stone-700 hover:border-green-800 aria-pressed:border-chp-forest aria-pressed:bg-chp-forest aria-pressed:text-white">
             <span className="block font-semibold">Day {index + 1} · {formatDate(date)}</span>
             <span className="text-xs">{selections[date]?.length ?? 0} of {limit} selected</span>
