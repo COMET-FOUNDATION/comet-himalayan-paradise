@@ -142,14 +142,7 @@ export function Navbar() {
                   : "bg-white/90 backdrop-blur-md shadow-sm border border-white/20"
               )}
             >
-              <SiteLogo
-                src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/08b454d2-5e62-4605-aee2-8ae096e4718f-chatgpt-image-sep-3-2026-02-41-24-am.webp"
-                alt="CHP Himalayan Paradise"
-                width={166}
-                height={49}
-                className="navbar-logo h-8 sm:h-9 w-auto object-contain"
-                priority
-              />
+              <SiteLogo />
             </div>
           </Link>
 
