@@ -1,9 +1,9 @@
-import { CalendarDays, UserRound, UsersRound } from "lucide-react";
-import { groupTypes } from "@/lib/campBookingRules";
+import { CalendarDays, Check, Flag, ShieldCheck, UserRound, UsersRound } from "lucide-react";
+import { BATCH_MINIMUM, groupTypes } from "@/lib/campBookingRules";
 import { todayInIndia } from "@/lib/homestay";
 
 export const emptyContact = {
-  name: "", age: "", phone: "", email: "", aadhaarLast4: "", city: "", preferredMethod: "Email",
+  name: "", age: "", phone: "", email: "", aadhaarLast4: "", city: "", country: "",
   bookingType: "Individual", adults: "2", children: "0", groupType: "", organization: "", ageGroups: "",
   arrivalDate: "", departureDate: "",
 };
@@ -11,7 +11,7 @@ export const emptyContact = {
 export type Contact = typeof emptyContact;
 
 export function participantsFor(data: Contact) {
-  const group = data.bookingType === "Group";
+  const group = data.bookingType !== "Individual";
   const child = data.age !== "" && Number(data.age) < 18;
   const needsName = group && (data.groupType === "Corporate" || data.groupType === "School/College");
   return {
@@ -24,9 +24,15 @@ export function participantsFor(data: Contact) {
   };
 }
 
-const inputClass = "block w-full min-w-0 max-w-full border px-3 py-2.5 text-base text-stone-900 placeholder:text-stone-400 sm:text-sm";
-const grid = "grid min-w-0 gap-4 sm:grid-cols-2";
-const heading = "mb-5 flex items-center gap-2.5 text-lg font-semibold text-chp-forest";
+const inputClass = "block w-full min-w-0 max-w-full bg-[#fcfdfb] border px-3.5 py-2.5 text-base text-stone-900 placeholder:text-stone-400 sm:text-sm";
+const grid = "grid min-w-0 gap-x-5 gap-y-4 sm:grid-cols-2";
+const heading = "mb-4 flex items-center gap-2.5 text-lg font-semibold text-chp-forest";
+
+const types = [
+  { type: "Individual", subtitle: "1 person", Icon: UserRound },
+  { type: "Group", subtitle: "2+ people", Icon: UsersRound },
+  { type: "Batch", subtitle: `${BATCH_MINIMUM}+ people`, Icon: Flag },
+];
 
 function Field({ label, optional, children }: { label: string; optional?: boolean; children: React.ReactNode }) {
   return (
@@ -39,7 +45,9 @@ function Field({ label, optional, children }: { label: string; optional?: boolea
   );
 }
 
-export default function CampContact({ data, onChange }: { data: Contact; onChange: (data: Contact) => void }) {
+export default function CampContact({ data, onChange, preview }: {
+  data: Contact; onChange: (data: Contact) => void; preview: boolean;
+}) {
   function field(key: keyof Contact) {
     return {
       id: key,
@@ -55,57 +63,57 @@ export default function CampContact({ data, onChange }: { data: Contact; onChang
     };
   }
 
+  function fillSample() {
+    onChange({
+      ...data, name: "Asha Verma", phone: "0000000000", email: "asha@example.com",
+      city: "Hyderabad", country: "India", age: "28", arrivalDate: data.arrivalDate || todayInIndia(),
+      groupType: data.groupType || "Friends",
+    });
+  }
+
+  const batch = data.bookingType === "Batch";
+  const count = Number(data.adults) + Number(data.children);
+
   return (
     <>
-      <h2 className={heading}><UserRound size={20} aria-hidden /> Contact details</h2>
-      <div className="grid grid-cols-[minmax(0,1fr)_5rem] gap-4 sm:grid-cols-[2fr_1fr]">
-        <Field label="Full name">
-          <input {...field("name")} autoComplete="name" required minLength={2} maxLength={120} />
-        </Field>
-        <Field label="Age">
-          <input {...field("age")} type="number" inputMode="numeric" min={1} max={125} step={1} required />
-        </Field>
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+        <h2 className="font-serif text-[1.85rem] leading-tight text-chp-forest">Contact Details</h2>
+        {preview && <button type="button" onClick={fillSample}
+          className="min-h-9 rounded-full border border-chp-forest/25 px-3.5 text-xs font-semibold text-chp-forest hover:bg-chp-sage">
+          Use sample details
+        </button>}
       </div>
-      <div className={`${grid} mt-4`}>
-        <Field label="Mobile number">
-          <input {...field("phone")} type="tel" autoComplete="tel" placeholder="+91" required maxLength={40} />
-        </Field>
-        <Field label="Email address">
-          <input {...field("email")} type="email" autoComplete="email" required maxLength={254} />
-        </Field>
-        <Field label="Preferred contact method">
-          <select {...field("preferredMethod")}>
-            <option>Email</option><option>Phone</option><option>WhatsApp</option>
-          </select>
-        </Field>
-        <Field label="City or country" optional>
-          <input {...field("city")} autoComplete="address-level2" maxLength={200} />
-        </Field>
-        <Field label="Aadhaar · last 4 digits" optional>
-          <input {...field("aadhaarLast4")} inputMode="numeric" autoComplete="off" pattern="[0-9]{4}"
-            maxLength={4} placeholder="Last 4 digits only" title="Enter just the last four digits or leave blank" />
-        </Field>
-      </div>
-
-      <hr className="my-6 border-stone-200" />
+      <p className="mb-5 flex items-start gap-2.5 rounded-xl bg-[#edf5f1] px-3.5 py-3 text-[13px] leading-5 text-chp-forest">
+        <ShieldCheck size={18} className="mt-0.5 shrink-0" aria-hidden />
+        {preview ? "* Preview only. Use sample details. CHP won’t save this request, contact you or take payment."
+          : "CHP uses these details to plan your visit and contact you about your booking."}
+      </p>
       <fieldset className="min-w-0">
-        <legend className={heading}><UsersRound size={20} aria-hidden /> Booking type</legend>
-        <div className="grid grid-cols-2 gap-3">
-          {(["Individual", "Group"] as const).map((type) => {
-            const Icon = type === "Individual" ? UserRound : UsersRound;
-            return (
-              <label className="cursor-pointer" key={type}>
-                <input type="radio" name="bookingType" value={type} checked={type === data.bookingType}
-                  onChange={() => onChange({ ...data, bookingType: type })} className="peer sr-only" />
-                <span className="flex min-h-12 items-center justify-center gap-2 rounded-xl border border-stone-200 text-sm font-semibold text-chp-forest transition-colors peer-checked:border-chp-forest peer-checked:bg-chp-forest peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-green-700 peer-focus-visible:ring-offset-2">
-                  <Icon size={17} aria-hidden /> {type}
+        <legend className="mb-3 text-sm font-semibold text-chp-forest">Booking type</legend>
+        <div className={`grid gap-2 sm:gap-3 ${preview ? "grid-cols-3" : "grid-cols-2"}`}>
+          {types.filter(({ type }) => preview || type !== "Batch").map(({ type, subtitle, Icon }) => (
+            <label className="relative min-w-0 cursor-pointer" key={type}>
+              <input type="radio" name="bookingType" value={type} checked={type === data.bookingType}
+                onChange={() => onChange({
+                  ...data, bookingType: type,
+                  adults: type === "Batch" && count < BATCH_MINIMUM ? String(BATCH_MINIMUM - Number(data.children)) : data.adults,
+                })} className="peer sr-only" />
+              <span className="flex h-full min-h-20 flex-col items-center justify-center gap-1 rounded-xl border border-[#d9e2dc] px-1.5 py-3 text-center text-chp-forest transition-colors hover:border-chp-forest peer-checked:border-chp-forest peer-checked:bg-chp-forest peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-green-700 peer-focus-visible:ring-offset-2 sm:flex-row sm:justify-start sm:gap-3 sm:px-4 sm:text-left">
+                <Icon className="size-5 shrink-0 sm:size-6" aria-hidden />
+                <span>
+                  <span className="block text-xs font-semibold min-[380px]:text-sm">{type}<span className="sr-only"> booking</span></span>
+                  <span className="mt-0.5 block text-[11px] opacity-85 sm:text-xs">{subtitle}</span>
                 </span>
-              </label>
-            );
-          })}
+              </span>
+              <Check size={14} aria-hidden className="absolute top-2 right-2 hidden text-[#ffdc9c] peer-checked:block" />
+            </label>
+          ))}
         </div>
-        {data.bookingType === "Group" && (
-          <div className="mt-5 space-y-4">
+        {data.bookingType !== "Individual" && (
+          <div className="mt-4 space-y-4 rounded-xl bg-[#f8f8f4] p-4">
+            {batch && <p className="text-sm leading-5 text-chp-forest">
+              <strong>Batch booking</strong> · Reserve an entire batch for at least {BATCH_MINIMUM} people. CHP reviews these requests first.
+            </p>}
             <div className="grid grid-cols-2 gap-4">
               <Field label="Adults">
                 <input {...field("adults")} type="number" min={0} step={1} inputMode="numeric" required />
@@ -115,7 +123,8 @@ export default function CampContact({ data, onChange }: { data: Contact; onChang
               </Field>
             </div>
             <p className="text-sm font-semibold text-chp-forest" aria-live="polite">
-              Total participants · {Number(data.adults) + Number(data.children)}
+              Total participants · {count}
+              {count < (batch ? BATCH_MINIMUM : 2) && <span className="font-normal text-red-800"> · Minimum {batch ? BATCH_MINIMUM : 2} required</span>}
             </p>
             <div className={grid}>
               <Field label="Group type">
@@ -137,8 +146,45 @@ export default function CampContact({ data, onChange }: { data: Contact; onChang
         )}
       </fieldset>
 
+      <div className={`${grid} mt-6`}>
+        <Field label="Full name">
+          <input {...field("name")} autoComplete={preview ? "off" : "name"} placeholder="Your full name" required minLength={2} maxLength={120} />
+        </Field>
+        {preview ? (
+          <Field label="Aadhaar number · sample only">
+            {/* A synthetic number stays in the DOM only. Never include it in state, review or the API. */}
+            <input className={inputClass} inputMode="numeric" autoComplete="off" pattern="0[0-9]{11}" id="sample-aadhaar"
+              maxLength={12} required defaultValue="000000000000" aria-describedby="sample-hint" title="Use 12 sample digits starting with 0" />
+            <span id="sample-hint" className="mt-1 block text-xs text-stone-500">Use 12 test digits starting with 0.</span>
+          </Field>
+        ) : (
+          <Field label="Aadhaar · last 4 digits" optional>
+            <input {...field("aadhaarLast4")} inputMode="numeric" autoComplete="off" pattern="[0-9]{4}"
+              maxLength={4} placeholder="Last 4 digits only" title="Enter just the last four digits or leave blank" />
+          </Field>
+        )}
+        <Field label="Mobile number">
+          <input {...field("phone")} type="tel" autoComplete={preview ? "off" : "tel"} placeholder="+91" required maxLength={40} />
+        </Field>
+        <Field label="Email address">
+          <input {...field("email")} type="email" autoComplete={preview ? "off" : "email"} placeholder="name@example.com" required maxLength={254} />
+        </Field>
+      </div>
+      <div className="mt-4 grid min-w-0 grid-cols-[minmax(4rem,1fr)_2fr] gap-4 sm:grid-cols-[1fr_2fr_2fr] sm:gap-5">
+        <Field label="Age">
+          <input {...field("age")} type="number" inputMode="numeric" min={1} max={125} step={1} required />
+        </Field>
+        <Field label="City">
+          <input {...field("city")} autoComplete="address-level2" maxLength={96} />
+        </Field>
+        <div className="col-span-2 sm:col-span-1">
+          <Field label="Country">
+            <input {...field("country")} autoComplete="country-name" maxLength={96} />
+          </Field>
+        </div>
+      </div>
       <hr className="my-6 border-stone-200" />
-      <h2 className={heading}><CalendarDays size={20} aria-hidden /> Camp dates</h2>
+      <h3 className={heading}><CalendarDays size={19} aria-hidden /> Camp dates</h3>
       <div className={grid}>
         <Field label="Arrival date">
           <input {...field("arrivalDate")} type="date" required onFocus={(e) => { e.currentTarget.min = todayInIndia(); }} />

@@ -15,10 +15,11 @@ export async function POST(request: Request) {
   if (raw === null) return Response.json({ message: "Submission too large." }, { status: 413 });
   let body: unknown;
   try { body = JSON.parse(raw); } catch { return Response.json({ message: "The booking request could not be read." }, { status: 400 }); }
-  const validationError = validateBooking(body, activityIds);
+  const preview = process.env.CHP_CAMP_PREVIEW === "true";
+  const validationError = validateBooking(body, activityIds, preview);
   if (validationError) return Response.json({ message: validationError }, { status: 400 });
 
-  if (process.env.CHP_CAMP_PREVIEW === "true") {
+  if (preview) {
     return Response.json({ preview: true });
   }
 

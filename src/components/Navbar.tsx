@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import Image from "next/image";
+import SiteLogo from "@/components/ui/SiteLogo";
 import { Menu, X, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { SocialBrandIcon } from "@/components/ui/SocialBrandIcon";
@@ -142,7 +142,7 @@ export function Navbar() {
                   : "bg-white/90 backdrop-blur-md shadow-sm border border-white/20"
               )}
             >
-              <Image
+              <SiteLogo
                 src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/08b454d2-5e62-4605-aee2-8ae096e4718f-chatgpt-image-sep-3-2026-02-41-24-am.webp"
                 alt="CHP Himalayan Paradise"
                 width={166}
