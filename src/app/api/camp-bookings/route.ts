@@ -1,7 +1,7 @@
 import { readLimitedBody } from "@/lib/readLimitedBody";
 import { saveEnquiryBody } from "@/lib/forwardEnquiry";
 import { campActivityCatalog } from "@/data/campActivities";
-import { isBookableActivity, validateBooking } from "@/lib/campBookingRules";
+import { isBookableActivity, isRecord, validateBooking } from "@/lib/campBookingRules";
 
 export const runtime = "nodejs";
 
@@ -15,10 +15,13 @@ export async function POST(request: Request) {
   if (raw === null) return Response.json({ message: "Submission too large." }, { status: 413 });
   let body: unknown;
   try { body = JSON.parse(raw); } catch { return Response.json({ message: "The booking request could not be read." }, { status: 400 }); }
+  const preview = process.env.CHP_CAMP_PREVIEW === "true";
   const validationError = validateBooking(body, activityIds);
-  if (validationError) return Response.json({ message: validationError }, { status: 400 });
+  if (validationError || !isRecord(body) || !isRecord(body.participants)) {
+    return Response.json({ message: validationError || "Invalid booking request." }, { status: 400 });
+  }
 
-  if (process.env.CHP_CAMP_PREVIEW === "true") {
+  if (preview) {
     return Response.json({ preview: true });
   }
 
@@ -35,11 +38,22 @@ export async function POST(request: Request) {
     return Response.json({ message: "Camp booking is temporarily unavailable. Please contact CHP directly." }, { status: 503 });
   }
 
+  // The optional Nest service only accepts Individual and Group, and saves
+  // participant metadata as JSON. Keep a batch flag and pickup details there.
+  const { transportation, participants, ...legacy } = body;
+  const isBatch = participants.bookingType === "Batch";
+  const secondary = {
+    ...legacy,
+    participants: {
+      ...participants, transportation,
+      ...(isBatch && { bookingType: "Group", batchBooking: true }),
+    },
+  };
   try {
     const upstream = await fetch(endpoint, {
       method: "POST",
       headers: { "content-type": "application/json", "x-chp-booking-key": bookingKey },
-      body: JSON.stringify(body),
+      body: JSON.stringify(secondary),
       signal: AbortSignal.timeout(12_000),
       cache: "no-store",
     });

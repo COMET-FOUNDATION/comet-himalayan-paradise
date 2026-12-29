@@ -1,6 +1,38 @@
 // Shared by the Next.js route and Supabase. Callers pass the public activity IDs.
 type JsonRecord = Record<string, unknown>;
 export const MAX_ACTIVITIES_PER_DAY = 4;
+export const BATCH_MINIMUM = 10;
+export const CAMP_RATE = 1499;
+export const boardingPoints = [
+  "Delhi Airport", "Delhi Railway Station", "Bareilly Airport", "Pantnagar Airport",
+  "Pithoragarh Airport", "Pithoragarh City", "Other",
+] as const;
+
+export function campQuote(people: number, days: number) {
+  if (!Number.isSafeInteger(days) || days < 1 || !Number.isSafeInteger(people) || people < 1) return null;
+  const total = CAMP_RATE * 100 * people * days;
+  if (!Number.isSafeInteger(total) || total <= 0) return null;
+  // Round once to the nearest paisa, then derive the balance by subtraction.
+  const deposit = Math.round(total / 3);
+  return { total, deposit, balance: total - deposit };
+}
+
+export type CampTransport = { needed: boolean; point: string | null; other: string | null };
+
+export function transportError(value: unknown) {
+  if (!isRecord(value) || !onlyKeys(value, ["needed", "point", "other"]) || typeof value.needed !== "boolean") {
+    return "Tell us if you need transportation.";
+  }
+  if (!value.needed) {
+    if (value.point !== null || value.other !== null) return "Remove the boarding point if you do not need a pickup.";
+    return;
+  }
+  if (!boardingPoints.some((place) => place === value.point)) return "Choose a boarding point.";
+  if (value.point === "Other") {
+    if (typeof value.other !== "string" || !value.other.trim() || value.other.length > 160) return "Enter your boarding point.";
+  } else if (value.other !== null) return "Check your boarding point.";
+}
+
 export const groupTypes = ["Family", "Friends", "Corporate", "School/College", "Other"] as const;
 const dayMs = 24 * 60 * 60 * 1000;
 
@@ -23,9 +55,10 @@ function isIsoDate(value: unknown): value is string {
   return Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
 }
 
-export function validateBooking(body: unknown, activityIds: ReadonlySet<string>): string | undefined {
+export function validateBooking(body: unknown, activityIds: ReadonlySet<string>, { allowLegacy = false } = {}): string | undefined {
   if (!isRecord(body)) return "The booking request is invalid.";
-  if (!onlyKeys(body, ["idempotencyKey", "mode", "arrivalDate", "departureDate", "dates", "participants", "activitySelections", "accommodation", "contact", "specialRequests", "termsAccepted"])) return "The booking request contains unsupported fields.";
+  const fields = ["idempotencyKey", "mode", "arrivalDate", "departureDate", "dates", "participants", "activitySelections", "accommodation", "transportation", "contact", "specialRequests", "termsAccepted"];
+  if (!onlyKeys(body, fields)) return "The booking request contains unsupported fields.";
   if (typeof body.idempotencyKey !== "string" || !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(body.idempotencyKey)) return "Refresh the page and submit again.";
   if (body.mode !== "activities" || body.accommodation !== null) return "Please use Homestay Booking for accommodation.";
   if (!isIsoDate(body.arrivalDate)) return "Choose a valid arrival date.";
@@ -41,6 +74,11 @@ export function validateBooking(body: unknown, activityIds: ReadonlySet<string>)
 
   if (!isRecord(body.participants) || !onlyKeys(body.participants, ["bookingType", "adults", "children", "groupType", "organization", "ageGroups"])) return "Add valid participant details.";
   const { bookingType, adults, children, groupType, organization, ageGroups } = body.participants;
+  // Old clients submit only Individual and Group bookings, without transport.
+  if (!allowLegacy || "transportation" in body || bookingType === "Batch") {
+    const error = transportError(body.transportation);
+    if (error) return error;
+  }
   if (typeof adults !== "number" || typeof children !== "number" ||
       !Number.isSafeInteger(adults) || !Number.isSafeInteger(children) ||
       adults < 0 || children < 0 || !Number.isSafeInteger(adults + children)) {
@@ -50,7 +88,8 @@ export function validateBooking(body: unknown, activityIds: ReadonlySet<string>)
     if (adults + children !== 1 || groupType !== null || organization !== null || ageGroups !== null) {
       return "Individual bookings are for one participant.";
     }
-  } else if (bookingType === "Group") {
+  } else if (bookingType === "Group" || bookingType === "Batch") {
+    if (bookingType === "Batch" && adults + children < BATCH_MINIMUM) return `Batch bookings require at least ${BATCH_MINIMUM} participants.`;
     if (adults + children < 2) return "Add at least two participants or choose Individual.";
     if (!groupTypes.some((type) => type === groupType)) return "Choose a valid group type.";
     if ((groupType === "Corporate" || groupType === "School/College") &&
@@ -58,8 +97,9 @@ export function validateBooking(body: unknown, activityIds: ReadonlySet<string>)
     if ((organization != null && (typeof organization !== "string" || organization.length > 200)) ||
         (ageGroups != null && (typeof ageGroups !== "string" || ageGroups.length > 300))) return "Participant notes are too long.";
   } else {
-    return "Choose Individual or Group.";
+    return "Choose a valid booking type.";
   }
+  if (!campQuote(adults + children, expectedDayCount)) return "Check the participant count and dates.";
 
   if (!Array.isArray(body.activitySelections) || body.activitySelections.length !== expectedDates.length) return "Add activity selections for each date.";
   const selectionsSeen = new Set<string>();
