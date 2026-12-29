@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, CheckCircle2, MapPin, Pencil } from "lucide-react";
-import { BATCH_MINIMUM, MAX_ACTIVITIES_PER_DAY as limit, campQuote, transportError, type CampTransport } from "@/lib/campBookingRules";
+import { BATCH_MINIMUM, MAX_ACTIVITIES_PER_DAY as limit, campNotesError, campQuote, photoIdError, transportError, type CampTransport } from "@/lib/campBookingRules";
 import { todayInIndia } from "@/lib/homestay";
 import CampContact, { emptyContact, participantsFor } from "./CampContact";
 import CampActivityPicker, { type Activity, type Selections, formatDate } from "./CampActivityPicker";
@@ -35,7 +35,7 @@ type Props = {
 };
 
 export default function CampBookingForm({ activities, initialActivityId, notice, preview }: Props) {
-  const [data, setData] = useState(emptyContact);
+  const [data, setData] = useState(() => preview ? { ...emptyContact, photoIdType: "Aadhaar" } : emptyContact);
   const [step, setStep] = useState(0);
   const currentStep = steps[step];
   const [transport, setTransport] = useState<CampTransport | null>(null);
@@ -72,6 +72,8 @@ export default function CampBookingForm({ activities, initialActivityId, notice,
   function chooseActivities(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (data.name.trim().length < 2) return setError("Please enter your full name.");
+    const idError = photoIdError(data.photoIdType);
+    if (idError) return setError(idError);
     if (data.phone.replace(/\D/g, "").length < 7) return setError("Please enter a valid mobile number.");
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim())) return setError("Please enter a valid email address.");
     if (people.bookingType === "Group" && (total < 2 || !Number.isSafeInteger(total))) {
@@ -128,6 +130,8 @@ export default function CampBookingForm({ activities, initialActivityId, notice,
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (pending.current) return;
+    const notesError = campNotesError(requests);
+    if (notesError) return setError(notesError);
     if (currentStep === "Review") return moveTo(4);
     if (currentStep !== "Payment" || !transport) return;
     const payload = {
@@ -137,7 +141,7 @@ export default function CampBookingForm({ activities, initialActivityId, notice,
       activitySelections: dates.map((date) => ({ date, activityIds: selections[date] ?? [] })),
       contact: {
         name: data.name.trim(), age: Number(data.age), phone: data.phone.trim(), email: data.email.trim(),
-        city: city || null, preferredMethod: "WhatsApp", aadhaarLast4: preview ? null : data.aadhaarLast4 || null,
+        city: city || null, preferredMethod: "WhatsApp", photoIdType: data.photoIdType,
       },
       specialRequests: requests.trim() || null, termsAccepted: true,
     };
@@ -197,6 +201,7 @@ export default function CampBookingForm({ activities, initialActivityId, notice,
         <p className="font-semibold">{people.bookingType} · {total} {total === 1 ? "participant" : "participants"}</p>
         {itinerary}
         <div className="border-t border-stone-200 pt-4"><CampCost count={total} days={dates.length} /></div>
+        {transport?.needed && <p className="mt-3 text-sm text-stone-600">CHP will quote the pickup fare separately.</p>}
       </div>
       <div className="flex flex-wrap justify-center gap-3">
         <button className={primary} onClick={() => window.location.reload()}>Start another request</button>
@@ -218,7 +223,7 @@ export default function CampBookingForm({ activities, initialActivityId, notice,
           <h1 className="mt-3 font-serif text-[clamp(2rem,4.5vw,3.65rem)] leading-tight drop-shadow-sm">Holiday Camp Booking</h1>
           <p className="mt-2 text-sm font-medium drop-shadow-md sm:text-base">
             {dailyRate} per person per day <span className="hidden sm:inline">· </span>
-            <span className="block sm:inline">Food and transport included</span>
+            <span className="block sm:inline">Food included · Transport extra</span>
           </p>
         </div>
       </header>
@@ -281,7 +286,7 @@ export default function CampBookingForm({ activities, initialActivityId, notice,
                       <p>{data.name} · Age {data.age}{city && ` · ${city}`}</p>
                       <p>{data.phone} · {data.email}</p>
                       <p>Contact via WhatsApp</p>
-                      {data.aadhaarLast4 && <p>Aadhaar · Last four digits provided</p>}
+                      <p>Photo ID at check-in · {data.photoIdType}</p>
                     </div>
                   </div>
                   <div className="space-y-1 pb-5 [overflow-wrap:anywhere]">
@@ -302,6 +307,7 @@ export default function CampBookingForm({ activities, initialActivityId, notice,
                         </button>
                       </div>
                       <p className="[overflow-wrap:anywhere]">{transport.needed && "Boarding point · "}{pickupLabel(transport)}</p>
+                      {transport.needed && <p className="mt-1 text-stone-600">Pickup costs extra. CHP will confirm the fare separately.</p>}
                       <p className="mt-1 text-stone-600">Accommodation booked separately.</p>
                     </div>
                   )}
@@ -316,8 +322,8 @@ export default function CampBookingForm({ activities, initialActivityId, notice,
                 <div className="mt-4 rounded-xl bg-[#f0f6f2] p-4 lg:hidden"><CampCost count={total} days={dates.length} /></div>
                 <label className="mt-5 block text-sm font-medium">
                   Special requests (optional)
-                  <textarea rows={3} maxLength={4000} value={requests} disabled={submitting}
-                    onChange={(e) => setRequests(e.target.value)} className="mt-2 block w-full border p-3 text-base font-normal sm:text-sm" />
+                  <textarea rows={3} maxLength={4000} value={requests} disabled={submitting} placeholder="Leave out ID numbers."
+                    onChange={(e) => { setRequests(e.target.value); setError(""); }} className="mt-2 block w-full border p-3 text-base font-normal sm:text-sm" />
                 </label>
               </form>
             )}

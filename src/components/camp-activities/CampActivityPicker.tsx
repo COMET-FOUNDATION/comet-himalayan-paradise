@@ -49,7 +49,7 @@ export default function CampActivityPicker({
     <>
       <h2 className="font-serif text-3xl text-chp-forest">Choose activities</h2>
       <p className="mt-3 rounded-xl bg-[#edf5f1] px-4 py-3 text-sm leading-5 text-chp-forest">
-        <strong>* {dailyRate} per person per day</strong>, including food and transportation.
+        <strong>{dailyRate} per person per day</strong> includes food. Transportation costs extra.
       </p>
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3 text-sm">
         <p className="text-stone-600">Choose up to {limit} activities per day.</p>

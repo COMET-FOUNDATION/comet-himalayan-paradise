@@ -15,7 +15,7 @@ const bookings = [
   { id: "plot", title: "Plot Booking", icon: MapPinned },
 ];
 const labels: Record<string,string> = { query: "General enquiry", leads: "Website lead", journey: "Journey planner", dreamspace: "Dreamspace", gauseva: "Gau Seva", ...Object.fromEntries(bookings.map(item => [item.id, item.title])),
-  aadhaarLast4: "Aadhaar (last 4 digits)", childrenUnder5: "Children under 5",
+  photoIdType: "Photo ID at check-in", aadhaarLast4: "Aadhaar (last 4 digits)", childrenUnder5: "Children under 5",
   cottageType: "Cottage", "second-home": "Second home" };
 function label(key: string) {
   const words = key.replace(/([a-z])([A-Z])/g, "$1 $2").replace(/[-_]/g, " ");
