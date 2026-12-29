@@ -7,9 +7,8 @@ import { useState } from "react";
 export default function SiteLogo({ alt, ...props }: ImageProps) {
   const pathname = usePathname();
   const [status, setStatus] = useState<"loading" | "ready" | "missing">("loading");
-  const campPreview = process.env.CHP_CAMP_PREVIEW === "true" && pathname === "/camp-activities/book";
 
-  if (!campPreview) return <Image {...props} alt={alt} />;
+  if (pathname !== "/camp-activities/book") return <Image {...props} alt={alt} />;
 
   // Keep the brand visible even if remote storage takes a long time to respond.
   return (

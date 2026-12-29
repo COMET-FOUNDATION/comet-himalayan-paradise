@@ -37,7 +37,6 @@ type Props = {
 export default function CampBookingForm({ activities, initialActivityId, notice, preview }: Props) {
   const [data, setData] = useState(emptyContact);
   const [step, setStep] = useState(0);
-  const journey = preview ? steps : steps.slice(0, 4);
   const currentStep = steps[step];
   const [transport, setTransport] = useState<CampTransport | null>(null);
   const city = [data.city.trim(), data.country.trim()].filter(Boolean).join(", ");
@@ -121,7 +120,7 @@ export default function CampBookingForm({ activities, initialActivityId, notice,
 
   function review(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const issue = preview && transportError(transport);
+    const issue = transportError(transport);
     if (issue) return setError(issue);
     moveTo(3);
   }
@@ -129,11 +128,12 @@ export default function CampBookingForm({ activities, initialActivityId, notice,
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (pending.current) return;
-    if (preview && currentStep === "Review") return moveTo(4);
+    if (currentStep === "Review") return moveTo(4);
+    if (currentStep !== "Payment" || !transport) return;
     const payload = {
       mode: "activities", accommodation: null, arrivalDate: data.arrivalDate, departureDate: data.departureDate || null,
       dates, participants: people,
-      ...(preview && { transportation: transport }),
+      transportation: transport,
       activitySelections: dates.map((date) => ({ date, activityIds: selections[date] ?? [] })),
       contact: {
         name: data.name.trim(), age: Number(data.age), phone: data.phone.trim(), email: data.email.trim(),
@@ -190,13 +190,13 @@ export default function CampBookingForm({ activities, initialActivityId, notice,
       </h1>
       <p className="mt-3 text-stone-600">
         {result.preview ? "Your plan passed validation. No payment, booking or message was sent."
-          : "CHP will contact you to confirm the dates and activities."}
+          : "CHP will contact you on WhatsApp to confirm availability and share deposit instructions. No payment has been taken."}
       </p>
       {result.reference && <p className="mt-3 font-semibold">Reference · {result.reference}</p>}
       <div className="my-6 rounded-2xl border border-stone-200 bg-white px-6 py-4 text-left">
         <p className="font-semibold">{people.bookingType} · {total} {total === 1 ? "participant" : "participants"}</p>
         {itinerary}
-        {preview && <div className="border-t border-stone-200 pt-4"><CampCost count={total} days={dates.length} /></div>}
+        <div className="border-t border-stone-200 pt-4"><CampCost count={total} days={dates.length} /></div>
       </div>
       <div className="flex flex-wrap justify-center gap-3">
         <button className={primary} onClick={() => window.location.reload()}>Start another request</button>
@@ -227,9 +227,9 @@ export default function CampBookingForm({ activities, initialActivityId, notice,
         <nav aria-label="Booking progress" ref={progress} tabIndex={-1}
           className="scroll-mt-16 py-5 focus:outline-none sm:py-7">
           <ol className="flex items-start justify-between lg:items-center">
-            {journey.map((title, i) => (
+            {steps.map((title, i) => (
               <li key={title} aria-current={step === i ? "step" : undefined}
-                className={`relative flex min-w-0 flex-1 justify-center lg:items-center lg:justify-start ${i < journey.length - 1 ? "lg:flex-auto" : "lg:flex-none"}`}>
+                className={`relative flex min-w-0 flex-1 justify-center lg:items-center lg:justify-start ${i < steps.length - 1 ? "lg:flex-auto" : "lg:flex-none"}`}>
                 <button type="button" disabled={i >= step || submitting} onClick={() => moveTo(i)}
                   aria-label={title} className={`flex flex-col items-center gap-1.5 text-[10px] font-semibold min-[370px]:text-[11px] sm:text-sm lg:flex-row lg:gap-2.5 ${
                     i > step ? "text-stone-500" : "text-chp-forest"
@@ -239,7 +239,7 @@ export default function CampBookingForm({ activities, initialActivityId, notice,
                   }`}>{i < step ? <Check size={15} aria-hidden /> : i + 1}</span>
                   <span className="hidden sm:block">{title}</span><span className="sm:hidden">{shortLabels[i]}</span>
                 </button>
-                {i < journey.length - 1 && (
+                {i < steps.length - 1 && (
                   <span aria-hidden className={`absolute top-3.5 left-[calc(50%+1.375rem)] h-px w-[calc(100%-2.75rem)] sm:top-4 lg:static lg:mx-5 lg:w-auto lg:grow ${i < step ? "bg-chp-forest" : "bg-stone-300"}`} />
                 )}
               </li>
@@ -264,7 +264,7 @@ export default function CampBookingForm({ activities, initialActivityId, notice,
 
             {currentStep === "Stay & Transportation" && (
               <form id="camp-stay" onSubmit={review}>
-                <CampStay preview={preview} value={transport} onChange={(next) => { setTransport(next); setError(""); }} />
+                <CampStay value={transport} onChange={(next) => { setTransport(next); setError(""); }} />
               </form>
             )}
 
@@ -293,7 +293,7 @@ export default function CampBookingForm({ activities, initialActivityId, notice,
                     {people.organization && <p>{people.organization}</p>}
                     {people.ageGroups && <p>Age groups · {people.ageGroups}</p>}
                   </div>
-                  {preview && transport && (
+                  {transport && (
                     <div className="pb-5">
                       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                         <h3 className="text-base font-semibold text-chp-forest">Stay & Transportation</h3>
@@ -313,23 +313,18 @@ export default function CampBookingForm({ activities, initialActivityId, notice,
                     {itinerary}
                   </div>
                 </div>
-                {preview && <div className="mt-4 rounded-xl bg-[#f0f6f2] p-4 lg:hidden"><CampCost count={total} days={dates.length} /></div>}
+                <div className="mt-4 rounded-xl bg-[#f0f6f2] p-4 lg:hidden"><CampCost count={total} days={dates.length} /></div>
                 <label className="mt-5 block text-sm font-medium">
                   Special requests (optional)
                   <textarea rows={3} maxLength={4000} value={requests} disabled={submitting}
                     onChange={(e) => setRequests(e.target.value)} className="mt-2 block w-full border p-3 text-base font-normal sm:text-sm" />
                 </label>
-                {!preview && <label className="mt-5 flex items-start gap-3 text-sm leading-relaxed">
-                  <input type="checkbox" name="termsAccepted" required disabled={submitting}
-                    className="mt-0.5 size-5 shrink-0 accent-chp-forest" />
-                  I understand that CHP needs to confirm my camp dates and activities.
-                </label>}
               </form>
             )}
 
-            {currentStep === "Payment" && preview && (
+            {currentStep === "Payment" && (
               <form id="camp-payment" onSubmit={submit}>
-                <CampPayment count={total} days={dates.length} />
+                <CampPayment count={total} days={dates.length} preview={preview} />
               </form>
             )}
 
@@ -355,12 +350,12 @@ export default function CampBookingForm({ activities, initialActivityId, notice,
               )}
               {currentStep === "Review" && (
                 <button type="submit" form="camp-review" disabled={submitting} className={`${primary} max-sm:px-3`}>
-                  {preview ? "Continue to payment" : submitting ? "Submitting…" : "Submit my booking"}
+                  Continue to payment
                 </button>
               )}
               {currentStep === "Payment" && (
                 <button type="submit" form="camp-payment" disabled={submitting} className={`${primary} max-sm:px-3`}>
-                  {submitting ? "Checking…" : "Finish preview"} <Check size={16} aria-hidden />
+                  {submitting ? "Submitting…" : preview ? "Finish preview" : "Request booking"} <Check size={16} aria-hidden />
                 </button>
               )}
             </div>

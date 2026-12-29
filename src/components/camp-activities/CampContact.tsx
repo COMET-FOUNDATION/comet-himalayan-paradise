@@ -86,12 +86,12 @@ export default function CampContact({ data, onChange, preview }: {
       <p className="mb-5 flex items-start gap-2.5 rounded-xl bg-[#edf5f1] px-3.5 py-3 text-[13px] leading-5 text-chp-forest">
         <ShieldCheck size={18} className="mt-0.5 shrink-0" aria-hidden />
         {preview ? "* Preview only. Use sample details. CHP won’t save this request, contact you or take payment."
-          : "CHP uses these details to plan your visit and contact you about your booking."}
+          : "CHP uses these details to plan your visit and contact you on WhatsApp about this booking."}
       </p>
       <fieldset className="min-w-0">
         <legend className="mb-3 text-sm font-semibold text-chp-forest">Booking type</legend>
-        <div className={`grid gap-2 sm:gap-3 ${preview ? "grid-cols-3" : "grid-cols-2"}`}>
-          {types.filter(({ type }) => preview || type !== "Batch").map(({ type, subtitle, Icon }) => (
+        <div className="grid grid-cols-3 gap-2 sm:gap-3">
+          {types.map(({ type, subtitle, Icon }) => (
             <label className="relative min-w-0 cursor-pointer" key={type}>
               <input type="radio" name="bookingType" value={type} checked={type === data.bookingType}
                 onChange={() => onChange({

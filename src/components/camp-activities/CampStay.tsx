@@ -6,12 +6,12 @@ const input = "mt-2 block w-full min-w-0 border bg-[#fcfdfb] px-3.5 py-2.5 text-
 export const pickupLabel = (value: CampTransport) =>
   value.needed ? value.point === "Other" ? value.other : value.point : "Arranging my own travel";
 
-export default function CampStay({ value, onChange, preview }: {
-  value: CampTransport | null; onChange: (next: CampTransport) => void; preview: boolean;
+export default function CampStay({ value, onChange }: {
+  value: CampTransport | null; onChange: (next: CampTransport) => void;
 }) {
   return (
     <section aria-labelledby="stay-heading">
-      <h2 id="stay-heading" className="font-serif text-3xl text-chp-forest">{preview ? "Stay & Transportation" : "Stay"}</h2>
+      <h2 id="stay-heading" className="font-serif text-3xl text-chp-forest">Stay & Transportation</h2>
       <div className="mt-5 flex items-start gap-3 rounded-xl bg-[#f6f5ef] p-4 text-sm leading-6">
         <BedDouble size={22} className="shrink-0 text-chp-forest" aria-hidden />
         <div>
@@ -27,45 +27,43 @@ export default function CampStay({ value, onChange, preview }: {
           <p className="mt-1 text-stone-600">Overnight stays are booked separately.</p>
         </div>
       </div>
-      {preview && (
-        <fieldset className="mt-7 min-w-0">
-          <legend className="flex items-center gap-2 font-semibold text-chp-forest">
-            <BusFront size={20} className="shrink-0" aria-hidden /> Do you need transportation?
-          </legend>
-          <div className="mt-4 grid grid-cols-2 gap-3">
-            {[true, false].map((needed) => (
-              <label key={String(needed)} className="relative cursor-pointer">
-                <input type="radio" name="transportation" className="peer sr-only" required
-                  checked={value?.needed === needed}
-                  onChange={() => onChange({ needed, point: null, other: null })} />
-                <span className="flex min-h-12 items-center justify-center rounded-xl border border-stone-300 text-sm font-semibold text-chp-forest peer-checked:border-chp-forest peer-checked:bg-chp-forest peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-chp-forest peer-focus-visible:ring-offset-2">
-                  {needed ? "Yes" : "No"}
-                </span>
-              </label>
-            ))}
-          </div>
-          {value?.needed && (
-            <div className="mt-5 space-y-4 text-sm font-medium text-chp-forest">
+      <fieldset className="mt-7 min-w-0">
+        <legend className="flex items-center gap-2 font-semibold text-chp-forest">
+          <BusFront size={20} className="shrink-0" aria-hidden /> Do you need transportation?
+        </legend>
+        <div className="mt-4 grid grid-cols-2 gap-3">
+          {[true, false].map((needed) => (
+            <label key={String(needed)} className="relative cursor-pointer">
+              <input type="radio" name="transportation" className="peer sr-only" required
+                checked={value?.needed === needed}
+                onChange={() => onChange({ needed, point: null, other: null })} />
+              <span className="flex min-h-12 items-center justify-center rounded-xl border border-stone-300 text-sm font-semibold text-chp-forest peer-checked:border-chp-forest peer-checked:bg-chp-forest peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-chp-forest peer-focus-visible:ring-offset-2">
+                {needed ? "Yes" : "No"}
+              </span>
+            </label>
+          ))}
+        </div>
+        {value?.needed && (
+          <div className="mt-5 space-y-4 text-sm font-medium text-chp-forest">
+            <label className="block">
+              <MapPin size={15} className="mr-1 inline" aria-hidden /> Boarding point
+              <select value={value.point ?? ""} required className={input}
+                onChange={(event) => onChange({ ...value, point: event.target.value, other: null })}>
+                <option value="">Choose your pickup location</option>
+                {boardingPoints.map((place) => <option key={place}>{place}</option>)}
+              </select>
+            </label>
+            {value.point === "Other" && (
               <label className="block">
-                <MapPin size={15} className="mr-1 inline" aria-hidden /> Boarding point
-                <select value={value.point ?? ""} required className={input}
-                  onChange={(event) => onChange({ ...value, point: event.target.value, other: null })}>
-                  <option value="">Choose your pickup location</option>
-                  {boardingPoints.map((place) => <option key={place}>{place}</option>)}
-                </select>
+                Other boarding point
+                <input required value={value.other ?? ""} className={input} maxLength={160} placeholder="Town and pickup landmark"
+                  onChange={(event) => onChange({ ...value, other: event.target.value })} />
               </label>
-              {value.point === "Other" && (
-                <label className="block">
-                  Other boarding point
-                  <input required value={value.other ?? ""} className={input} maxLength={160} placeholder="Town and pickup landmark"
-                    onChange={(event) => onChange({ ...value, other: event.target.value })} />
-                </label>
-              )}
-              <p className="text-sm font-normal text-stone-600">CHP will confirm your pickup and any additional outstation charges before booking.</p>
-            </div>
-          )}
-        </fieldset>
-      )}
+            )}
+            <p className="text-sm font-normal text-stone-600">CHP will confirm your pickup and any additional outstation charges before booking.</p>
+          </div>
+        )}
+      </fieldset>
     </section>
   );
 }

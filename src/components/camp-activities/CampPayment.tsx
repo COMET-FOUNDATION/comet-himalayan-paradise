@@ -87,7 +87,7 @@ const refunds = [
   ["On the start date", 0],
 ] as const;
 
-export default function CampPayment({ count, days }: CostProps) {
+export default function CampPayment({ count, days, preview }: CostProps & { preview: boolean }) {
   const quote = campQuote(count, days);
   if (!quote) return null;
   // Plain text only. Do not encode a payment URI, personal data or a live merchant account.
@@ -105,19 +105,30 @@ export default function CampPayment({ count, days }: CostProps) {
         The booking deposit is one-third of your total. CHP confirms deposits manually.
       </p>
       <div className="mt-5 rounded-xl bg-stone-50 p-4 lg:hidden"><CampCost count={count} days={days} /></div>
-      <div className="mt-5 flex flex-col items-center gap-4 rounded-2xl border border-[#cddfd4] bg-[#f0f6f2] p-5 text-center sm:flex-row sm:gap-7 sm:text-left">
-        <QRCodeSVG value={sample} title="Test QR showing only the sample booking amounts" fgColor="#102e24" marginSize={4}
-          size={196} level="M" minVersion={6} className="shrink-0 rounded-lg ring-1 ring-green-900/10" />
-        <div className="min-w-0">
-          <p className="flex items-center justify-center gap-2 text-xs font-semibold tracking-wider text-chp-forest uppercase sm:justify-start">
-            <QrCode size={16} aria-hidden /> Comet · Test QR
-          </p>
-          <h3 className="my-2 break-words text-3xl font-semibold text-chp-forest">{money(quote.deposit)}</h3>
+      {preview ? (
+        <div className="mt-5 flex flex-col items-center gap-4 rounded-2xl border border-[#cddfd4] bg-[#f0f6f2] p-5 text-center sm:flex-row sm:gap-7 sm:text-left">
+          <QRCodeSVG value={sample} title="Test QR showing only the sample booking amounts" fgColor="#102e24" marginSize={4}
+            size={196} level="M" minVersion={6} className="shrink-0 rounded-lg ring-1 ring-green-900/10" />
+          <div className="min-w-0">
+            <p className="flex items-center justify-center gap-2 text-xs font-semibold tracking-wider text-chp-forest uppercase sm:justify-start">
+              <QrCode size={16} aria-hidden /> Comet · Test QR
+            </p>
+            <h3 className="my-2 break-words text-3xl font-semibold text-chp-forest">{money(quote.deposit)}</h3>
+            <p className="text-sm leading-relaxed text-stone-700">
+              Scan to see the sample amounts. This code cannot take a payment or reserve a place.
+            </p>
+          </div>
+        </div>
+      ) : (
+        <div className="mt-5 rounded-2xl border border-[#cddfd4] bg-[#f0f6f2] p-5 text-chp-forest">
+          <h3 className="text-sm font-semibold">Deposit after confirmation</h3>
+          <p className="my-2 break-words text-3xl font-semibold">{money(quote.deposit)}</p>
           <p className="text-sm leading-relaxed text-stone-700">
-            Scan to see the sample amounts. This code cannot take a payment or reserve a place.
+            No payment is due now. Send your request and CHP will confirm availability and share payment
+            instructions on WhatsApp.
           </p>
         </div>
-      </div>
+      )}
       <h3 className="mt-7 flex items-center gap-2 font-semibold text-chp-forest">
         <Clock3 size={18} aria-hidden /> Cancellation policy
       </h3>
@@ -143,7 +154,8 @@ export default function CampPayment({ count, days }: CostProps) {
       </table>
       <label className="mt-5 flex cursor-pointer items-start gap-3 text-sm leading-relaxed">
         <input type="checkbox" required name="termsAccepted" className="mt-0.5 size-5 shrink-0 accent-chp-forest" />
-        I’ve reviewed the cancellation policy and understand this is a test booking.
+        {preview ? "I’ve reviewed the cancellation policy and understand this is a test booking."
+          : "I’ve reviewed the cancellation policy and understand that CHP must confirm my booking."}
       </label>
     </section>
   );
