@@ -101,23 +101,12 @@ export default function CampPayment({ count, days, preview }: CostProps & { prev
         The deposit is one-third of the camp fee. Transportation is charged separately. CHP confirms deposits manually.
       </p>
       <div className="mt-5 rounded-xl bg-stone-50 p-4 lg:hidden"><CampCost count={count} days={days} /></div>
-      {preview ? (
-        <Link href="/contact" target="_blank" rel="noopener noreferrer" prefetch={false}
-          className="mt-5 flex min-h-12 items-center justify-between gap-3 rounded-xl border border-[#cddfd4] bg-[#f0f6f2] px-4 py-4 text-sm font-semibold text-chp-forest transition-colors hover:bg-chp-sage">
-          <span><span className="underline underline-offset-4">Contact CHP</span> for payment instructions</span>
-          <ExternalLink className="shrink-0" size={17} aria-hidden />
-          <span className="sr-only"> (opens in a new tab)</span>
-        </Link>
-      ) : (
-        <div className="mt-5 rounded-2xl border border-[#cddfd4] bg-[#f0f6f2] p-5 text-chp-forest">
-          <h3 className="text-sm font-semibold">Deposit after confirmation</h3>
-          <p className="my-2 break-words text-3xl font-semibold">{money(quote.deposit)}</p>
-          <p className="text-sm leading-relaxed text-stone-700">
-            No payment is due now. Send your request and CHP will confirm availability and share payment
-            instructions on WhatsApp.
-          </p>
-        </div>
-      )}
+      <Link href="/contact" target="_blank" rel="noopener noreferrer" prefetch={false}
+        className="mt-5 flex min-h-12 items-center justify-between gap-3 rounded-xl border border-[#cddfd4] bg-[#f0f6f2] px-4 py-4 text-sm font-semibold text-chp-forest transition-colors hover:bg-chp-sage">
+        <span><span className="underline underline-offset-4">Contact CHP</span> for payment instructions</span>
+        <ExternalLink className="shrink-0" size={17} aria-hidden />
+        <span className="sr-only"> (opens in a new tab)</span>
+      </Link>
       <h3 className="mt-7 flex items-center gap-2 font-semibold text-chp-forest">
         <Clock3 size={18} aria-hidden /> Cancellation policy
       </h3>
