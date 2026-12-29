@@ -150,19 +150,47 @@ export default function CampContact({ data, onChange, preview }: {
         <Field label="Full name">
           <input {...field("name")} autoComplete={preview ? "off" : "name"} placeholder="Your full name" required minLength={2} maxLength={120} />
         </Field>
-        <div className="min-w-0">
-          <Field label="Photo ID at check-in (required)">
-            <select {...field("photoIdType")} required aria-describedby="camp-id-hint">
-              <option value="" disabled>Choose a photo ID</option>
-              {campPhotoIds.map((type) => <option key={type}>{type}</option>)}
-            </select>
-          </Field>
-          <p id="camp-id-hint" className="mt-1.5 text-xs leading-5 text-stone-600" aria-live="polite">
-            {data.photoIdType === "Aadhaar"
-              ? "Show the secure QR code on your Aadhaar at check-in."
-              : "Bring the selected ID to camp."} Do not enter your ID number here.
-          </p>
-        </div>
+        {preview ? (
+          <div className="min-w-0">
+            <Field label="Aadhaar number (required)">
+              {/* Intentionally unnamed and uncontrolled. Digits stay in this input until the step unmounts. */}
+              <input id="aadhaarNumber" type="text" inputMode="numeric" autoComplete="off" spellCheck={false}
+                className={`${inputClass} tabular-nums [&:not(:focus):not(:placeholder-shown)]:[-webkit-text-security:disc]`}
+                placeholder="Enter 12 digits" required maxLength={12} pattern="[0-9]{12}"
+                title="Enter exactly 12 digits" aria-describedby="camp-id-hint"
+                onInput={({ currentTarget }) => {
+                  currentTarget.value = currentTarget.value.replace(/\D/g, "");
+                }}
+                onPaste={(event) => {
+                  const digits = event.clipboardData.getData("text").replace(/[\s-]/g, "");
+                  if (/^[0-9]{12}$/.test(digits)) {
+                    event.preventDefault();
+                    event.currentTarget.value = digits;
+                  } else if (!/^[0-9]{1,11}$/.test(digits)) {
+                    event.preventDefault();
+                  }
+                }}
+              />
+            </Field>
+            <p id="camp-id-hint" className="mt-1.5 text-xs leading-5 text-stone-600">
+              Use test digits only. The number clears when you continue.
+            </p>
+          </div>
+        ) : (
+          <div className="min-w-0">
+            <Field label="Photo ID at check-in (required)">
+              <select {...field("photoIdType")} required aria-describedby="camp-id-hint">
+                <option value="" disabled>Choose a photo ID</option>
+                {campPhotoIds.map((type) => <option key={type}>{type}</option>)}
+              </select>
+            </Field>
+            <p id="camp-id-hint" className="mt-1.5 text-xs leading-5 text-stone-600" aria-live="polite">
+              {data.photoIdType === "Aadhaar"
+                ? "Show the secure QR code on your Aadhaar at check-in."
+                : "Bring the selected ID to camp."} Do not enter your ID number here.
+            </p>
+          </div>
+        )}
         <Field label="Mobile number">
           <input {...field("phone")} type="tel" autoComplete={preview ? "off" : "tel"} placeholder="+91" required maxLength={40} />
         </Field>

@@ -21,7 +21,7 @@ export function CampCost({ count, days }: CostProps) {
         <dd className="font-medium text-stone-800">{money(quote.total)}</dd>
       </div>
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-dashed border-[#bdcfc4] pt-3 font-semibold text-chp-forest">
-        <dt>Total cost</dt><dd className="text-xl">{money(quote.total)}</dd>
+        <dt>Camp total</dt><dd className="text-xl">{money(quote.total)}</dd>
       </div>
       <div className="flex flex-wrap items-center justify-between gap-2 font-semibold text-chp-forest">
         <dt>Deposit (⅓)</dt><dd>{money(quote.deposit)}</dd>
@@ -65,11 +65,14 @@ export function CampPlan({ count, days, type, when, children }: CostProps & {
             <dd className="mt-1 ml-[30px] font-medium text-chp-forest">{when}</dd>
           </div>
         </dl>
-        <div className="my-5 border-y border-stone-200 py-4 text-[13px] text-chp-forest">
+        <div className="my-5 space-y-2 border-y border-stone-200 py-4 text-[13px] text-chp-forest">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="inline-flex items-center gap-1.5"><Utensils size={15} aria-hidden /> Food</span>
-            <span className="inline-flex items-center gap-1.5"><BusFront size={16} aria-hidden /> Transport</span>
             <span className="inline-flex items-center gap-1 text-xs font-semibold"><Check size={14} aria-hidden /> Included</span>
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5"><BusFront size={16} aria-hidden /> Transport</span>
+            <span className="text-xs font-semibold text-stone-600">Charged separately</span>
           </div>
         </div>
         <div aria-live="polite"><CampCost count={count} days={days} /></div>
@@ -93,7 +96,7 @@ export default function CampPayment({ count, days, preview }: CostProps & { prev
   // Plain text only. Do not encode a payment URI, personal data or a live merchant account.
   const sample = [
     "COMET | CHP CAMP | TEST ONLY",
-    `Total INR ${(quote.total / 100).toFixed(2)}`,
+    `Camp fee INR ${(quote.total / 100).toFixed(2)}`,
     `Deposit INR ${(quote.deposit / 100).toFixed(2)}`,
     "No payment.",
   ].join("\n");
@@ -102,7 +105,7 @@ export default function CampPayment({ count, days, preview }: CostProps & { prev
     <section aria-labelledby="payment-heading">
       <h2 id="payment-heading" className="font-serif text-3xl text-chp-forest">Payment</h2>
       <p className="mt-2 text-sm leading-relaxed text-stone-600">
-        The booking deposit is one-third of your total. CHP confirms deposits manually.
+        The deposit is one-third of the camp fee. Transportation is charged separately. CHP confirms deposits manually.
       </p>
       <div className="mt-5 rounded-xl bg-stone-50 p-4 lg:hidden"><CampCost count={count} days={days} /></div>
       {preview ? (

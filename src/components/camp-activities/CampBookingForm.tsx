@@ -35,7 +35,7 @@ type Props = {
 };
 
 export default function CampBookingForm({ activities, initialActivityId, notice, preview }: Props) {
-  const [data, setData] = useState(emptyContact);
+  const [data, setData] = useState(() => preview ? { ...emptyContact, photoIdType: "Aadhaar" } : emptyContact);
   const [step, setStep] = useState(0);
   const currentStep = steps[step];
   const [transport, setTransport] = useState<CampTransport | null>(null);
@@ -201,6 +201,7 @@ export default function CampBookingForm({ activities, initialActivityId, notice,
         <p className="font-semibold">{people.bookingType} · {total} {total === 1 ? "participant" : "participants"}</p>
         {itinerary}
         <div className="border-t border-stone-200 pt-4"><CampCost count={total} days={dates.length} /></div>
+        {transport?.needed && <p className="mt-3 text-sm text-stone-600">CHP will quote the pickup fare separately.</p>}
       </div>
       <div className="flex flex-wrap justify-center gap-3">
         <button className={primary} onClick={() => window.location.reload()}>Start another request</button>
@@ -222,7 +223,7 @@ export default function CampBookingForm({ activities, initialActivityId, notice,
           <h1 className="mt-3 font-serif text-[clamp(2rem,4.5vw,3.65rem)] leading-tight drop-shadow-sm">Holiday Camp Booking</h1>
           <p className="mt-2 text-sm font-medium drop-shadow-md sm:text-base">
             {dailyRate} per person per day <span className="hidden sm:inline">· </span>
-            <span className="block sm:inline">Food and transport included</span>
+            <span className="block sm:inline">Food included · Transport extra</span>
           </p>
         </div>
       </header>
@@ -306,6 +307,7 @@ export default function CampBookingForm({ activities, initialActivityId, notice,
                         </button>
                       </div>
                       <p className="[overflow-wrap:anywhere]">{transport.needed && "Boarding point · "}{pickupLabel(transport)}</p>
+                      {transport.needed && <p className="mt-1 text-stone-600">Pickup costs extra. CHP will confirm the fare separately.</p>}
                       <p className="mt-1 text-stone-600">Accommodation booked separately.</p>
                     </div>
                   )}
