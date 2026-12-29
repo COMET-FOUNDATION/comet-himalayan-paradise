@@ -1,5 +1,5 @@
-import { QRCodeSVG } from "qrcode.react";
-import { BusFront, CalendarDays, Check, Clock3, QrCode, UsersRound, Utensils } from "lucide-react";
+import Link from "next/link";
+import { BusFront, CalendarDays, Check, Clock3, ExternalLink, UsersRound, Utensils } from "lucide-react";
 import { CAMP_RATE, campQuote } from "@/lib/campBookingRules";
 
 export function money(paise: number) {
@@ -21,7 +21,7 @@ export function CampCost({ count, days }: CostProps) {
         <dd className="font-medium text-stone-800">{money(quote.total)}</dd>
       </div>
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-dashed border-[#bdcfc4] pt-3 font-semibold text-chp-forest">
-        <dt>Total cost</dt><dd className="text-xl">{money(quote.total)}</dd>
+        <dt>Camp total</dt><dd className="text-xl">{money(quote.total)}</dd>
       </div>
       <div className="flex flex-wrap items-center justify-between gap-2 font-semibold text-chp-forest">
         <dt>Deposit (⅓)</dt><dd>{money(quote.deposit)}</dd>
@@ -65,11 +65,14 @@ export function CampPlan({ count, days, type, when, children }: CostProps & {
             <dd className="mt-1 ml-[30px] font-medium text-chp-forest">{when}</dd>
           </div>
         </dl>
-        <div className="my-5 border-y border-stone-200 py-4 text-[13px] text-chp-forest">
+        <div className="my-5 space-y-2 border-y border-stone-200 py-4 text-[13px] text-chp-forest">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="inline-flex items-center gap-1.5"><Utensils size={15} aria-hidden /> Food</span>
-            <span className="inline-flex items-center gap-1.5"><BusFront size={16} aria-hidden /> Transport</span>
             <span className="inline-flex items-center gap-1 text-xs font-semibold"><Check size={14} aria-hidden /> Included</span>
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5"><BusFront size={16} aria-hidden /> Transport</span>
+            <span className="text-xs font-semibold text-stone-600">Charged separately</span>
           </div>
         </div>
         <div aria-live="polite"><CampCost count={count} days={days} /></div>
@@ -90,45 +93,20 @@ const refunds = [
 export default function CampPayment({ count, days, preview }: CostProps & { preview: boolean }) {
   const quote = campQuote(count, days);
   if (!quote) return null;
-  // Plain text only. Do not encode a payment URI, personal data or a live merchant account.
-  const sample = [
-    "COMET | CHP CAMP | TEST ONLY",
-    `Total INR ${(quote.total / 100).toFixed(2)}`,
-    `Deposit INR ${(quote.deposit / 100).toFixed(2)}`,
-    "No payment.",
-  ].join("\n");
 
   return (
     <section aria-labelledby="payment-heading">
       <h2 id="payment-heading" className="font-serif text-3xl text-chp-forest">Payment</h2>
       <p className="mt-2 text-sm leading-relaxed text-stone-600">
-        The booking deposit is one-third of your total. CHP confirms deposits manually.
+        The deposit is one-third of the camp fee. Transportation is charged separately. CHP confirms deposits manually.
       </p>
       <div className="mt-5 rounded-xl bg-stone-50 p-4 lg:hidden"><CampCost count={count} days={days} /></div>
-      {preview ? (
-        <div className="mt-5 flex flex-col items-center gap-4 rounded-2xl border border-[#cddfd4] bg-[#f0f6f2] p-5 text-center sm:flex-row sm:gap-7 sm:text-left">
-          <QRCodeSVG value={sample} title="Test QR showing only the sample booking amounts" fgColor="#102e24" marginSize={4}
-            size={196} level="M" minVersion={6} className="shrink-0 rounded-lg ring-1 ring-green-900/10" />
-          <div className="min-w-0">
-            <p className="flex items-center justify-center gap-2 text-xs font-semibold tracking-wider text-chp-forest uppercase sm:justify-start">
-              <QrCode size={16} aria-hidden /> Comet · Test QR
-            </p>
-            <h3 className="my-2 break-words text-3xl font-semibold text-chp-forest">{money(quote.deposit)}</h3>
-            <p className="text-sm leading-relaxed text-stone-700">
-              Scan to see the sample amounts. This code cannot take a payment or reserve a place.
-            </p>
-          </div>
-        </div>
-      ) : (
-        <div className="mt-5 rounded-2xl border border-[#cddfd4] bg-[#f0f6f2] p-5 text-chp-forest">
-          <h3 className="text-sm font-semibold">Deposit after confirmation</h3>
-          <p className="my-2 break-words text-3xl font-semibold">{money(quote.deposit)}</p>
-          <p className="text-sm leading-relaxed text-stone-700">
-            No payment is due now. Send your request and CHP will confirm availability and share payment
-            instructions on WhatsApp.
-          </p>
-        </div>
-      )}
+      <Link href="/contact" target="_blank" rel="noopener noreferrer" prefetch={false}
+        className="mt-5 flex min-h-12 items-center justify-between gap-3 rounded-xl border border-[#cddfd4] bg-[#f0f6f2] px-4 py-4 text-sm font-semibold text-chp-forest transition-colors hover:bg-chp-sage">
+        <span><span className="underline underline-offset-4">Contact CHP</span> for payment instructions</span>
+        <ExternalLink className="shrink-0" size={17} aria-hidden />
+        <span className="sr-only"> (opens in a new tab)</span>
+      </Link>
       <h3 className="mt-7 flex items-center gap-2 font-semibold text-chp-forest">
         <Clock3 size={18} aria-hidden /> Cancellation policy
       </h3>

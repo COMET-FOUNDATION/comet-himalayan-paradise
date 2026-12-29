@@ -31,6 +31,7 @@ export default function CampStay({ value, onChange }: {
         <legend className="flex items-center gap-2 font-semibold text-chp-forest">
           <BusFront size={20} className="shrink-0" aria-hidden /> Do you need transportation?
         </legend>
+        <p className="mt-2 text-sm leading-6 text-stone-600">Transportation is not included in the camp fee. CHP will confirm the fare before you book.</p>
         <div className="mt-4 grid grid-cols-2 gap-3">
           {[true, false].map((needed) => (
             <label key={String(needed)} className="relative cursor-pointer">
@@ -60,7 +61,6 @@ export default function CampStay({ value, onChange }: {
                   onChange={(event) => onChange({ ...value, other: event.target.value })} />
               </label>
             )}
-            <p className="text-sm font-normal text-stone-600">CHP will confirm your pickup and any additional outstation charges before booking.</p>
           </div>
         )}
       </fieldset>
