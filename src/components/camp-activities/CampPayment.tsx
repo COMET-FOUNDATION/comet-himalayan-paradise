@@ -33,9 +33,10 @@ export function CampCost({ count, days }: CostProps) {
   );
 }
 
-export function CampPlan({ count, days, type, when, children }: CostProps & {
-  type: string; when: string; children?: React.ReactNode;
+export function BookingPlan({ count, days, type, when, trekCount, children }: CostProps & {
+  type: string; when: string; trekCount?: number; children?: React.ReactNode;
 }) {
+  const trek = trekCount !== undefined;
   return (
     <aside className="sticky top-24 hidden max-h-[calc(100dvh-7.5rem)] overflow-auto rounded-2xl border border-stone-200 bg-white lg:block">
       <div className="relative isolate overflow-hidden bg-chp-forest px-6 pt-6 pb-7 text-white">
@@ -46,9 +47,11 @@ export function CampPlan({ count, days, type, when, children }: CostProps & {
           <path d="M75 135 169 103 207 110 250 84 277 95 332 48 360 75V136Z" fill="#477464" />
           <path d="m0 115 35 10 52-7 31 9 50-10 48 10 43-17 27-2 18-12 16 1 40-17v56H0Z" fill="#112f27" />
         </svg>
-        <h2 className="font-serif text-[1.6rem]">Your camp plan</h2>
-        <p className="mt-3 text-2xl font-semibold">{dailyRate}</p>
-        <p className="text-xs text-white/85">per person per day</p>
+        <h2 className="font-serif text-[1.6rem]">{trek ? "Your trek plan" : "Your camp plan"}</h2>
+        <p className="mt-3 text-2xl font-semibold">
+          {trek ? `${trekCount} ${trekCount === 1 ? "trek" : "treks"}` : dailyRate}
+        </p>
+        <p className="text-xs text-white/85">{trek ? "selected" : "per person per day"}</p>
       </div>
       <div className="p-6">
         <dl className="space-y-4 text-sm">
@@ -60,25 +63,61 @@ export function CampPlan({ count, days, type, when, children }: CostProps & {
           </div>
           <div>
             <dt className="flex items-center gap-3 text-xs text-stone-500">
-              <CalendarDays className="shrink-0 text-chp-forest" size={18} aria-hidden /> Camp dates
+              <CalendarDays className="shrink-0 text-chp-forest" size={18} aria-hidden /> {trek ? "Travel dates" : "Camp dates"}
             </dt>
             <dd className="mt-1 ml-[30px] font-medium text-chp-forest">{when}</dd>
           </div>
         </dl>
-        <div className="my-5 space-y-2 border-y border-stone-200 py-4 text-[13px] text-chp-forest">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5"><Utensils size={15} aria-hidden /> Food</span>
-            <span className="inline-flex items-center gap-1 text-xs font-semibold"><Check size={14} aria-hidden /> Included</span>
-          </div>
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5"><BusFront size={16} aria-hidden /> Transport</span>
-            <span className="text-xs font-semibold text-stone-600">Charged separately</span>
-          </div>
-        </div>
-        <div aria-live="polite"><CampCost count={count} days={days} /></div>
+        {trek ? (
+          <p className="mt-5 border-t border-stone-200 pt-4 text-sm leading-relaxed text-stone-600">
+            CHP will confirm availability and pricing for your selected routes.
+          </p>
+        ) : (
+          <>
+            <div className="my-5 space-y-2 border-y border-stone-200 py-4 text-[13px] text-chp-forest">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5"><Utensils size={15} aria-hidden /> Food</span>
+                <span className="inline-flex items-center gap-1 text-xs font-semibold"><Check size={14} aria-hidden /> Included</span>
+              </div>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5"><BusFront size={16} aria-hidden /> Transport</span>
+                <span className="text-xs font-semibold text-stone-600">Charged separately</span>
+              </div>
+            </div>
+            <div aria-live="polite"><CampCost count={count} days={days} /></div>
+          </>
+        )}
         {children}
       </div>
     </aside>
+  );
+}
+
+function PaymentLink() {
+  return (
+    <Link href="/contact" target="_blank" rel="noopener noreferrer" prefetch={false}
+      className="mt-5 flex min-h-12 items-center justify-between gap-3 rounded-xl border border-[#cddfd4] bg-[#f0f6f2] px-4 py-4 text-sm font-semibold text-chp-forest transition-colors hover:bg-chp-sage">
+      <span><span className="underline underline-offset-4">Contact CHP</span> for payment instructions</span>
+      <ExternalLink className="shrink-0" size={17} aria-hidden />
+      <span className="sr-only"> (opens in a new tab)</span>
+    </Link>
+  );
+}
+
+export function TrekPayment({ preview }: { preview: boolean }) {
+  return (
+    <section aria-labelledby="payment-heading">
+      <h2 id="payment-heading" className="font-serif text-3xl text-chp-forest">Payment</h2>
+      <p className="mt-2 text-sm leading-relaxed text-stone-600">
+        CHP will confirm availability and pricing for your selected treks. No payment is collected here.
+      </p>
+      <PaymentLink />
+      <label className="mt-5 flex cursor-pointer items-start gap-3 text-sm leading-relaxed">
+        <input type="checkbox" required name="consent" className="mt-0.5 size-5 shrink-0 accent-chp-forest" />
+        {preview ? "I’ve reviewed my trek details and understand this is a test enquiry."
+          : "CHP may contact me using the details provided to discuss this trek enquiry."}
+      </label>
+    </section>
   );
 }
 
@@ -101,12 +140,7 @@ export default function CampPayment({ count, days, preview }: CostProps & { prev
         The deposit is one-third of the camp fee. Transportation is charged separately. CHP confirms deposits manually.
       </p>
       <div className="mt-5 rounded-xl bg-stone-50 p-4 lg:hidden"><CampCost count={count} days={days} /></div>
-      <Link href="/contact" target="_blank" rel="noopener noreferrer" prefetch={false}
-        className="mt-5 flex min-h-12 items-center justify-between gap-3 rounded-xl border border-[#cddfd4] bg-[#f0f6f2] px-4 py-4 text-sm font-semibold text-chp-forest transition-colors hover:bg-chp-sage">
-        <span><span className="underline underline-offset-4">Contact CHP</span> for payment instructions</span>
-        <ExternalLink className="shrink-0" size={17} aria-hidden />
-        <span className="sr-only"> (opens in a new tab)</span>
-      </Link>
+      <PaymentLink />
       <h3 className="mt-7 flex items-center gap-2 font-semibold text-chp-forest">
         <Clock3 size={18} aria-hidden /> Cancellation policy
       </h3>

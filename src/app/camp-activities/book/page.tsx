@@ -32,16 +32,18 @@ export default async function CampBookingPage({ searchParams }: Props) {
   const notice = activity && !initial
     ? getCampActivityBySlug(activity)
       ? "This session is already included in your camp."
-      : "We couldn’t find that activity. You can choose another one in the next step."
+      : "We couldn’t find that activity. You can choose another one in Camp Activities."
     : undefined;
 
   return (
     <CampBookingForm
+      kind="camp"
       activities={choices.map(({ title, thumbnailImage, slug, group }) => ({
         id: slug,
         title,
         image: bookingArtwork[slug] ? `/images/camp-activities/${bookingArtwork[slug]}.webp` : thumbnailImage,
         category: group,
+        href: `/camp-activities/${slug}`,
       }))}
       initialActivityId={initial?.slug}
       notice={notice}

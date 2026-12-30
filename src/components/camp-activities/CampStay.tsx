@@ -6,17 +6,30 @@ const input = "mt-2 block w-full min-w-0 border bg-[#fcfdfb] px-3.5 py-2.5 text-
 export const pickupLabel = (value: CampTransport) =>
   value.needed ? value.point === "Other" ? value.other : value.point : "Arranging my own travel";
 
-export default function CampStay({ value, onChange }: {
+export const stayOptions = ["CHP Homestay", "Own accommodation", "No overnight stay"] as const;
+
+export function stayLabel(stay: string) {
+  return stay === "CHP Homestay" ? "CHP Homestay (book separately)" : stay || "Undecided";
+}
+
+export default function CampStay({ value, onChange, stay, onStay }: {
+  stay: string; onStay: (next: string) => void;
   value: CampTransport | null; onChange: (next: CampTransport) => void;
 }) {
   return (
     <section aria-labelledby="stay-heading">
-      <h2 id="stay-heading" className="font-serif text-3xl text-chp-forest">Stay & Transportation</h2>
+      <h2 id="stay-heading" className="font-serif text-3xl text-chp-forest">Stay Options</h2>
       <div className="mt-5 flex items-start gap-3 rounded-xl bg-[#f6f5ef] p-4 text-sm leading-6">
         <BedDouble size={22} className="shrink-0 text-chp-forest" aria-hidden />
-        <div>
-          <h3 className="font-semibold text-chp-forest">Accommodation</h3>
-          <p className="mt-1">
+        <div className="min-w-0 flex-1">
+          <label className="block font-semibold text-chp-forest">
+            Accommodation preference <span className="font-normal text-stone-600">(optional)</span>
+            <select value={stay} onChange={(event) => onStay(event.target.value)} className={input}>
+              <option value="">Decide later</option>
+              {stayOptions.map((option) => <option key={option}>{option}</option>)}
+            </select>
+          </label>
+          <p className="mt-3">
             Please visit{" "}
             <Link href="/bookings/cottage" target="_blank" rel="noopener noreferrer" prefetch={false}
               className="font-semibold text-chp-forest underline underline-offset-4">
@@ -24,14 +37,14 @@ export default function CampStay({ value, onChange }: {
               <span className="sr-only"> (opens in a new tab)</span>
             </Link>{" "}for accommodation.
           </p>
-          <p className="mt-1 text-stone-600">Overnight stays are booked separately.</p>
+          <p className="mt-1 text-stone-600">This preference does not reserve a room.</p>
         </div>
       </div>
       <fieldset className="mt-7 min-w-0">
         <legend className="flex items-center gap-2 font-semibold text-chp-forest">
           <BusFront size={20} className="shrink-0" aria-hidden /> Do you need transportation?
         </legend>
-        <p className="mt-2 text-sm leading-6 text-stone-600">Transportation is not included in the camp fee. CHP will confirm the fare before you book.</p>
+        <p className="mt-2 text-sm leading-6 text-stone-600">CHP quotes pickup separately and will confirm the fare with you.</p>
         <div className="mt-4 grid grid-cols-2 gap-3">
           {[true, false].map((needed) => (
             <label key={String(needed)} className="relative cursor-pointer">

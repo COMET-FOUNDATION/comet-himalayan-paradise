@@ -3,7 +3,7 @@ import { treks } from "@/data/treks";
 import { TrekBookingForm } from "./TrekBookingForm";
 
 export const metadata: Metadata = {
-  title: "Plan Your Himalayan Adventure",
+  title: "Treks & Trails Booking",
   description:
     "Choose one or more CHP treks, share your travel dates, and send a trek enquiry to our team.",
 };
