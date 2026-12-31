@@ -49,7 +49,7 @@ export default function CHPEnclavePage() {
         <a className="hover:underline" href="#layout-plan">Layout Plan</a>
         <a className="hover:underline" href="#aerial-tour">360° Aerial View</a>
         <a className="hover:underline" href="#why-chp">Why Choose CHP</a>
-        <a className="hover:underline" href="#chp-bylaws">CHP Bylaws</a>
+        <Link className="hover:underline" href="/chp-enclave/bylaws">CHP Bylaws</Link>
       </nav>
 
       <section id="intro" className="bg-white px-5 py-10 text-center sm:py-14">
@@ -61,31 +61,29 @@ export default function CHPEnclavePage() {
         </p>
       </section>
 
-      <div className="bg-stone-50 py-10 sm:py-14">
-        <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[2fr_3fr] lg:px-8">
-          <section id="layout-plan" aria-labelledby="plan-title" className="scroll-mt-20">
-            <h2 id="plan-title" className="text-2xl font-bold text-slate-800 sm:text-3xl">CHP Enclave Layout Plan</h2>
-            <p className="mt-3 leading-relaxed text-slate-600">
-              See the cottages, paths, entrance and parking in this illustrated plan.
-            </p>
-            <a
-              href="/CHPEnclave2.png" target="_blank" rel="noopener noreferrer"
-              className="group mt-5 block rounded-2xl border border-stone-200 bg-white p-3 shadow-sm transition-shadow hover:shadow-md"
-            >
-              <Image
-                src="/CHPEnclave2.png"
-                alt="CHP Enclave illustration with cottage rows, paths, entrance, parking and watchman’s house"
-                width={1254} height={1254}
-                className="mx-auto h-auto w-full max-w-[400px] object-contain"
-              />
-              <span className="mt-3 flex items-center justify-center gap-2 py-1 text-sm font-semibold text-green-900 group-hover:underline">
-                Open full-size plan <ArrowUpRight size={16} aria-hidden />
-              </span>
-            </a>
-          </section>
-          <AerialView />
-        </div>
-      </div>
+      <section id="layout-plan" aria-labelledby="plan-title" className="scroll-mt-16 bg-[#f8f7f3] px-5 py-12 text-center sm:py-16">
+        <h2 id="plan-title" className="text-3xl font-bold text-slate-800 sm:text-4xl">CHP Enclave Layout Plan</h2>
+        <p className="mx-auto mt-3 max-w-xl leading-relaxed text-slate-600">
+          See the cottages, paths, entrance and parking in this illustrated plan.
+        </p>
+        <a
+          href="/CHPEnclave2.png" target="_blank" rel="noopener noreferrer"
+          className="group mx-auto mt-7 block max-w-xl rounded-2xl border border-stone-200 bg-white p-3 shadow-sm transition-shadow hover:shadow-md sm:p-5"
+        >
+          <Image
+            src="/CHPEnclave2.png"
+            alt="CHP Enclave illustration with cottage rows, paths, entrance, parking and watchman’s house"
+            width={1254} height={1254}
+            sizes="(max-width: 640px) 100vw, 536px"
+            className="h-auto w-full rounded-lg object-contain"
+          />
+          <span className="mt-4 flex items-center justify-center gap-2 py-1 text-sm font-semibold text-green-900 group-hover:underline">
+            Open full-size plan <ArrowUpRight size={16} aria-hidden />
+          </span>
+        </a>
+      </section>
+
+      <AerialView />
 
       {/* Location Matters */}
       <section id="location" className="py-8 sm:py-10 bg-white overflow-hidden">
