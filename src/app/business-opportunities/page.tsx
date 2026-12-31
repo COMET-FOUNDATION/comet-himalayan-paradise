@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { connection } from "next/server";
+import { Building2, Mountain, HeartPulse, GraduationCap, Leaf, Sparkles, Video, MapPin, Factory, Network, Megaphone, Users, Handshake, BriefcaseBusiness, TrendingUp, WalletCards, CheckCircle2, type LucideIcon } from "lucide-react";
 import { CollectionTabs } from "@/components/navigation/CollectionTabs";
 
 const title = "CHP Business Opportunities";
@@ -505,17 +506,40 @@ function PlotInvestmentPlan() {
   );
 }
 
+function PartnershipGrid({ heading, items, icons, description }: { heading: string; items: readonly string[]; icons: readonly LucideIcon[]; description?: string }) {
+  return (
+    <section className="mt-12 first:mt-0 sm:mt-16">
+      <div className="mx-auto max-w-4xl text-center">
+        <span aria-hidden="true" className="mx-auto block h-px w-12 bg-[#bd6834]" />
+        <h3 className="mt-4 font-serif text-3xl leading-tight text-emerald-950 sm:text-4xl">{heading}</h3>
+        {description && <p className="mt-4 leading-8 text-stone-600">{description}</p>}
+      </div>
+      <ul className="mt-8 grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {items.map((item, idx) => {
+          const Icon = icons[idx % icons.length] ?? CheckCircle2;
+          return (
+            <li key={item} className="group flex min-h-[125px] items-start gap-4 rounded-2xl border border-stone-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-900/25 hover:shadow-md sm:p-6">
+              <div aria-hidden="true" className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-[#eef5ef] text-emerald-900 ring-1 ring-emerald-900/10">
+                <Icon size={23} strokeWidth={1.6} />
+              </div>
+              <p className="pt-1 font-medium leading-relaxed text-stone-800">{item}</p>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
 const tabs = [
   {
     id: "partners", label: "CHP Business Partnership",
     content: <>
       <PanelHeading number="01" title="CHP Business Partnership" intro={copy.part.intro} image={partnershipImages.business} />
       <section className={panelClass}>
-      <div className="mt-10 grid gap-5 lg:grid-cols-2">
-        <ListCard heading="Business Areas" items={copy.part.areas} />
-        <ListCard heading="What CHP Brings to the Partnership" items={copy.part.brings} />
-        <div className="lg:col-span-2"><ListCard heading="Key advantages to CHP business partners" items={copy.part.advantages} description={copy.part.advantagesIntro} /></div>
-      </div>
+      <PartnershipGrid heading="Business Areas" items={copy.part.areas} icons={[Building2, Building2, Mountain, HeartPulse, GraduationCap, Leaf, Sparkles, Video]} />
+      <PartnershipGrid heading="What CHP Brings to the Partnership" items={copy.part.brings} icons={[MapPin, Factory, Network, Megaphone, Users, Handshake]} />
+      <PartnershipGrid heading="Key advantages to CHP business partners" items={copy.part.advantages} description={copy.part.advantagesIntro} icons={[MapPin, Network, Building2, Users, Megaphone, Handshake, BriefcaseBusiness, TrendingUp, CheckCircle2]} />
       <Closing heading={copy.part.closing} cta={copy.part.cta} />
       </section>
     </>,
@@ -525,10 +549,8 @@ const tabs = [
     content: <>
       <PanelHeading number="02" title="CHP Growth Partnership" tagline={copy.growth.tagline} intro={copy.growth.intro} image={partnershipImages.growth} />
       <section className={panelClass}>
-      <div className="mt-10 grid gap-5 lg:grid-cols-2">
-        <ListCard heading="How You Can Contribute" items={copy.growth.contribute} />
-        <ListCard heading="Growth Partner Benefits" items={copy.growth.benefits} />
-      </div>
+      <PartnershipGrid heading="How You Can Contribute" items={copy.growth.contribute} icons={[Megaphone, Users, Handshake, Building2, Mountain, Sparkles, TrendingUp]} />
+      <PartnershipGrid heading="Growth Partner Benefits" items={copy.growth.benefits} icons={[Megaphone, WalletCards, TrendingUp, CheckCircle2, Mountain, Sparkles, Handshake]} />
       <p className="mx-auto mt-8 max-w-3xl text-center leading-7 text-stone-600">{copy.growth.terms}</p>
       <Closing heading={copy.growth.closing} cta={copy.growth.cta} />
       </section>
