@@ -48,7 +48,7 @@ export default function CHPEnclavePage() {
       <nav aria-label="On the CHP Enclave page" className="flex flex-wrap justify-center gap-x-6 gap-y-3 border-b border-stone-200 bg-stone-50 px-4 py-4 text-sm font-semibold text-emerald-950">
         <a className="hover:underline" href="#layout-plan">Layout Plan</a>
         <a className="hover:underline" href="#aerial-tour">360° Aerial View</a>
-        <a className="hover:underline" href="#why-chp">Why Choose CHP</a>
+        <a className="hover:underline" href="#why-chp">Why Choose CHP Enclave</a>
         <Link className="hover:underline" href="/chp-enclave/bylaws">CHP Bylaws</Link>
       </nav>
 

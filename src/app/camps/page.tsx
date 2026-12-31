@@ -9,6 +9,7 @@ import {
   StaggerItem,
 } from "@/components/ui/ScrollReveal";
 import { CTABanner } from "@/components/home/CTABanner";
+import { WhyChooseCHP } from "../chp-enclave/WhyChooseCHP";
 import {
   campFeatures,
   campFeaturePreviewTitles,
@@ -474,6 +475,7 @@ export default function CampsPage() {
           "The Himalayas Are Calling Your Name" section stays.
           The Home button is displayed INSIDE the CTA banner.
       ========================================================= */}
+      <WhyChooseCHP audience="camps" />
       <CTABanner showHomeButton />
     </>
   );
