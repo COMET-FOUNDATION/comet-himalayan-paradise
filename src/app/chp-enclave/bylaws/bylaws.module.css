@@ -348,8 +348,7 @@
   :global(body):has(.page) > :global(footer),
   :global(body):has(.page) > :global(#scroll-progress),
   .back, .end, .sidebar, .toolbar, .sheet, .print,
-  .hero img, .hero::before, .address span { text-wrap: balance; }
-.address svg { display: none !important; }
+  .hero img, .hero::before, .address svg { display: none !important; }
   .page, .hero, .wrap, .reader, .hero .wrap, .masthead, .article {
     display: block;
     width: 100%;
