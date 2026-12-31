@@ -459,19 +459,33 @@ function PlotInvestmentPlan() {
           </table>
         </div>
       </section>
-      <section className="mt-12">
-        <h3 className="font-serif text-3xl text-emerald-950">Supporting Projects</h3>
-        <p className="mt-3 max-w-3xl leading-7 text-stone-600">These integrated CHP business facilities can contribute directly to the financial returns of participating Dream Space projects.</p>
-        <div className="mt-6 grid gap-5 md:grid-cols-2">
-          {investmentPlan.support.map(({ heading, items }) => <ListCard key={heading} heading={heading} items={items} />)}
+      <section className="mt-14 sm:mt-20">
+        <div className="mx-auto max-w-4xl text-center">
+          <span aria-hidden="true" className="mx-auto block h-px w-12 bg-[#bd6834]" />
+          <h3 className="mt-4 font-serif text-3xl leading-tight text-emerald-950 sm:text-4xl">Supporting Projects</h3>
+          <p className="mx-auto mt-4 max-w-3xl leading-8 text-stone-600">These integrated CHP business facilities can contribute directly to the financial returns of participating Dream Space projects.</p>
         </div>
-        <p className="mt-6 leading-7 text-stone-600">CHP offers business partnership models for these commercial facilities. Connect us to explore the opportunities</p>
+        <div className="mt-8 grid gap-5 sm:grid-cols-2">
+          {investmentPlan.support.map(({ heading, items }, index) => {
+            const Icon = [Building2, HeartPulse, Mountain, GraduationCap][index] ?? Building2;
+            return (
+              <article key={heading} className="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
+                <div className="flex items-center gap-4">
+                  <div aria-hidden="true" className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-[#eef5ef] text-emerald-900 ring-1 ring-emerald-900/10"><Icon size={24} strokeWidth={1.6} /></div>
+                  <h4 className="font-serif text-2xl leading-snug text-emerald-950">{heading}</h4>
+                </div>
+                <ul className="mt-6 space-y-3">
+                  {items.map((item) => <li key={item} className="flex items-start gap-3 leading-relaxed text-stone-700"><CheckCircle2 size={18} strokeWidth={1.6} aria-hidden="true" className="mt-0.5 shrink-0 text-emerald-800" />{item}</li>)}
+                </ul>
+              </article>
+            );
+          })}
+        </div>
+        <p className="mx-auto mt-8 max-w-3xl text-center leading-8 text-stone-600">CHP offers business partnership models for these commercial facilities. Connect us to explore the opportunities</p>
       </section>
-      <div className="mt-12 grid gap-5 lg:grid-cols-2">
-        <ListCard heading="Strategical Advantage" items={investmentPlan.advantages} />
-        <ListCard heading="Target Market Opportunity" description="Multiple Growth Drivers. One Scalable Investment Ecosystem." items={investmentPlan.market} />
-        <div className="lg:col-span-2"><ListCard heading="Business Model - Revenue Streams" description="Our revenue streams include a holistic mix of hospitality, experiences, and partnerships." items={investmentPlan.revenue} /></div>
-      </div>
+      <PartnershipGrid heading="Strategical Advantage" items={investmentPlan.advantages} icons={[MapPin, HeartPulse, Network, Building2, TrendingUp, Sparkles, Handshake]} />
+      <PartnershipGrid heading="Target Market Opportunity" description="Multiple Growth Drivers. One Scalable Investment Ecosystem." items={investmentPlan.market} icons={[GraduationCap, Users, Mountain, MapPin, HeartPulse, Mountain, Sparkles]} />
+      <PartnershipGrid heading="Business Model - Revenue Streams" description="Our revenue streams include a holistic mix of hospitality, experiences, and partnerships." items={investmentPlan.revenue} icons={[WalletCards, Building2, Users, Mountain, BriefcaseBusiness, Sparkles, HeartPulse, Handshake, MapPin]} />
       <section className="mt-12 rounded-2xl bg-emerald-950 px-6 py-9 text-center text-white sm:px-10">
         <h3 className="font-serif text-2xl sm:text-3xl">Begin Your Himalayan Journey with CHP</h3>
         <p className="mt-5 font-semibold">Ram Datt Bhatt, <a className="underline underline-offset-4" href="tel:+919949994989">+91 9949 9949 89</a></p>
