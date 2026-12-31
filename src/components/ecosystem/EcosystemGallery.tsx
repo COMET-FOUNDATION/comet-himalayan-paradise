@@ -2,7 +2,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Landmark } from "lucide-react";
 import type { EcosystemItem } from "@/data/chpEcosystem";
 
 // Archived CHP artwork for the collection galleries only. Retain the
@@ -67,23 +66,15 @@ export function EcosystemGallery({
             className="group h-full overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm transition-shadow duration-300 hover:shadow-xl hover:shadow-green-950/10"
           >
             <div className="relative aspect-square overflow-hidden bg-stone-100">
-              {item.title === "C1 Officers Enclave" ? (
-                <div aria-hidden className="flex h-full flex-col items-center justify-center gap-5 bg-[#173f32] text-[#f4d099]">
-                  <Landmark className="size-16" strokeWidth={1.2} />
-                  <span className="font-serif text-3xl">C1 Officers</span>
-                  <span className="text-xs tracking-[0.3em] uppercase">Enclave</span>
-                </div>
-              ) : (
-                <Image
-                  src={image}
-                  alt={item.title}
-                  fill
-                  sizes={columns === 3
-                    ? "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"}
-                  className="object-contain object-center"
-                />
-              )}
+              <Image
+                src={image}
+                alt={item.title}
+                fill
+                sizes={columns === 3
+                  ? "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"}
+                className="object-contain object-center"
+              />
             </div>
 
             <h3
