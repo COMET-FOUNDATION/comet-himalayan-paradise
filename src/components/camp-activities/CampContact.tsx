@@ -3,7 +3,7 @@ import { BATCH_MINIMUM, campPhotoIds, groupTypes } from "@/lib/campBookingRules"
 import { todayInIndia } from "@/lib/homestay";
 
 export const emptyContact = {
-  name: "", age: "", phone: "", email: "", photoIdType: "", city: "", country: "", preferredMethod: "WhatsApp",
+  name: "", age: "", phone: "", email: "", photoIdType: "", city: "", country: "",
   bookingType: "Individual", adults: "2", children: "0", groupType: "", organization: "", ageGroups: "",
   arrivalDate: "", departureDate: "",
 };
@@ -26,6 +26,7 @@ export function participantsFor(data: Contact) {
 
 const inputClass = "block w-full min-w-0 max-w-full bg-[#fcfdfb] border px-3.5 py-2.5 text-base text-stone-900 placeholder:text-stone-400 sm:text-sm";
 const grid = "grid min-w-0 gap-x-5 gap-y-4 sm:grid-cols-2";
+const heading = "mb-4 flex items-center gap-2.5 text-lg font-semibold text-chp-forest";
 
 const types = [
   { type: "Individual", subtitle: "1 person", Icon: UserRound },
@@ -44,8 +45,13 @@ function Field({ label, optional, children }: { label: string; optional?: boolea
   );
 }
 
+function followingDay(start: string) {
+  return new Date(Date.parse(start) + 86_400_000).toISOString().slice(0, 10);
+}
+
 export default function CampContact({ data, onChange, preview, trek }: {
-  data: Contact; onChange: (data: Contact) => void; preview: boolean; trek: boolean;
+  data: Contact; onChange: (data: Contact) => void; preview: boolean;
+  trek?: { method: string; onMethodChange: (value: string) => void };
 }) {
   function field(key: keyof Contact) {
     return {
@@ -54,7 +60,11 @@ export default function CampContact({ data, onChange, preview, trek }: {
       className: inputClass,
       value: data[key],
       onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
-        onChange({ ...data, [key]: e.target.value });
+        const value = e.target.value;
+        const next = { ...data, [key]: value };
+        if (key === "arrivalDate" && (!value || data.departureDate < value)) next.departureDate = "";
+        if (trek && key === "arrivalDate" && data.departureDate === value) next.departureDate = "";
+        onChange(next);
       },
     };
   }
@@ -62,10 +72,12 @@ export default function CampContact({ data, onChange, preview, trek }: {
   function fillSample() {
     onChange({
       ...data, name: "Asha Verma", phone: "0000000000", email: "asha@example.com",
-      city: "Hyderabad", country: "India", age: "28", photoIdType: data.photoIdType || "Aadhaar",
+      city: "Hyderabad", country: "India", age: "28", arrivalDate: data.arrivalDate || todayInIndia(),
       groupType: data.groupType || "Friends",
-      arrivalDate: data.arrivalDate || todayInIndia(),
-      departureDate: data.departureDate || (trek ? nextDate(data.arrivalDate || todayInIndia()) : ""),
+      ...(trek && {
+        departureDate: data.departureDate || followingDay(data.arrivalDate || todayInIndia()),
+        photoIdType: data.photoIdType || "Passport",
+      }),
     });
   }
 
@@ -83,8 +95,9 @@ export default function CampContact({ data, onChange, preview, trek }: {
       </div>
       <p className="mb-5 flex items-start gap-2.5 rounded-xl bg-[#edf5f1] px-3.5 py-3 text-[13px] leading-5 text-chp-forest">
         <ShieldCheck size={18} className="mt-0.5 shrink-0" aria-hidden />
-        {preview ? "Preview only. Use sample details to try the form. No booking, message or payment will be sent."
-          : "CHP uses these details to plan your visit and contact you about your request."}
+        {preview ? "* Preview only. Use sample details. CHP won’t save this request, contact you or take payment."
+          : trek ? "CHP uses these details to plan your treks and contact you about your enquiry."
+          : "CHP uses these details to plan your visit and contact you on WhatsApp about this booking."}
       </p>
       <fieldset className="min-w-0">
         <legend className="mb-3 text-sm font-semibold text-chp-forest">Booking type</legend>
@@ -110,7 +123,9 @@ export default function CampContact({ data, onChange, preview, trek }: {
         {data.bookingType !== "Individual" && (
           <div className="mt-4 space-y-4 rounded-xl bg-[#f8f8f4] p-4">
             {batch && <p className="text-sm leading-5 text-chp-forest">
-              <strong>Batch booking</strong> · Reserve an entire batch for at least {BATCH_MINIMUM} people. CHP reviews these requests first.
+              <strong>Batch booking</strong> · {trek
+                ? `Plan a trek for at least ${BATCH_MINIMUM} people.`
+                : `Reserve an entire batch for at least ${BATCH_MINIMUM} people. CHP reviews these requests first.`}
             </p>}
             <div className="grid grid-cols-2 gap-4">
               <Field label="Adults">
@@ -148,19 +163,47 @@ export default function CampContact({ data, onChange, preview, trek }: {
         <Field label="Full name">
           <input {...field("name")} autoComplete={preview ? "off" : "name"} placeholder="Your full name" required minLength={2} maxLength={120} />
         </Field>
-        <div className="min-w-0">
-          <Field label="Photo ID at check-in (required)">
-            <select {...field("photoIdType")} required aria-describedby="camp-id-hint">
-              <option value="" disabled>Choose a photo ID</option>
-              {campPhotoIds.map((type) => <option key={type}>{type}</option>)}
-            </select>
-          </Field>
-          <p id="camp-id-hint" className="mt-1.5 text-xs leading-5 text-stone-600" aria-live="polite">
-            {data.photoIdType === "Aadhaar" && !preview
-              ? "Show the secure QR code on your Aadhaar at check-in."
-              : "Bring the selected ID to check-in."} Do not enter your ID number here.
-          </p>
-        </div>
+        {preview && !trek ? (
+          <div className="min-w-0">
+            <Field label="Aadhaar number (required)">
+              {/* Intentionally unnamed and uncontrolled. Digits stay in this input until the step unmounts. */}
+              <input id="aadhaarNumber" type="text" inputMode="numeric" autoComplete="off" spellCheck={false}
+                className={`${inputClass} tabular-nums [&:not(:focus):not(:placeholder-shown)]:[-webkit-text-security:disc]`}
+                placeholder="Enter 12 digits" required maxLength={12} pattern="[0-9]{12}"
+                title="Enter exactly 12 digits" aria-describedby="camp-id-hint"
+                onInput={({ currentTarget }) => {
+                  currentTarget.value = currentTarget.value.replace(/\D/g, "");
+                }}
+                onPaste={(event) => {
+                  const digits = event.clipboardData.getData("text").replace(/[\s-]/g, "");
+                  if (/^[0-9]{12}$/.test(digits)) {
+                    event.preventDefault();
+                    event.currentTarget.value = digits;
+                  } else if (!/^[0-9]{1,11}$/.test(digits)) {
+                    event.preventDefault();
+                  }
+                }}
+              />
+            </Field>
+            <p id="camp-id-hint" className="mt-1.5 text-xs leading-5 text-stone-600">
+              Use test digits only. The number clears when you continue.
+            </p>
+          </div>
+        ) : (
+          <div className="min-w-0">
+            <Field label="Photo ID at check-in (required)">
+              <select {...field("photoIdType")} required aria-describedby="camp-id-hint">
+                <option value="" disabled>Choose a photo ID</option>
+                {campPhotoIds.map((type) => <option key={type}>{type}</option>)}
+              </select>
+            </Field>
+            <p id="camp-id-hint" className="mt-1.5 text-xs leading-5 text-stone-600" aria-live="polite">
+              {data.photoIdType === "Aadhaar"
+                ? "Show the secure QR code on your Aadhaar at check-in."
+                : trek ? "Bring the selected ID to check-in." : "Bring the selected ID to camp."} Do not enter your ID number here.
+            </p>
+          </div>
+        )}
         <Field label="Mobile number">
           <input {...field("phone")} type="tel" autoComplete={preview ? "off" : "tel"} placeholder="+91" required maxLength={40} />
         </Field>
@@ -172,66 +215,41 @@ export default function CampContact({ data, onChange, preview, trek }: {
         <Field label="Age">
           <input {...field("age")} type="number" inputMode="numeric" min={1} max={125} step={1} required />
         </Field>
-        <Field label="City" optional>
+        <Field label="City">
           <input {...field("city")} autoComplete="address-level2" maxLength={96} />
         </Field>
         <div className="col-span-2 sm:col-span-1">
-          <Field label="Country" optional={!trek}>
-            <input {...field("country")} autoComplete="country-name" required={trek} minLength={trek ? 2 : undefined} maxLength={96} />
+          <Field label="Country">
+            <input {...field("country")} autoComplete="country-name" maxLength={96} required={!!trek} minLength={trek ? 2 : undefined} />
           </Field>
         </div>
       </div>
-      <div className="mt-4">
-        <Field label="Preferred contact method">
-          <select {...field("preferredMethod")}>
-            <option>WhatsApp</option>
-            <option>Phone</option>
-            <option>Email</option>
-          </select>
+      {trek && (
+        <div className="mt-4">
+          <Field label="Preferred contact method">
+            <select className={inputClass} name="preferredContactMethod" required value={trek.method}
+              onChange={(event) => trek.onMethodChange(event.target.value)}>
+              <option>WhatsApp</option>
+              <option>Phone</option>
+              <option>Email</option>
+            </select>
+          </Field>
+        </div>
+      )}
+      <hr className="my-6 border-stone-200" />
+      <h3 className={heading}><CalendarDays size={19} aria-hidden /> {trek ? "Trek dates" : "Camp dates"}</h3>
+      <div className={grid}>
+        <Field label="Arrival date">
+          <input {...field("arrivalDate")} type="date" required onFocus={(e) => { e.currentTarget.min = todayInIndia(); }} />
+        </Field>
+        <Field label={trek ? "Departure date" : "Last day"} optional={!trek}>
+          <input {...field("departureDate")} type="date" required={!!trek} disabled={!data.arrivalDate}
+            min={trek && data.arrivalDate ? followingDay(data.arrivalDate) : data.arrivalDate || undefined} />
+          <span className="mt-1.5 block text-xs text-stone-500">
+            {trek ? "Choose a date after arrival for the whole trip." : "Leave blank for a one-day visit."}
+          </span>
         </Field>
       </div>
     </>
-  );
-}
-
-export function nextDate(value: string, delta = 1) {
-  return new Date(Date.parse(value) + delta * 86_400_000).toISOString().slice(0, 10);
-}
-
-export function BookingDates({ data, onChange, trek, days }: {
-  data: Contact; onChange: (data: Contact) => void; trek: boolean; days: number;
-}) {
-  const { arrivalDate, departureDate } = data;
-  const minimumEnd = arrivalDate && trek ? nextDate(arrivalDate) : arrivalDate;
-  function changeStart(value: string) {
-    const reset = !value || departureDate < value || (trek && departureDate === value);
-    onChange({ ...data, arrivalDate: value, departureDate: reset ? "" : departureDate });
-  }
-  return (
-    <section aria-labelledby="dates-heading">
-      <h2 id="dates-heading" className="font-serif text-3xl text-chp-forest">Dates</h2>
-      <p className="mt-2 mb-6 text-sm leading-6 text-stone-600">
-        {trek ? "Choose one travel window for all your treks. Select a departure date after arrival."
-          : "Choose your first and last camp days. For a one-day visit, just enter your arrival date."}
-      </p>
-      <div className={grid}>
-        <Field label="Arrival date">
-          <input id="arrivalDate" name="arrivalDate" type="date" className={inputClass} required
-            min={todayInIndia()} value={arrivalDate} onChange={(e) => changeStart(e.target.value)} />
-        </Field>
-        <Field label={trek ? "Departure date" : "Last day"} optional={!trek}>
-          <input id="departureDate" name="departureDate" type="date" className={inputClass} required={trek}
-            min={minimumEnd || undefined} disabled={!arrivalDate} value={departureDate}
-            onChange={(e) => onChange({ ...data, departureDate: e.target.value })} />
-        </Field>
-      </div>
-      <p className="mt-6 flex items-center gap-2.5 rounded-xl bg-[#edf5f1] px-4 py-3 text-sm text-chp-forest" aria-live="polite">
-        <CalendarDays size={19} className="shrink-0" aria-hidden />
-        {days > 0
-          ? trek ? `${days} days · ${days - 1} ${days === 2 ? "night" : "nights"}`
-            : `${days} ${days === 1 ? "camp day" : "camp days"}`
-          : "CHP will confirm availability for your dates."}
-      </p>
-    </section>
   );
 }
