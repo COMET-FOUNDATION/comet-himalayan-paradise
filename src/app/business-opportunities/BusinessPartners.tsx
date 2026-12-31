@@ -1,0 +1,644 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Building2,
+  Check,
+  ChevronRight,
+  CircleDollarSign,
+  Factory,
+  GraduationCap,
+  Handshake,
+  HeartPulse,
+  Leaf,
+  MapPin,
+  Megaphone,
+  Mountain,
+  Sparkles,
+  Users,
+  Utensils,
+  Video,
+  Waves,
+} from "lucide-react";
+
+const businessCategories = [
+  {
+    title: "Hospitality & Second Homes",
+    icon: Building2,
+    items: [
+      "Himalayan Paradise Enclave",
+      "Personalized Dream Spaces",
+      "Friends-Only Enclave",
+      "Themed Second Homes",
+      "Corporate Guest Houses",
+      "Housing Society Guest Houses",
+      "Remote Work Spaces",
+    ],
+  },
+  {
+    title: "Adventure & Tourism",
+    icon: Mountain,
+    items: [
+      "Himalayan Adventure Sports Club",
+      "Mountain Adventure experiences",
+      "Trekking and nature activities",
+      "Himalayan River Camp",
+      "Camping and outdoor experiences",
+    ],
+  },
+  {
+    title: "Wellness & Experiential Living",
+    icon: HeartPulse,
+    items: [
+      "Mystical Himalayan Retreat",
+      "Wellness programs",
+      "Meditation and yoga",
+      "Cosmic Viewpoint",
+      "Pyramid Living Space",
+      "Floral Maze",
+      "Sky Nest Retreat",
+    ],
+  },
+  {
+    title: "Education & Learning",
+    icon: GraduationCap,
+    items: [
+      "Himalayan Residential School",
+      "Himalayan Creative Learning & Discovery Campus",
+      "STEM Innovation Lab",
+      "Holiday Camps",
+      "Creative Mind Studio",
+      "Sports and experiential learning",
+    ],
+  },
+  {
+    title: "Eco-Agri & Natural Products",
+    icon: Leaf,
+    items: [
+      "Organic farming",
+      "Medicinal plants",
+      "Himalayan herbs",
+      "Fruit orchards",
+      "Tea and herbal products",
+      "Trout farming",
+      "Food processing",
+      "Natural and wellness products",
+    ],
+  },
+  {
+    title: "Creative & Media",
+    icon: Video,
+    items: [
+      "Himalayan Film Studio",
+      "Photography",
+      "Digital content",
+      "Music and video production",
+      "Podcast and creator spaces",
+      "Outdoor filming locations",
+    ],
+  },
+  {
+    title: "Events & Celebrations",
+    icon: Sparkles,
+    items: [
+      "Himalayan Destination Weddings",
+      "Corporate events",
+      "Family celebrations",
+      "Pre-wedding experiences",
+      "Retreats and special events",
+    ],
+  },
+  {
+    title: "Food & Hospitality",
+    icon: Utensils,
+    items: [
+      "CHP Food Court",
+      "Himalayan Cliff Edge Restaurant",
+      "Specialty food concepts",
+      "Destination dining experiences",
+    ],
+  },
+  {
+    title: "Purpose-Driven Initiatives",
+    icon: Users,
+    items: [
+      "Comet Educational Services",
+      "Comet Gaushala",
+      "Sanatan Dev Sthal development",
+      "Rural and community-oriented initiatives",
+    ],
+  },
+];
+
+const ecosystemBenefits = [
+  [
+    "A Himalayan Destination",
+    "A distinctive location for businesses built around nature, visitor experiences and destination-based demand.",
+  ],
+  [
+    "An Integrated Business Ecosystem",
+    "Hospitality, accommodation, wellness, adventure, education, agriculture, creativity and entrepreneurship within one connected destination.",
+  ],
+  [
+    "Shared Facilities & Infrastructure",
+    "Partners can benefit from shared community facilities and operational infrastructure.",
+  ],
+  [
+    "Business Collaboration",
+    "Complementary CHP businesses can cross-promote, refer customers and create collaborative packages.",
+  ],
+  [
+    "Marketing & Promotional Support",
+    "CHP can support partners in promoting their businesses and reaching potential customers.",
+  ],
+  [
+    "Local Coordination & Community Connect",
+    "Connect with local communities and receive support with on-ground coordination.",
+  ],
+  [
+    "Diverse Customer Segments",
+    "Families, tourists, corporate groups, students, institutions, event planners, creators, wellness seekers and adventure enthusiasts.",
+  ],
+  [
+    "Year-Round Business Possibilities",
+    "Different activities and experiences can attract visitors across seasons.",
+  ],
+  [
+    "Professional Operations & Maintenance Support",
+    "Selected partnership models can include professional support for business operations and maintenance.",
+  ],
+] as const;
+
+const partnershipModels = [
+  [
+    "01",
+    "Group Ownership Model",
+    "A collaborative structure where multiple stakeholders come together around a selected CHP business opportunity.",
+  ],
+  [
+    "02",
+    "Partnership Based on Cottages",
+    "A partnership model built around private cottages and related hospitality or ownership opportunities within CHP.",
+  ],
+  [
+    "03",
+    "Partnership Based on Dream Spaces",
+    "A collaborative structure centred on custom dream-space concepts and personalized Himalayan living offerings.",
+  ],
+  [
+    "04",
+    "Partnership Based on Business Facilities",
+    "A partnership model designed for operators, investors, or organizations engaged with CHP business facilities and ecosystem offerings.",
+  ],
+] as const;
+
+const chpSupport = [
+  ["Location & Land", MapPin],
+  ["Infrastructure", Factory],
+  ["Ecosystem Integration", Handshake],
+  ["Marketing & Promotion", Megaphone],
+  ["Referral Network", Users],
+  ["Community Infrastructure", Building2],
+  ["Tourism Promotion", Waves],
+  ["Professional Support", Users],
+] as const;
+
+const revenueStreams = [
+  "Product or service sales",
+  "Facility bookings",
+  "Accommodation",
+  "Packages",
+  "Events",
+  "Workshops",
+  "Experiences",
+  "Tourism activities",
+  "Corporate programs",
+  "Educational programs",
+  "Retreats",
+  "Rentals",
+  "Memberships",
+  "Food & beverage",
+  "Equipment or facility rentals",
+  "Specialized services",
+];
+
+function SectionHeading({
+  eyebrow,
+  title,
+  description,
+  light = false,
+}: {
+  eyebrow?: string;
+  title: string;
+  description?: ReactNode;
+  light?: boolean;
+}) {
+  return (
+    <div className={`mx-auto max-w-4xl text-center ${light ? "text-white" : ""}`}>
+      {eyebrow ? (
+        <p
+          className={`mb-3 text-[11px] font-bold uppercase tracking-[0.28em] ${
+            light ? "text-emerald-600" : "text-emerald-700"
+          }`}
+        >
+          {eyebrow}
+        </p>
+      ) : null}
+
+      <h2
+        className={`text-2xl font-bold tracking-[-0.025em] sm:text-3xl lg:text-4xl ${
+          light ? "text-slate-950" : "text-slate-950"
+        }`}
+      >
+        {title}
+      </h2>
+
+      {description ? (
+        <div
+          className={`mx-auto mt-5 max-w-3xl text-base leading-8 sm:text-lg ${
+            light ? "text-slate-600" : "text-slate-600"
+          }`}
+        >
+          {description}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+function SoftCard({
+  children,
+  className = "",
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <div
+      className={`rounded-[1.5rem] border border-slate-200 bg-white ${className}`}
+    >
+      {children}
+    </div>
+  );
+}
+
+export function BusinessPartners() {
+  return (
+    <div className="bg-white text-slate-900">
+      <section id="partnership-options" className="scroll-mt-20 border-t border-slate-200 bg-stone-50 py-10 text-center">
+        <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-10">
+          <h2 className="text-3xl font-bold tracking-tight text-slate-950">Spaces and facilities</h2>
+          <p className="mt-3 text-slate-600">Choose the opportunity you would like to explore.</p>
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            {[
+              ["Dream Spaces", "/dream-spaces"],
+              ["Exclusive Private Spaces", "/dream-spaces?tab=private"],
+              ["Commercial Facilities", "/dream-spaces?tab=commercial"],
+              ["Plot Investment", "/business-opportunities?tab=plot"],
+            ].map(([label, href]) => (
+              <Link key={href} href={href} className="rounded-full bg-emerald-950 px-5 py-3 text-sm font-semibold text-white hover:bg-emerald-800">
+                {label}
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================
+          WHY PARTNER
+      ========================================================== */}
+      <section className="bg-[#f4f5f2] py-12 sm:py-16">
+        <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-10">
+          <SectionHeading
+            title="Why Partner with CHP?"
+            description={
+              <>
+                A business located within CHP is designed to benefit not only
+                from its own customers and operations, but also from the{" "}
+                <strong className="font-semibold text-slate-950">
+                  larger ecosystem
+                </strong>{" "}
+                around it.
+              </>
+            }
+          />
+
+          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {ecosystemBenefits.map(([title, text]) => (
+              <SoftCard
+                key={title}
+                className="p-7 transition hover:-translate-y-1 hover:border-emerald-200 hover:shadow-lg"
+              >
+                <div className="h-1 w-12 rounded-full bg-emerald-600" />
+
+                <h3 className="mt-6 text-lg font-bold text-slate-950">
+                  {title}
+                </h3>
+
+                <p className="mt-3 text-sm leading-7 text-slate-600">
+                  {text}
+                </p>
+              </SoftCard>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================
+          OPPORTUNITIES
+      ========================================================== */}
+      <section
+        id="opportunities"
+        className="scroll-mt-24 bg-white py-12 sm:py-16"
+      >
+        <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-10">
+          <SectionHeading
+            title="What Can You Build with CHP?"
+            description="CHP is developing opportunities across multiple business and experiential categories."
+          />
+
+          <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+            {businessCategories.map(({ title, icon: Icon, items }) => (
+              <article
+                key={title}
+                className="rounded-[1.5rem] border border-slate-200 bg-white p-6 transition hover:-translate-y-1 hover:shadow-xl sm:p-7"
+              >
+                <div className="flex items-center justify-between">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-700">
+                    <Icon className="h-6 w-6" />
+                  </div>
+
+                  <span className="text-xs font-bold tracking-[0.18em] text-emerald-500">
+                    {String(items.length).padStart(2, "0")}
+                  </span>
+                </div>
+
+                <h3 className="mt-6 text-xl font-bold tracking-tight text-slate-950">
+                  {title}
+                </h3>
+
+                <ul className="mt-5 space-y-2.5">
+                  {items.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-2.5 text-sm leading-6 text-slate-600"
+                    >
+                      <Check className="mt-1 h-4 w-4 shrink-0 text-emerald-600" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================
+          PARTNERSHIP MODELS
+      ========================================================== */}
+      <section className="bg-[#f4f5f2] py-12 sm:py-16">
+        <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-10">
+          <SectionHeading
+            title="Partnership Models"
+            description="CHP can explore different partnership structures depending on the nature of the business, investment, ownership requirements and operational responsibilities."
+          />
+
+          <div className="mt-12 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            {partnershipModels.map(([number, title, description]) => (
+              <div
+                key={number}
+                className="relative overflow-hidden rounded-[1.5rem] border border-slate-200 bg-white p-5 transition hover:-translate-y-1 hover:shadow-lg sm:p-6"
+              >
+                <span className="text-4xl font-bold tracking-[-0.05em] text-emerald-200">
+                  {number}
+                </span>
+
+                <h3 className="relative -mt-3 text-lg font-bold text-slate-950">
+                  {title}
+                </h3>
+
+                <p className="mt-3 text-sm leading-7 text-slate-600">
+                  {description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================
+          SUPPORT
+      ========================================================== */}
+      <section className="bg-white py-12 sm:py-16">
+        <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-10">
+          <SectionHeading
+            title="What CHP Can Bring to the Partnership"
+            description="Depending on the selected business model, CHP may support partners through:"
+          />
+
+          <div className="mx-auto mt-12 grid max-w-5xl gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {chpSupport.map(([title, Icon]) => (
+              <div
+                key={title}
+                className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+              >
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
+                  <Icon className="h-5 w-5" />
+                </div>
+
+                <p className="mt-4 text-sm font-semibold text-slate-800">
+                  {title}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <p className="mx-auto mt-7 max-w-5xl text-sm leading-7 text-slate-500">
+            The exact responsibilities would be defined separately for each
+            business partnership.
+          </p>
+
+          <p className="mt-5 text-center text-sm font-semibold uppercase tracking-[0.18em] text-emerald-700">
+            CHP aims to create:
+          </p>
+
+          <div className="mt-8 overflow-x-auto pb-3">
+            <div className="mx-auto flex min-w-[900px] items-center justify-center gap-2">
+              {[
+                "Business",
+                "CHP Ecosystem",
+                "Multiple Businesses",
+                "Multiple Experiences",
+                "Multiple Customer Segments",
+              ].map((item, i, arr) => (
+                <div key={item} className="flex items-center gap-2">
+                  <div className="rounded-2xl border border-slate-200 bg-white px-5 py-4 text-center text-sm font-semibold text-slate-800 shadow-sm">
+                    {item}
+                  </div>
+
+                  {i < arr.length - 1 && (
+                    <ChevronRight className="h-5 w-5 text-emerald-600" />
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <p className="mx-auto mt-8 max-w-3xl text-center text-sm leading-7 text-slate-500">
+            This interconnected model can create opportunities for:
+          </p>
+
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              [
+                "Cross-Selling",
+                "One guest can use multiple CHP businesses.",
+              ],
+              [
+                "Referrals",
+                "Businesses can refer customers to complementary CHP facilities.",
+              ],
+              [
+                "Bundled Experiences",
+                "Accommodation + food + adventure + wellness + events + local experiences.",
+              ],
+              [
+                "Shared Infrastructure",
+                "Partners can benefit from facilities developed at the ecosystem level.",
+              ],
+              [
+                "Destination Marketing",
+                "The destination itself becomes part of the marketing proposition.",
+              ],
+              [
+                "Year-Round Opportunities",
+                "Different businesses can attract different customer segments across different seasons.",
+              ],
+            ].map(([title, text]) => (
+              <div
+                key={title}
+                className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+              >
+                <h3 className="text-sm font-bold text-slate-950">
+                  {title}
+                </h3>
+
+                <p className="mt-2 text-sm leading-6 text-slate-600">
+                  {text}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================
+          REVENUE
+      ========================================================== */}
+      <section className="bg-[#f4f5f2] py-12 sm:py-16">
+        <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-10">
+          <SectionHeading
+            title="Multiple Revenue Opportunities"
+            description={
+              <>
+                One of the recurring themes across the CHP proposals is the
+                ability to create{" "}
+                <strong className="font-semibold text-slate-950">
+                  multiple revenue streams
+                </strong>{" "}
+                rather than relying on a single business activity.
+              </>
+            }
+          />
+
+          <div className="mx-auto mt-12 grid max-w-7xl gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {revenueStreams.map((item) => (
+              <div
+                key={item}
+                className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-sm font-medium text-slate-700"
+              >
+                <CircleDollarSign className="h-4 w-4 shrink-0 text-emerald-600" />
+                {item}
+              </div>
+            ))}
+          </div>
+
+          <div className="mx-auto mt-8 max-w-5xl border-t border-slate-200 pt-6 text-sm leading-7 text-slate-600 sm:p-0 sm:pt-6">
+            For example, the Destination Wedding proposal identifies{" "}
+            <strong className="font-semibold text-slate-950">
+              venue bookings, wedding packages, catering, decoration,
+              photography, event management, accommodation, transportation,
+              pre-wedding shoots, corporate events, wellness retreats and
+              adventure packages
+            </strong>{" "}
+            as potential revenue streams. The Eco-Agri proposal similarly
+            combines agriculture with{" "}
+            <strong className="font-semibold text-slate-950">
+              food processing, herbal products, agri-tourism and
+              wellness-oriented enterprises
+            </strong>
+            .
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================
+          FINAL CTA
+      ========================================================== */}
+      <section className="relative overflow-hidden bg-white py-12 sm:py-16">
+        <div className="relative mx-auto max-w-4xl px-6 text-center sm:px-8">
+          <p className="text-xs font-bold uppercase tracking-[0.3em] text-emerald-700">
+            Build. Partner. Grow.
+          </p>
+
+          <h2 className="mt-4 text-[2rem] font-bold leading-tight tracking-tight text-slate-950 sm:text-[2.75rem] lg:text-[3.5rem]">
+            Bring Your Business to the Himalayas.
+          </h2>
+
+          <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-slate-600 sm:text-lg">
+            Explore how your{" "}
+            <strong className="font-semibold text-slate-950">
+              business idea
+            </strong>
+            , expertise or proposed venture can connect with the wider{" "}
+            <strong className="font-semibold text-slate-950">
+              CHP Himalayan Paradise ecosystem
+            </strong>
+            .
+          </p>
+
+          <div className="mt-9 flex flex-wrap justify-center gap-3">
+            <a
+              href="/contact"
+              className="inline-flex items-center gap-2 rounded-full bg-emerald-950 px-7 py-3.5 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-emerald-900"
+            >
+              Start a Partnership Conversation
+              <ArrowRight className="h-4 w-4" />
+            </a>
+
+            <Link
+              href="/partnership-proposals"
+              className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-7 py-3.5 text-sm font-bold text-slate-900 transition hover:-translate-y-0.5 hover:bg-slate-50"
+            >
+              Business Proposals
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          {/* Back to Home */}
+          <div className="mt-10 flex justify-center sm:mt-12">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-2 rounded-full border border-green-900 bg-white px-5 py-2.5 text-sm font-semibold text-green-900 shadow-sm transition-all duration-200 hover:bg-green-900 hover:text-white"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              Back to Home
+            </Link>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

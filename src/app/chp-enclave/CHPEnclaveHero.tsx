@@ -4,9 +4,6 @@ import { useRef } from "react";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 
-const HERO_IMAGE_URL =
-  "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/dc7ca774-6fbf-41b9-88b1-a339db14e822-gemini-generated-image-re7mtvre7mtvre7m.png";
-
 export function CHPEnclaveHero() {
   const sectionRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
@@ -23,7 +20,7 @@ export function CHPEnclaveHero() {
     >
       <div className="absolute inset-0">
         <Image
-          src={HERO_IMAGE_URL}
+          src="/images/chp-enclave.png"
           alt="CHP Enclave"
           fill
           priority
