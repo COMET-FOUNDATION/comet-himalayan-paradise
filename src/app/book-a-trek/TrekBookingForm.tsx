@@ -1,629 +1,348 @@
 "use client";
 
 import Image from "next/image";
-import { useMemo, useRef, useState, type FormEvent } from "react";
-import {
-  ArrowRight,
-  CalendarDays,
-  Check,
-  CircleCheck,
-  LoaderCircle,
-  Mountain,
-  X,
-} from "lucide-react";
-import type { Trek } from "@/data/treks";
+import Link from "next/link";
+import { useRef, useState } from "react";
+import { ArrowLeft, ArrowRight, Check, CheckCircle2, MapPin, Pencil } from "lucide-react";
+import { BATCH_MINIMUM, campNotesError, photoIdError, transportError, type CampTransport } from "@/lib/campBookingRules";
+import { todayInIndia, stayNights } from "@/lib/homestay";
+import CampContact, { emptyContact, participantsFor } from "@/components/camp-activities/CampContact";
+import { formatDate } from "@/components/camp-activities/CampActivityPicker";
+import CampStay, { pickupLabel } from "@/components/camp-activities/CampStay";
+import { TrekPicker, type TrekChoice } from "./TrekPicker";
+import { TrekPayment, TrekPlan } from "./TrekSummary";
 
-interface Props {
-  treks: Trek[];
+const steps = ["Contact Details", "Treks & Trails", "Stay & Transportation", "Review and Payment"] as const;
+const shortLabels = ["Contact", "Treks & Trails", "Stay & travel", "Review & payment"];
+const button = "inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold transition-colors disabled:opacity-60";
+const primary = `${button} bg-chp-forest text-white hover:bg-green-900`;
+const secondary = `${button} border border-stone-200 text-chp-forest hover:bg-stone-50`;
+
+type Props = {
+  treks: TrekChoice[];
   initialSelectedTrekIds: string[];
-}
+  preview: boolean;
+};
 
-interface EnquiryResponse {
-  reference?: string;
-  message?: string;
-}
-
-const fieldClass =
-  "mt-2 min-h-12 w-full rounded-xl border border-[#d8e0d9] bg-white px-3.5 text-sm text-[#1e3127] outline-none transition focus:border-[#426c51] focus:ring-2 focus:ring-[#426c51]/15 placeholder:text-[#849188]";
-const labelClass = "text-sm font-semibold text-[#273c30]";
-
-function localDateString(date = new Date()) {
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
-  return `${year}-${month}-${day}`;
-}
-
-function addDays(dateString: string, days: number) {
-  const date = new Date(`${dateString}T12:00:00`);
-  date.setDate(date.getDate() + days);
-  return localDateString(date);
-}
-
-function displayDate(dateString: string) {
-  if (!dateString) return "Not selected";
-  return new Intl.DateTimeFormat("en-IN", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-  }).format(new Date(`${dateString}T12:00:00`));
-}
-
-function countNights(arrivalDate: string, departureDate: string) {
-  if (!arrivalDate || !departureDate) return null;
-  const arrival = new Date(`${arrivalDate}T00:00:00Z`).getTime();
-  const departure = new Date(`${departureDate}T00:00:00Z`).getTime();
-  const nights = (departure - arrival) / 86_400_000;
-  return Number.isFinite(nights) && nights > 0 ? nights : null;
-}
-
-export function TrekBookingForm({ treks, initialSelectedTrekIds }: Props) {
-  const [selectedIds, setSelectedIds] = useState<string[]>(initialSelectedTrekIds);
-  const [arrivalDate, setArrivalDate] = useState("");
-  const [departureDate, setDepartureDate] = useState("");
-  const [fullName, setFullName] = useState("");
-  const [email, setEmail] = useState("");
-  const [mobile, setMobile] = useState("");
-  const [country, setCountry] = useState("");
-  const [preferredContactMethod, setPreferredContactMethod] = useState("");
-  const [specialRequests, setSpecialRequests] = useState("");
-  const [additionalInformation, setAdditionalInformation] = useState("");
-  const [consent, setConsent] = useState(false);
+export function TrekBookingForm({ treks, initialSelectedTrekIds, preview }: Props) {
+  const [data, setData] = useState(emptyContact);
+  const [method, setMethod] = useState("WhatsApp");
+  const [selectedIds, setSelectedIds] = useState(initialSelectedTrekIds);
+  const [additionalInfo, setAdditionalInfo] = useState("");
+  const [step, setStep] = useState(0);
+  const currentStep = steps[step];
+  const [transport, setTransport] = useState<CampTransport | null>(null);
+  const city = [data.city.trim(), data.country.trim()].filter(Boolean).join(", ");
+  const [requests, setRequests] = useState("");
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
-  const [requestKey, setRequestKey] = useState("");
-  const [reference, setReference] = useState("");
-  const formRef = useRef<HTMLFormElement>(null);
+  const [result, setResult] = useState<{ reference?: string; preview?: boolean } | null>(null);
+  const retry = useRef({ payload: "", key: "" });
+  const pending = useRef(false);
+  const progress = useRef<HTMLElement>(null);
 
-  const selectedTreks = useMemo(
-    () => treks.filter((trek) => selectedIds.includes(trek.id)),
-    [selectedIds, treks],
-  );
-  const nights = countNights(arrivalDate, departureDate);
-  const minDepartureDate = arrivalDate
-    ? addDays(arrivalDate, 1)
-    : addDays(localDateString(), 1);
+  const selectedTreks = treks.filter(({ id }) => selectedIds.includes(id));
+  const people = participantsFor(data);
+  const total = people.adults + people.children;
+  const nights = stayNights(data.arrivalDate, data.departureDate);
+  const when = nights ? `${formatDate(data.arrivalDate)} – ${formatDate(data.departureDate)}` : "Choose dates";
 
-  function toggleTrek(trekId: string) {
-    setSelectedIds((current) =>
-      current.includes(trekId)
-        ? current.filter((id) => id !== trekId)
-        : [...current, trekId],
-    );
+  function moveTo(next: number) {
+    if (pending.current) return;
+    setStep(next);
     setError("");
+    requestAnimationFrame(() => {
+      progress.current?.focus({ preventScroll: true });
+      progress.current?.scrollIntoView({ block: "start", behavior: "instant" });
+    });
   }
 
-  function updateArrivalDate(value: string) {
-    setArrivalDate(value);
-    if (departureDate && value && departureDate <= value) setDepartureDate("");
-  }
-
-  async function submitEnquiry(event: FormEvent<HTMLFormElement>) {
+  function chooseTreks(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setError("");
-    if (!formRef.current?.reportValidity()) return;
-    if (selectedIds.length === 0) {
-      setError("Choose at least one trek to continue.");
-      return;
+    if (data.name.trim().length < 2) return setError("Please enter your full name.");
+    const idError = photoIdError(data.photoIdType);
+    if (idError) return setError(idError);
+    if (data.phone.replace(/\D/g, "").length < 7 || !/^[+()\d\s.-]+$/.test(data.phone)) {
+      return setError("Please enter a valid mobile number.");
     }
-    if (!arrivalDate || !departureDate || departureDate <= arrivalDate) {
-      setError("Choose a departure date later than your arrival date.");
-      return;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim())) return setError("Please enter a valid email address.");
+    if (data.country.trim().length < 2) return setError("Please enter your country.");
+    if (!Number.isSafeInteger(total)) return setError("Please check the participant count.");
+    if (people.bookingType === "Group" && total < 2) {
+      return setError("Enter at least two participants or choose Individual.");
     }
+    if (people.bookingType === "Batch" && total < BATCH_MINIMUM) {
+      return setError(`Batch bookings require at least ${BATCH_MINIMUM} participants.`);
+    }
+    if (people.organization === "") return setError("Please enter the organisation or institution name.");
+    if (!nights || data.arrivalDate < todayInIndia()) {
+      return setError("Choose an arrival date from today onwards and a later departure date.");
+    }
+    moveTo(1);
+  }
 
-    const idempotencyKey = requestKey || crypto.randomUUID();
-    setRequestKey(idempotencyKey);
+  function toggleTrek(id: string) {
+    setError("");
+    setSelectedIds((ids) => ids.includes(id) ? ids.filter((item) => item !== id) : [...ids, id]);
+  }
+
+  function chooseStay() {
+    if (!selectedIds.length) return setError("Choose at least one trek to continue.");
+    moveTo(2);
+  }
+
+  function review(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const issue = transportError(transport);
+    if (issue) return setError(issue);
+    moveTo(3);
+  }
+
+  async function submit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (pending.current || currentStep !== "Review and Payment" || !transport) return;
+    const notesError = campNotesError(requests) || campNotesError(additionalInfo);
+    if (notesError) return setError("Leave ID numbers out of your notes. Show your ID at check-in.");
+
+    // The trek service accepts party and transport details in the enquiry notes.
+    const additionalInformation = [
+      `${people.bookingType} booking · ${people.adults} adults · ${people.children} children`,
+      people.groupType, people.organization, people.ageGroups && `Age groups: ${people.ageGroups}`,
+      `Age: ${data.age}`, data.city.trim() && `City: ${data.city.trim()}`,
+      `Photo ID at check-in: ${data.photoIdType}`,
+      transport.needed ? `Pickup: ${pickupLabel(transport)}` : pickupLabel(transport),
+      additionalInfo.trim(),
+    ].filter(Boolean).join("\n");
+    if (additionalInformation.length > 4000) return setError("Please shorten the additional information.");
+    const payload = {
+      selectedTreks: selectedIds,
+      arrivalDate: data.arrivalDate,
+      departureDate: data.departureDate,
+      fullName: data.name.trim(),
+      email: data.email.trim(),
+      mobile: data.phone.trim(),
+      country: data.country.trim(),
+      preferredContactMethod: method,
+      specialRequests: requests.trim(),
+      additionalInformation,
+      consent: true,
+    };
+    const serialized = JSON.stringify(payload);
+    if (retry.current.payload !== serialized) retry.current = { payload: serialized, key: crypto.randomUUID() };
+    pending.current = true;
     setSubmitting(true);
+    setError("");
     try {
       const response = await fetch("/api/trek-enquiries", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({
-          idempotencyKey,
-          selectedTreks: selectedIds,
-          arrivalDate,
-          departureDate,
-          fullName,
-          email,
-          mobile,
-          country,
-          preferredContactMethod,
-          specialRequests,
-          additionalInformation,
-          consent,
-        }),
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...payload, idempotencyKey: retry.current.key }),
       });
-      const result = (await response.json().catch(() => null)) as EnquiryResponse | null;
-      if (!response.ok || !result?.reference) {
-        setError(
-          result?.message ||
-            "We couldn't save your trek enquiry. Please try again shortly.",
-        );
-        return;
+      const answer = await response.json().catch(() => null);
+      if (!response.ok || !(preview ? answer?.preview : answer?.reference)) {
+        throw new Error(answer?.message || "We couldn’t confirm your request. Please try again.");
       }
-      setReference(result.reference);
-    } catch {
-      setError(
-        "We couldn't reach the booking service. Your enquiry has not been submitted; please try again shortly.",
-      );
+      setResult(answer);
+      window.scrollTo({ top: 0, behavior: "instant" });
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Please check your connection and try again.");
     } finally {
+      pending.current = false;
       setSubmitting(false);
     }
   }
 
-  if (reference) {
-    return (
-      <main className="bg-[#f7f8f5] px-4 py-16 sm:px-6 lg:py-24">
-        <section className="mx-auto max-w-2xl rounded-3xl border border-[#dce7de] bg-white p-7 text-center shadow-sm sm:p-12">
-          <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#edf5ef] text-[#36634a]">
-            <CircleCheck aria-hidden="true" className="h-7 w-7" />
-          </span>
-          <p className="mt-6 text-xs font-semibold uppercase tracking-[0.2em] text-[#9a6948]">
-            Trek enquiry received
-          </p>
-          <h1 className="mt-3 font-serif text-3xl text-[#173f32] sm:text-4xl">
-            Your Himalayan Adventure Starts Here!
-          </h1>
-          <p className="mx-auto mt-4 max-w-xl leading-7 text-[#58675e]">
-            Thank you for sharing your travel plans with CHP. We&apos;ve received
-            your trek enquiry and our team will get in touch with you.
-          </p>
-          <p className="mt-7 rounded-xl bg-[#f4f7f3] px-4 py-3 text-sm text-[#40594a]">
-            Enquiry reference: <strong className="font-semibold">{reference}</strong>
-          </p>
-        </section>
-      </main>
-    );
-  }
+  const itinerary = (
+    <ul className="divide-y divide-stone-100 text-sm">
+      {selectedTreks.map((item) => (
+        <li key={item.id} className="py-3">
+          <p className="font-semibold text-chp-forest">{item.name}</p>
+          <p className="mt-1 text-stone-600">{item.duration} · {item.difficulty}</p>
+        </li>
+      ))}
+    </ul>
+  );
+
+  if (result) return (
+    <section className="mx-auto max-w-xl px-5 pt-32 pb-24 text-center" role="status">
+      <CheckCircle2 size={42} className="mx-auto text-chp-forest" aria-hidden />
+      <h1 className="mt-5 font-serif text-4xl text-chp-forest">
+        {result.preview ? "Preview complete" : "Trek enquiry received"}
+      </h1>
+      <p className="mt-3 text-stone-600">
+        {result.preview ? "Your plan passed validation. No payment, booking or message was sent."
+          : `CHP will contact you by ${method} to confirm availability and pricing. No payment has been taken.`}
+      </p>
+      {result.reference && <p className="mt-3 font-semibold">Reference · {result.reference}</p>}
+      <div className="my-6 rounded-2xl border border-stone-200 bg-white px-6 py-4 text-left">
+        <p className="font-semibold">{people.bookingType} · {total} {total === 1 ? "participant" : "participants"}</p>
+        <p className="mt-1 text-sm text-stone-600">{when}</p>
+        {itinerary}
+        {transport?.needed && <p className="mt-3 text-sm text-stone-600">CHP will quote the pickup fare separately.</p>}
+      </div>
+      <div className="flex flex-wrap justify-center gap-3">
+        <button className={primary} onClick={() => window.location.reload()}>Start another request</button>
+        <Link href="/treks" className={secondary}>Treks &amp; Trails</Link>
+      </div>
+    </section>
+  );
 
   return (
-    <main className="bg-[#f7f8f5] pb-16">
-      <header className="border-b border-[#e1e7e1] bg-gradient-to-br from-[#f2f5ef] via-[#f9faf7] to-[#edf3ed] px-4 py-12 sm:px-6 sm:py-16">
-        <div className="mx-auto max-w-7xl">
-          <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#98704d]">
-            <Mountain aria-hidden="true" className="h-4 w-4" /> CHP Treks &amp; Trails
+    <div className="min-h-screen bg-chp-cream pt-16 pb-16 text-stone-800 [&_button:enabled]:cursor-pointer">
+      <header className="relative isolate flex min-h-48 items-center overflow-hidden bg-chp-forest text-white sm:min-h-56 lg:min-h-[clamp(15rem,20vw,21rem)]">
+        <Image src="/images/treks/milam-glacier-valley-detail.webp" alt="" fill loading="eager" sizes="100vw"
+          className="-z-20 object-cover object-[65%_61%] sm:object-[50%_51%]" />
+        <div className="absolute inset-0 -z-10 bg-linear-to-r from-[#081f1d]/90 via-[#122824]/55 to-transparent sm:via-[#122824]/35" />
+        <div className="mx-auto w-full max-w-[75rem] px-5 py-8 sm:px-8">
+          <p className="flex items-center gap-2 text-[10px] font-semibold tracking-[0.16em] text-[#ffebc9] uppercase sm:text-xs">
+            <MapPin size={15} aria-hidden /> CHP Enclave · Pithoragarh
           </p>
-          <h1 className="mt-4 max-w-3xl font-serif text-3xl leading-tight text-[#173f32] sm:text-4xl lg:text-5xl">
-            Plan Your Himalayan Adventure
-          </h1>
-          <p className="mt-4 max-w-2xl text-base leading-7 text-[#5c6b62] sm:text-lg">
-            Your Himalayan journey starts here. Choose the treks you&apos;d love
-            to experience, share your travel dates, and let us help you plan
-            your adventure.
+          <h1 className="mt-3 font-serif text-[clamp(2rem,4.5vw,3.65rem)] leading-tight drop-shadow-sm">Treks &amp; Trails Booking</h1>
+          <p className="mt-2 text-sm font-medium drop-shadow-md sm:text-base">
+            Plan one or more treks · CHP confirms pricing
           </p>
         </div>
       </header>
 
-      <div className="mx-auto grid max-w-7xl gap-7 px-4 pt-8 sm:px-6 lg:grid-cols-[minmax(0,1fr)_21rem] lg:gap-8 lg:pt-10">
-        <form
-          ref={formRef}
-          onSubmit={submitEnquiry}
-          className="min-w-0 space-y-6"
-        >
-          <section className="rounded-2xl border border-[#e0e7e0] bg-white p-4 shadow-sm sm:p-6">
-            <SectionHeading
-              number="01"
-              title="Choose Your Treks"
-              description="Select one or more experiences. You can add or remove treks before you send your enquiry."
-            />
-            <div className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-              {treks.map((trek) => {
-                const selected = selectedIds.includes(trek.id);
-                return (
-                  <button
-                    key={trek.id}
-                    type="button"
-                    aria-pressed={selected}
-                    onClick={() => toggleTrek(trek.id)}
-                    className={`group min-w-0 overflow-hidden rounded-xl border text-left transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#36634a] ${
-                      selected
-                        ? "border-[#477453] bg-[#f1f6f1] ring-2 ring-[#477453]/15"
-                        : "border-[#e2e8e2] bg-white hover:border-[#9eb5a2] hover:bg-[#fbfcfa]"
-                    }`}
-                  >
-                    <div className="relative aspect-[16/9] overflow-hidden bg-[#e8eee8]">
-                      <Image
-                        src={trek.image}
-                        alt=""
-                        fill
-                        sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw"
-                        className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                      />
-                      <span
-                        className={`absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-full border shadow-sm ${
-                          selected
-                            ? "border-[#36634a] bg-[#36634a] text-white"
-                            : "border-white bg-white/95 text-transparent"
-                        }`}
-                      >
-                        <Check aria-hidden="true" className="h-4 w-4" />
-                      </span>
+      <div className="mx-auto max-w-[75rem] px-3 sm:px-8">
+        <nav aria-label="Booking progress" ref={progress} tabIndex={-1}
+          className="scroll-mt-16 py-5 focus:outline-none sm:py-7">
+          <ol className="flex items-start justify-between lg:items-center">
+            {steps.map((title, i) => (
+              <li key={title} aria-current={step === i ? "step" : undefined}
+                className={`relative flex min-w-0 flex-1 justify-center lg:items-center lg:justify-start ${i < steps.length - 1 ? "lg:flex-auto" : "lg:flex-none"}`}>
+                <button type="button" disabled={i >= step || submitting} onClick={() => moveTo(i)}
+                  aria-label={title} className={`flex flex-col items-center gap-1.5 text-[10px] font-semibold min-[370px]:text-[11px] sm:text-sm lg:flex-row lg:gap-2.5 ${
+                    i > step ? "text-stone-500" : "text-chp-forest"
+                  }`}>
+                  <span className={`grid size-7 place-items-center rounded-full text-xs sm:size-8 sm:text-sm ${
+                    i < step ? "bg-chp-forest text-white" : i === step ? "bg-chp-forest text-white ring-4 ring-chp-forest/10" : "border border-stone-300 bg-white/50"
+                  }`}>{i < step ? <Check size={15} aria-hidden /> : i + 1}</span>
+                  <span className="hidden sm:block">{title}</span><span className="sm:hidden">{shortLabels[i]}</span>
+                </button>
+                {i < steps.length - 1 && (
+                  <span aria-hidden className={`absolute top-3.5 left-[calc(50%+1.375rem)] h-px w-[calc(100%-2.75rem)] sm:top-4 lg:static lg:mx-5 lg:w-auto lg:grow ${i < step ? "bg-chp-forest" : "bg-stone-300"}`} />
+                )}
+              </li>
+            ))}
+          </ol>
+        </nav>
+
+        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_21rem] xl:gap-8 xl:grid-cols-[minmax(0,1fr)_22rem]">
+          <div className="min-w-0 rounded-2xl border border-stone-200 bg-white p-4 sm:p-7 lg:p-8">
+            {currentStep === "Contact Details" && (
+              <form method="post" onSubmit={chooseTreks} id="trek-contact">
+                <CampContact preview={preview} data={data} trek={{ method, onMethodChange: setMethod }}
+                  onChange={(next) => { setData(next); setError(""); }} />
+              </form>
+            )}
+
+            {currentStep === "Treks & Trails" && (
+              <TrekPicker treks={treks} chosen={selectedIds} onToggle={toggleTrek} />
+            )}
+
+            {currentStep === "Stay & Transportation" && (
+              <form id="trek-stay" onSubmit={review}>
+                <CampStay trek value={transport} onChange={(next) => { setTransport(next); setError(""); }} />
+              </form>
+            )}
+
+            {currentStep === "Review and Payment" && (
+              <form id="trek-review" onSubmit={submit}>
+                <h2 className="font-serif text-3xl text-chp-forest">Review your trek enquiry</h2>
+                <div className="mt-6 space-y-5 divide-y divide-stone-200 text-sm">
+                  <div className="pb-5">
+                    <div className="flex items-center justify-between gap-2">
+                      <h3 className="text-base font-semibold text-chp-forest">Contact details</h3>
+                      <button type="button" onClick={() => moveTo(0)} className="font-medium underline underline-offset-4">Edit details</button>
                     </div>
-                    <span className="block p-3.5 sm:p-4">
-                      <span className="block font-semibold leading-snug text-[#20382b]">
-                        {trek.name}
-                      </span>
-                      <span className="mt-1.5 block text-xs text-[#758179]">
-                        {trek.duration} · {trek.difficulty}
-                      </span>
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-            {error && selectedIds.length === 0 && (
-              <p className="mt-4 text-sm font-medium text-red-700" role="alert">
-                {error}
-              </p>
+                    <div className="mt-2 space-y-1 text-stone-700 [overflow-wrap:anywhere]">
+                      <p>{data.name} · Age {data.age}{city && ` · ${city}`}</p>
+                      <p>{data.phone} · {data.email}</p>
+                      <p>Contact via {method}</p>
+                      <p>Photo ID at check-in · {data.photoIdType}</p>
+                      <p>Trek dates · {when} · {nights} {nights === 1 ? "night" : "nights"}</p>
+                    </div>
+                  </div>
+                  <div className="space-y-1 pb-5 [overflow-wrap:anywhere]">
+                    <h3 className="mb-2 text-base font-semibold text-chp-forest">
+                      {people.bookingType} booking · {total} {total === 1 ? "participant" : "participants"}
+                    </h3>
+                    {people.groupType && <p>{people.groupType} · {people.adults} adults · {people.children} children</p>}
+                    {people.organization && <p>{people.organization}</p>}
+                    {people.ageGroups && <p>Age groups · {people.ageGroups}</p>}
+                  </div>
+                  {transport && (
+                    <div className="pb-5">
+                      <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                        <h3 className="text-base font-semibold text-chp-forest">Stay & Transportation</h3>
+                        <button type="button" onClick={() => moveTo(2)} className="inline-flex items-center gap-1.5 font-medium underline underline-offset-4">
+                          <Pencil size={13} aria-hidden /> Edit travel
+                        </button>
+                      </div>
+                      <p className="[overflow-wrap:anywhere]">{transport.needed && "Boarding point · "}{pickupLabel(transport)}</p>
+                      {transport.needed && <p className="mt-1 text-stone-600">Pickup costs extra. CHP will confirm the fare separately.</p>}
+                      <p className="mt-1 text-stone-600">Accommodation booked separately.</p>
+                    </div>
+                  )}
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <h3 className="text-base font-semibold text-chp-forest">Selected treks</h3>
+                      <button type="button" onClick={() => moveTo(1)} className="font-medium underline underline-offset-4">Edit treks</button>
+                    </div>
+                    {itinerary}
+                  </div>
+                </div>
+                <label className="mt-5 block text-sm font-medium">
+                  Special requests (optional)
+                  <textarea rows={3} maxLength={4000} value={requests} disabled={submitting} placeholder="Leave out ID numbers."
+                    onChange={(e) => { setRequests(e.target.value); setError(""); }} className="mt-2 block w-full border p-3 text-base font-normal sm:text-sm" />
+                </label>
+                <label className="mt-5 block text-sm font-medium">
+                  Additional information (optional)
+                  <textarea rows={3} maxLength={4000} value={additionalInfo} disabled={submitting}
+                    placeholder="Anything else about your trip"
+                    onChange={(e) => { setAdditionalInfo(e.target.value); setError(""); }}
+                    className="mt-2 block w-full border p-3 text-base font-normal sm:text-sm" />
+                </label>
+                <div className="mt-7 border-t border-stone-200 pt-7">
+                  <TrekPayment preview={preview} />
+                </div>
+              </form>
             )}
-          </section>
 
-          <section className="rounded-2xl border border-[#e0e7e0] bg-white p-4 shadow-sm sm:p-6">
-            <SectionHeading
-              number="02"
-              title="When Are You Planning to Visit?"
-              description="Share one overall date range for the treks you selected. Dates are enquiry requests, not confirmed availability."
-            />
-            <div className="mt-5 grid gap-4 sm:grid-cols-2">
-              <label className={labelClass} htmlFor="arrival-date">
-                Arrival Date
-                <span className="relative mt-2 block">
-                  <CalendarDays aria-hidden="true" className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6d8373]" />
-                  <input
-                    id="arrival-date"
-                    name="arrivalDate"
-                    type="date"
-                    required
-                    min={localDateString()}
-                    value={arrivalDate}
-                    onChange={(event) => updateArrivalDate(event.target.value)}
-                    className={`${fieldClass} mt-0 pl-10`}
-                  />
-                </span>
-              </label>
-              <label className={labelClass} htmlFor="departure-date">
-                Departure Date
-                <span className="relative mt-2 block">
-                  <CalendarDays aria-hidden="true" className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6d8373]" />
-                  <input
-                    id="departure-date"
-                    name="departureDate"
-                    type="date"
-                    required
-                    min={minDepartureDate}
-                    value={departureDate}
-                    onChange={(event) => setDepartureDate(event.target.value)}
-                    className={`${fieldClass} mt-0 pl-10`}
-                  />
-                </span>
-              </label>
-            </div>
-            <p className="mt-4 rounded-xl bg-[#f3f7f3] px-4 py-3 text-sm text-[#3d5947]">
-              {nights === null
-                ? "Your travel duration will appear here once both dates are selected."
-                : `${nights} ${nights === 1 ? "night" : "nights"} · ${nights + 1} ${nights + 1 === 1 ? "day" : "days"}`}
-            </p>
-          </section>
-
-          <section className="rounded-2xl border border-[#e0e7e0] bg-white p-4 shadow-sm sm:p-6">
-            <SectionHeading
-              number="03"
-              title="Your Details"
-              description="How can our team reach you about your plans?"
-            />
-            <div className="mt-5 grid gap-4 sm:grid-cols-2">
-              <Field label="Full Name" id="full-name">
-                <input
-                  id="full-name"
-                  name="fullName"
-                  autoComplete="name"
-                  required
-                  minLength={2}
-                  maxLength={120}
-                  placeholder="Enter your full name"
-                  value={fullName}
-                  onChange={(event) => setFullName(event.target.value)}
-                  className={fieldClass}
-                />
-              </Field>
-              <Field label="Email Address" id="email">
-                <input
-                  id="email"
-                  name="email"
-                  type="email"
-                  autoComplete="email"
-                  required
-                  maxLength={254}
-                  placeholder="you@example.com"
-                  value={email}
-                  onChange={(event) => setEmail(event.target.value)}
-                  className={fieldClass}
-                />
-              </Field>
-              <Field label="Mobile Number" id="mobile">
-                <input
-                  id="mobile"
-                  name="mobile"
-                  type="tel"
-                  autoComplete="tel"
-                  inputMode="tel"
-                  required
-                  minLength={7}
-                  maxLength={40}
-                  placeholder="Include your country code"
-                  value={mobile}
-                  onChange={(event) => setMobile(event.target.value)}
-                  className={fieldClass}
-                />
-              </Field>
-              <Field label="Country" id="country">
-                <input
-                  id="country"
-                  name="country"
-                  autoComplete="country-name"
-                  required
-                  minLength={2}
-                  maxLength={100}
-                  placeholder="Your country of residence"
-                  value={country}
-                  onChange={(event) => setCountry(event.target.value)}
-                  className={fieldClass}
-                />
-              </Field>
-              <Field label="Preferred Contact Method" id="preferred-contact">
-                <select
-                  id="preferred-contact"
-                  name="preferredContactMethod"
-                  required
-                  value={preferredContactMethod}
-                  onChange={(event) => setPreferredContactMethod(event.target.value)}
-                  className={fieldClass}
-                >
-                  <option value="" disabled>
-                    Choose how we should contact you
-                  </option>
-                  <option value="Phone">Phone</option>
-                  <option value="WhatsApp">WhatsApp</option>
-                  <option value="Email">Email</option>
-                </select>
-              </Field>
-            </div>
-          </section>
-
-          <section className="rounded-2xl border border-[#e0e7e0] bg-white p-4 shadow-sm sm:p-6">
-            <SectionHeading
-              number="04"
-              title="Tell Us More About Your Journey"
-              description="Anything you share will help us understand the experience you have in mind."
-            />
-            <div className="mt-5 space-y-4">
-              <Field label="Special Requests or Requirements" id="special-requests">
-                <textarea
-                  id="special-requests"
-                  name="specialRequests"
-                  rows={3}
-                  maxLength={4000}
-                  placeholder="Accessibility needs, interests, or other requests"
-                  value={specialRequests}
-                  onChange={(event) => setSpecialRequests(event.target.value)}
-                  className={`${fieldClass} min-h-24 py-3 leading-6`}
-                />
-              </Field>
-              <Field label="Additional Information" id="additional-information">
-                <textarea
-                  id="additional-information"
-                  name="additionalInformation"
-                  rows={3}
-                  maxLength={4000}
-                  placeholder="Tell us a little more about your plans"
-                  value={additionalInformation}
-                  onChange={(event) => setAdditionalInformation(event.target.value)}
-                  className={`${fieldClass} min-h-24 py-3 leading-6`}
-                />
-              </Field>
-            </div>
-          </section>
-
-          <section className="rounded-2xl border border-[#dce6dd] bg-[#f1f5f1] p-4 sm:p-6">
-            <SectionHeading
-              number="05"
-              title="Review Your Trek Enquiry"
-              description="Your summary updates as you make changes. You can go back to adjust any selection."
-            />
-            <div className="mt-5 grid gap-x-8 gap-y-4 text-sm sm:grid-cols-2">
-              <SummaryItem label="Selected Treks">
-                {selectedTreks.length
-                  ? selectedTreks.map((trek) => trek.name).join(", ")
-                  : "No treks selected"}
-              </SummaryItem>
-              <SummaryItem label="Travel Duration">
-                {nights === null
-                  ? "Not selected"
-                  : `${nights} ${nights === 1 ? "night" : "nights"} / ${nights + 1} ${nights + 1 === 1 ? "day" : "days"}`}
-              </SummaryItem>
-              <SummaryItem label="Arrival Date">{displayDate(arrivalDate)}</SummaryItem>
-              <SummaryItem label="Departure Date">{displayDate(departureDate)}</SummaryItem>
-              <SummaryItem label="Customer">{fullName || "Not entered"}</SummaryItem>
-              <SummaryItem label="Contact">
-                {[email, mobile].filter(Boolean).join(" · ") || "Not entered"}
-              </SummaryItem>
-              <SummaryItem label="Country">{country || "Not entered"}</SummaryItem>
-              <SummaryItem label="Preferred Contact">
-                {preferredContactMethod || "Not selected"}
-              </SummaryItem>
-            </div>
-            {selectedTreks.length > 0 && (
-              <div className="mt-5 flex flex-wrap gap-2 border-t border-[#dce6dd] pt-4">
-                {selectedTreks.map((trek) => (
-                  <button
-                    key={trek.id}
-                    type="button"
-                    onClick={() => toggleTrek(trek.id)}
-                    disabled={submitting}
-                    aria-label={`Remove ${trek.name}`}
-                    className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-[#c9d8cb] bg-white px-3 py-1.5 text-xs font-medium text-[#355541] hover:bg-[#e8f0e9] disabled:opacity-60"
-                  >
-                    <span className="truncate">{trek.name}</span>
-                    <X aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
-                  </button>
-                ))}
-              </div>
-            )}
-          </section>
-
-          <div className="rounded-2xl border border-[#e0e7e0] bg-white p-4 shadow-sm sm:p-6">
-            <label className="flex items-start gap-3 text-sm leading-6 text-[#4c5d52]">
-              <input
-                type="checkbox"
-                name="consent"
-                required
-                checked={consent}
-                onChange={(event) => setConsent(event.target.checked)}
-                className="mt-1 h-4 w-4 shrink-0 accent-[#356347] focus-visible:outline-2 focus-visible:outline-offset-2"
-              />
-              <span>
-                CHP may contact me using the details provided to discuss this
-                trek enquiry.
-              </span>
-            </label>
-            {error && selectedIds.length > 0 && (
-              <p className="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800" role="alert">
-                {error}
-              </p>
-            )}
-            <p className="mt-4 text-sm leading-6 text-[#6a776e]">
-              Our team will review your enquiry and get in touch to help plan
-              your Himalayan experience.
-            </p>
-            <button
-              type="submit"
-              disabled={submitting}
-              className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#173f32] px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[#24523f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#173f32] disabled:cursor-wait disabled:opacity-65 sm:w-auto"
-            >
-              {submitting ? (
-                <>
-                  <LoaderCircle aria-hidden="true" className="h-4 w-4 animate-spin" />
-                  Sending enquiry…
-                </>
-              ) : (
-                <>
-                  Submit Trek Enquiry
-                  <ArrowRight aria-hidden="true" className="h-4 w-4" />
-                </>
+            <div className={`mt-6 flex flex-wrap items-center justify-end gap-2 border-t border-stone-200 bg-white pt-5 ${
+              currentStep === "Treks & Trails" ? "sticky bottom-0 z-10 pb-3" : ""
+            }`}>
+              {error && <p role="alert" className="w-full rounded-lg bg-red-50 p-3 text-sm text-red-800">{error}</p>}
+              {step > 0 && <button type="button" className={`${secondary} mr-auto max-sm:px-3`} onClick={() => moveTo(step - 1)} disabled={submitting}>
+                <ArrowLeft size={16} aria-hidden /> Back
+              </button>}
+              {currentStep === "Contact Details" && <button type="submit" form="trek-contact" className={`${primary} w-full sm:w-auto`}>
+                Choose treks <ArrowRight size={16} aria-hidden />
+              </button>}
+              {currentStep === "Treks & Trails" && (
+                <button type="button" onClick={chooseStay} className={`${primary} max-sm:px-3`}>
+                  Stay & travel <ArrowRight size={16} aria-hidden />
+                </button>
               )}
-            </button>
+              {currentStep === "Stay & Transportation" && (
+                <button type="submit" form="trek-stay" className={`${primary} max-sm:px-3`}>
+                  Review enquiry <ArrowRight size={16} aria-hidden />
+                </button>
+              )}
+              {currentStep === "Review and Payment" && (
+                <button type="submit" form="trek-review" disabled={submitting} className={`${primary} max-sm:px-3`}>
+                  {submitting ? "Submitting…" : preview ? "Finish preview" : "Send trek enquiry"} <Check size={16} aria-hidden />
+                </button>
+              )}
+            </div>
           </div>
-        </form>
 
-        <aside className="h-fit rounded-2xl border border-[#e0e7e0] bg-white p-5 shadow-sm lg:sticky lg:top-24">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#9a6948]">
-            Your Adventure
-          </p>
-          <h2 className="mt-2 font-serif text-2xl text-[#173f32]">
-            Selected Treks
-          </h2>
-          <p className="mt-1 text-sm text-[#718076]">
-            {selectedTreks.length} {selectedTreks.length === 1 ? "trek" : "treks"} selected
-          </p>
-          {selectedTreks.length ? (
-            <ul className="mt-5 space-y-3">
-              {selectedTreks.map((trek) => (
-                <li key={trek.id} className="flex items-start justify-between gap-3 border-b border-[#edf0ed] pb-3 last:border-0 last:pb-0">
-                  <span className="text-sm font-medium leading-5 text-[#334b3b]">
-                    {trek.name}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => toggleTrek(trek.id)}
-                    disabled={submitting}
-                    aria-label={`Remove ${trek.name}`}
-                    className="shrink-0 rounded-full p-1 text-[#718076] hover:bg-[#f1f5f1] hover:text-[#274a35] disabled:opacity-60"
-                  >
-                    <X aria-hidden="true" className="h-4 w-4" />
-                  </button>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="mt-5 rounded-xl bg-[#f6f8f5] p-4 text-sm leading-6 text-[#718076]">
-              Choose a trek to begin. You can combine multiple experiences in
-              one enquiry.
-            </p>
-          )}
-          <div className="mt-5 space-y-3 border-t border-[#e9eeea] pt-4 text-sm">
-            <SummaryItem label="Arrival">{displayDate(arrivalDate)}</SummaryItem>
-            <SummaryItem label="Departure">{displayDate(departureDate)}</SummaryItem>
-            <SummaryItem label="Duration">
-              {nights === null
-                ? "Not selected"
-                : `${nights} ${nights === 1 ? "night" : "nights"}`}
-            </SummaryItem>
-          </div>
-          <p className="mt-5 flex items-start gap-2 rounded-xl bg-[#f1f5f1] p-3 text-xs leading-5 text-[#5a6c5e]">
-            <CalendarDays aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-[#52735a]" />
-            Your dates are a request for planning; availability is confirmed by
-            the CHP team.
-          </p>
-        </aside>
+          <TrekPlan count={total} trekCount={selectedTreks.length} type={people.bookingType} when={when}>
+            {!!selectedTreks.length && <div className="mt-5 border-t border-stone-200">{itinerary}</div>}
+          </TrekPlan>
+        </div>
       </div>
-    </main>
-  );
-}
-
-function SectionHeading({
-  number,
-  title,
-  description,
-}: {
-  number: string;
-  title: string;
-  description: string;
-}) {
-  return (
-    <div>
-      <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#9a6948]">
-        {number} / Trek enquiry
-      </p>
-      <h2 className="mt-1.5 font-serif text-xl text-[#173f32] sm:text-2xl">
-        {title}
-      </h2>
-      <p className="mt-2 text-sm leading-6 text-[#718076]">{description}</p>
-    </div>
-  );
-}
-
-function Field({
-  label,
-  id,
-  children,
-}: {
-  label: string;
-  id: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div>
-      <label className={labelClass} htmlFor={id}>
-        {label}
-      </label>
-      {children}
-    </div>
-  );
-}
-
-function SummaryItem({
-  label,
-  children,
-}: {
-  label: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div className="min-w-0">
-      <p className="text-xs font-medium text-[#7a887e]">{label}</p>
-      <p className="mt-1 break-words font-medium leading-5 text-[#334b3b]">
-        {children}
-      </p>
     </div>
   );
 }

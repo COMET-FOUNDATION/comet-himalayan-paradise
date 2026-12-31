@@ -66,13 +66,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
-      url: `https://www.thehimalayancamp.com/biz-facilities`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `https://www.thehimalayancamp.com/exclusive-private-spaces`,
+      url: `https://www.thehimalayancamp.com/business-opportunities`,
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.8,

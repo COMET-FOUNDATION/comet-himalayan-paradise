@@ -1,0 +1,927 @@
+"use client";
+
+import { useEnquiry } from "@/lib/useEnquiry";
+
+import { useState } from "react";
+import Link from "next/link";
+import { motion } from "framer-motion";
+import {
+  ArrowLeft,
+  ArrowRight,
+  BriefcaseBusiness,
+  Building2,
+  Check,
+  CheckCircle2,
+  Handshake,
+  Megaphone,
+  Mountain,
+  Network,
+  Percent,
+  Send,
+  Sparkles,
+  Star,
+  TrendingUp,
+  Users,
+  WalletCards,
+} from "lucide-react";
+
+const CARD_BG = "bg-white";
+const CARD_BORDER = "border-slate-200/80";
+
+const potentialPartners = [
+  {
+    title: "Business Professionals",
+    text: "People with strong professional and business networks who can introduce CHP to potential customers, investors and collaborators.",
+    icon: BriefcaseBusiness,
+  },
+  {
+    title: "Marketing Professionals & Agencies",
+    text: "Partners who can support CHP through digital marketing, social media, branding, content and promotional campaigns.",
+    icon: Megaphone,
+  },
+  {
+    title: "Travel & Tourism Partners",
+    text: "Tour operators, travel professionals, adventure companies and destination promoters interested in Himalayan tourism.",
+    icon: Mountain,
+  },
+  {
+    title: "Community & Network Leaders",
+    text: "Individuals with strong networks in housing societies, professional groups, business communities and social organizations.",
+    icon: Network,
+  },
+  {
+    title: "Entrepreneurs & Business Associates",
+    text: "People looking to develop or promote business opportunities within the CHP ecosystem.",
+    icon: TrendingUp,
+  },
+  {
+    title: "Referral Partners",
+    text: "Individuals who can introduce prospective cottage owners, facility partners, customers or business collaborators to CHP.",
+    icon: Handshake,
+  },
+];
+
+const contributionSteps = [
+  {
+    number: "01",
+    title: "Promote CHP",
+    intro:
+      "Introduce CHP to relevant audiences through your professional networks, community relationships and suitable promotional channels.",
+    items: [],
+    icon: Megaphone,
+  },
+  {
+    number: "02",
+    title: "Generate Leads",
+    intro:
+      "Identify and connect CHP with prospective customers, investors, facility partners and organizations suited to the ecosystem.",
+    items: [],
+    icon: Users,
+  },
+  {
+    number: "03",
+    title: "Strengthen the CHP Brand",
+    intro:
+      "Work with the CHP team to communicate the vision, opportunities and experiences available within the Himalayan ecosystem.",
+    items: [],
+    icon: Star,
+  },
+  {
+    number: "04",
+    title: "Build Business Connections",
+    intro:
+      "Connect CHP with organizations, companies, communities, entrepreneurs and individuals who can contribute to the development of new business opportunities.",
+    items: [],
+    icon: Network,
+  },
+  {
+    number: "05",
+    title: "Refer New Opportunities",
+    intro:
+      "Growth Partners can refer prospective participants for plot-based cottage development and facility development, subject to CHP's applicable terms and agreements.",
+    items: [],
+    icon: Handshake,
+  },
+];
+
+const benefits = [
+  {
+    title: "Referral Benefits",
+    text: "Eligible Growth Partners can receive agreed referral-related benefits for successful registrations.",
+    icon: WalletCards,
+  },
+  {
+    title: "Partner Discounts",
+    text: "Under the current partnership framework, the CHP Founder and immediate relatives of an eligible CGP may receive a 25% discount on plot rates for a maximum of two referrals, subject to applicable terms.",
+    icon: Percent,
+  },
+  {
+    title: "Complimentary CHP Stay",
+    text: "The current framework provides for a complimentary 3-day stay in the CHP guest house, subject to availability, for the eligible Growth Partner Founder and immediate family members.",
+    icon: Mountain,
+  },
+  {
+    title: "Access to CHP Experiences",
+    text: "During eligible stays, Growth Partners can receive privileged access to CHP amenities and experiences, including Organic Farm, Gauseva Kendra, Yoga Camp, Holiday Camp activities, and other on-campus facilities and experiences.",
+    icon: Sparkles,
+  },
+  {
+    title: "Performance-Based Commercial Benefits",
+    text: "Under the current framework, eligible CGPs may be authorized to offer CHP plots at an agreed discounted rate, with commission payouts linked to successful plot registration.",
+    icon: TrendingUp,
+  },
+];
+
+const whatChpProvides = [
+  "CHP brand and business information",
+  "Marketing and promotional material",
+  "Partnership information",
+  "Product and facility details",
+  "Coordination with the CHP team",
+  "Support for outreach initiatives",
+  "Lead and referral coordination",
+  "Information required for prospective customers and partners",
+  "Agreed commercial and partnership terms",
+];
+
+const expectations = [
+  "Represent CHP accurately and professionally",
+  "Use approved CHP information and marketing material",
+  "Maintain transparency with prospective customers and partners",
+  "Coordinate leads with the CHP team",
+  "Follow agreed pricing and commercial terms",
+  "Respect confidentiality where applicable",
+  "Support timely communication and follow-up",
+  "Work within the mutually agreed partnership framework",
+];
+
+const networkOpportunities = [
+  "A Himalayan second home",
+  "A holiday cottage",
+  "A hospitality opportunity",
+  "A tourism business",
+  "An adventure venture",
+  "A wellness destination",
+  "An agricultural or rural enterprise",
+  "A destination for events and celebrations",
+  "A new business opportunity in Uttarakhand",
+];
+
+const whyJoin = [
+  {
+    title: "One Ecosystem. Multiple Opportunities.",
+    text: "CHP brings multiple Himalayan business and experience opportunities together within one ecosystem.",
+    icon: Network,
+  },
+  {
+    title: "Local Himalayan Connection",
+    text: "Work with a team developing opportunities on the ground in the Himalayan region.",
+    icon: Mountain,
+  },
+  {
+    title: "Multiple Business Verticals",
+    text: "Explore hospitality, tourism, adventure, wellness, agriculture, events, infrastructure and other emerging opportunities.",
+    icon: Building2,
+  },
+  {
+    title: "Collaborative Growth",
+    text: "Build relationships with entrepreneurs, customers, investors, organizations and communities.",
+    icon: Users,
+  },
+  {
+    title: "Performance-Linked Benefits",
+    text: "The partnership framework connects contribution and performance with agreed commercial and experiential benefits.",
+    icon: TrendingUp,
+  },
+  {
+    title: "Long-Term Relationship",
+    text: "The objective is to build lasting relationships rather than one-time transactions.",
+    icon: Handshake,
+  },
+];
+
+export function GrowthPartnership() {
+  const { submit, loading, error } = useEnquiry("growth-partner");
+  const [formSubmitted, setFormSubmitted] = useState(false);
+
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    city: "",
+    interest: "Business & Professional Network",
+    message: "",
+  });
+
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (await submit(formData)) setFormSubmitted(true);
+  };
+
+  return (
+    <div className="bg-white text-slate-900">
+      {/* CHP GROWTH PARTNERSHIP OVERVIEW */}
+      <section
+        id="program"
+        className="scroll-mt-24 bg-stone-50 py-10 sm:py-12"
+      >
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.05 }}
+          >
+            <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#8d6a2d]">
+              CHP Growth Partnership
+            </p>
+
+            <h2 className="mt-4 font-serif text-3xl font-bold leading-tight tracking-tight text-slate-950 sm:text-4xl">
+              A Structured Partnership for Himalayan Growth
+            </h2>
+
+            <p className="mt-6 border-l-4 border-[#d5ae5b] bg-[#faf8f2] px-5 py-4 font-serif text-lg font-semibold leading-8 text-slate-800 sm:px-7 sm:text-xl">
+              Together, we can create businesses, experiences and opportunities
+              in the Himalayas.
+            </p>
+
+            <p className="mt-6 text-justify text-base leading-8 text-slate-600">
+              CHP Growth Partnership is a collaborative business-development
+              model where partners help expand the CHP ecosystem through
+              promotion, referrals, networking and strategic collaborations.
+              The partnership is designed around a mutually agreed,
+              target-based framework, with benefits linked to each Growth
+              Partner&apos;s contribution and performance.
+            </p>
+
+            <div className="mt-8 rounded-[1.75rem] border border-[#e7dfcc] bg-[#faf8f2] p-6 sm:p-8">
+              <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#8d6a2d]">
+                Current partnership framework
+              </p>
+              <h3 className="mt-3 font-serif text-2xl font-bold leading-tight text-slate-950 sm:text-3xl">
+                A Performance-Based Partnership
+              </h3>
+              <p className="mt-4 text-base leading-8 text-slate-600">
+                CHP Growth Partnership follows a target-based approach. Specific
+                targets, terms and applicable conditions may be mutually agreed
+                between CHP and each Growth Partner.
+              </p>
+            </div>
+
+            <p className="mt-8 text-sm font-bold uppercase tracking-[0.2em] text-[#8d6a2d]">
+              Partners help grow the CHP ecosystem through
+            </p>
+            <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {[
+                "Digital marketing and social media promotion",
+                "Brand awareness and outreach",
+                "Lead generation",
+                "Customer and investor referrals",
+                "Business networking",
+                "Facility and cottage development referrals",
+                "Strategic collaborations",
+                "Local and regional business development",
+                "Promotion of CHP experiences and offerings",
+              ].map((item) => (
+                <div
+                  key={item}
+                  className={`flex items-start gap-3 rounded-2xl border ${CARD_BORDER} ${CARD_BG} p-4 text-sm font-medium leading-6 transition hover:-translate-y-0.5`}
+                >
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#7d9a67]" />
+                  <span>{item}</span>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+        </div>
+      </section>
+      {/* WHY JOIN */}
+      <section className="bg-white py-12 sm:py-16">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+
+          <div className="max-w-3xl">
+            <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#8d6a2d]">
+              Growth Partner Network
+            </p>
+
+            <h2 className="mt-4 font-serif text-3xl font-bold leading-tight tracking-[-0.025em] text-slate-950 sm:text-4xl lg:text-5xl">
+              Why Join CHP Growth Partner Network?
+            </h2>
+          </div>
+
+          <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {whyJoin.map((item, index) => {
+              const Icon = item.icon;
+
+              return (
+                <motion.article
+                  key={item.title}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ delay: index * 0.04 }}
+                  className={`rounded-[1.5rem] border ${CARD_BORDER} ${CARD_BG} p-7 transition hover:-translate-y-1 hover:shadow-lg`}
+                >
+                  <div className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#7d9a67] shadow-sm">
+                    <Icon className="h-5 w-5" />
+                  </div>
+
+                  <h3 className="mt-5 font-serif text-xl font-bold text-slate-950">
+                    {item.title}
+                  </h3>
+
+                  <p className="mt-3 text-sm leading-7 text-slate-600">
+                    {item.text}
+                  </p>
+                </motion.article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* WHO CAN BECOME A GROWTH PARTNER? */}
+      <section className="bg-[#f7f7f5] py-12 sm:py-16">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+
+          <div className="max-w-3xl">
+            <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#8d6a2d]">
+              Growth Partner Network
+            </p>
+
+            <h2 className="mt-4 font-serif text-3xl font-bold leading-tight tracking-[-0.025em] text-slate-950 sm:text-4xl lg:text-5xl">
+              Who Can Become a Growth Partner?
+            </h2>
+
+            <p className="mt-5 text-base leading-8 text-slate-600">
+              The program is open to people and organizations who can
+              contribute to the growth of CHP through their networks,
+              expertise, business relationships or market reach.
+            </p>
+          </div>
+
+          <div className="mt-12">
+            <p className="mb-5 text-sm font-bold uppercase tracking-[0.22em] text-[#8d6a2d]">
+              Potential Growth Partners
+            </p>
+
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {potentialPartners.map((item, index) => {
+                const Icon = item.icon;
+
+                return (
+                  <motion.article
+                    key={item.title}
+                    initial={{ opacity: 0, y: 18 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.15 }}
+                    transition={{ delay: index * 0.04 }}
+                    className={`group rounded-[1.5rem] border ${CARD_BORDER} ${CARD_BG} p-6 transition duration-300 hover:-translate-y-1 hover:shadow-lg`}
+                  >
+                    <div className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#7d9a67] shadow-sm">
+                      <Icon className="h-5 w-5" />
+                    </div>
+
+                    <h3 className="mt-5 font-serif text-xl font-bold text-slate-950">
+                      {item.title}
+                    </h3>
+
+                    <p className="mt-3 text-sm leading-7 text-slate-600">
+                      {item.text}
+                    </p>
+                  </motion.article>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* HOW GROWTH PARTNERS CONTRIBUTE */}
+      <section className="bg-white py-12 sm:py-16">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+
+          <div className="max-w-3xl">
+            <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#8d6a2d]">
+              Contribution
+            </p>
+
+            <h2 className="mt-4 font-serif text-3xl font-bold leading-tight tracking-[-0.025em] text-slate-950 sm:text-4xl lg:text-5xl">
+              How Growth Partners Contribute
+            </h2>
+          </div>
+
+          <div className="mt-12 grid gap-5 lg:grid-cols-2">
+            {contributionSteps.map((step) => {
+              const Icon = step.icon;
+
+              return (
+                <article
+                  key={step.number}
+                  className={`rounded-[1.75rem] border ${CARD_BORDER} ${CARD_BG} p-7 shadow-sm sm:p-8`}
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="font-serif text-4xl text-[#7d9a67]">
+                      {step.number}
+                    </span>
+
+                    <div className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#7d9a67] shadow-sm">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                  </div>
+
+                  <h3 className="mt-6 font-serif text-2xl font-bold leading-tight tracking-[-0.02em] text-slate-950">
+                    {step.title}
+                  </h3>
+
+                  <p className="mt-4 text-sm leading-7 text-slate-600">
+                    {step.intro}
+                  </p>
+
+                  {step.items.length > 0 ? (
+                    <div className="mt-5 grid gap-2 sm:grid-cols-2">
+                      {step.items.map((item) => (
+                        <div
+                          key={item}
+                          className={`flex items-start gap-2 rounded-xl border ${CARD_BORDER} bg-white px-3 py-2.5 text-sm leading-5 text-slate-700`}
+                        >
+                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#7d9a67]" />
+                          {item}
+                        </div>
+                      ))}
+                    </div>
+                  ) : null}
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* GROWTH PARTNER BENEFITS */}
+      <section className="bg-white py-12 sm:py-16">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+
+          <div className="max-w-3xl">
+            <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#8d6a2d]">
+              Value for both sides
+            </p>
+
+            <h2 className="mt-4 font-serif text-3xl font-bold leading-tight tracking-[-0.025em] text-slate-950 sm:text-4xl lg:text-5xl">
+              Growth Partner Benefits
+            </h2>
+
+            <p className="mt-5 text-base leading-8 text-slate-600">
+              CHP believes that successful partnerships should create value
+              for both sides.
+            </p>
+
+            <p className="mt-2 text-sm leading-7 text-slate-600">
+              Depending on the applicable partnership agreement, Growth
+              Partners may receive benefits such as:
+            </p>
+          </div>
+
+          <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-5">
+            {benefits.map((item) => {
+              const Icon = item.icon;
+
+              return (
+                <motion.article
+                  key={item.title}
+                  whileHover={{ y: -4 }}
+                  className={`rounded-[1.5rem] border ${CARD_BORDER} ${CARD_BG} p-6 shadow-sm`}
+                >
+                  <div className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#7d9a67] shadow-sm">
+                    <Icon className="h-5 w-5" />
+                  </div>
+
+                  <h3 className="mt-5 font-serif text-xl font-bold text-slate-950">
+                    {item.title}
+                  </h3>
+
+                  <p className="mt-3 text-sm leading-7 text-slate-600">
+                    {item.text}
+                  </p>
+                </motion.article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* WHAT CHP PROVIDES */}
+      <section className="bg-[#f7f7f5] py-12 sm:py-16">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+
+          <div
+            className={`rounded-[2rem] border ${CARD_BORDER} ${CARD_BG} p-8 sm:p-10 lg:p-12`}
+          >
+            <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#8d6a2d]">
+              CHP support
+            </p>
+
+            <h2 className="mt-4 font-serif text-3xl font-bold leading-tight tracking-[-0.025em] text-slate-950 sm:text-4xl lg:text-5xl">
+              What CHP Provides
+            </h2>
+
+            <p className="mt-5 max-w-3xl text-base leading-8 text-slate-600">
+              CHP works with Growth Partners by providing:
+            </p>
+
+            <div className="mt-9 grid gap-x-8 gap-y-3 sm:grid-cols-2">
+              {whatChpProvides.map((item) => (
+                <div
+                  key={item}
+                  className="flex gap-3 border-b border-slate-200 py-3 text-sm leading-6 text-slate-700"
+                >
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#7d9a67]" />
+                  <span>{item}</span>
+                </div>
+              ))}
+            </div>
+
+            <p className="mt-8 text-sm leading-7 text-slate-600">
+              The MoU specifically provides for coordination between the
+              Growth Partner and CHP regarding marketing materials and
+              outreach plans.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* WHAT WE EXPECT */}
+      <section className="bg-white py-12 sm:py-16">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+          <div className="max-w-3xl">
+            <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#8d6a2d]">
+              Active participation
+            </p>
+
+            <h2 className="mt-4 font-serif text-3xl font-bold leading-tight tracking-[-0.025em] text-slate-950 sm:text-4xl lg:text-5xl">
+              What We Expect From Our Growth Partners
+            </h2>
+
+            <p className="mt-5 text-base leading-8 text-slate-600">
+              A successful Growth Partner relationship depends on active
+              participation. Partners are expected to:
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {expectations.map((item) => (
+              <div
+                key={item}
+                className={`rounded-2xl border ${CARD_BORDER} ${CARD_BG} p-5 text-sm font-medium leading-6 text-slate-700`}
+              >
+                <CheckCircle2 className="mb-3 h-5 w-5 text-[#7d9a67]" />
+                {item}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* YOUR NETWORK */}
+      <section className="bg-[#f7f7f5] py-12 sm:py-16">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+          <div className="max-w-3xl">
+            <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#8d6a2d]">
+              Network opportunity
+            </p>
+
+            <h2 className="mt-4 font-serif text-3xl font-bold leading-tight tracking-[-0.025em] text-slate-950 sm:text-4xl lg:text-5xl">
+              Your Network Can Become a Himalayan Opportunity
+            </h2>
+
+            <p className="mt-5 text-base leading-8 text-slate-600">
+              You may already know people who are looking for a Himalayan
+              opportunity. Your introduction could become the beginning of a
+              new CHP partnership.
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {networkOpportunities.map((item) => (
+              <div
+                key={item}
+                className={`group rounded-[1.25rem] border ${CARD_BORDER} ${CARD_BG} p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg`}
+              >
+                <Mountain className="h-5 w-5 text-[#7d9a67]" />
+
+                <p className="mt-5 text-sm font-semibold leading-6">{item}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* APPLICATION */}
+      <section
+        id="apply-partner"
+        className="scroll-mt-20 bg-[#f7f7f5] py-12 sm:py-16"
+      >
+        <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
+
+          <div className="grid gap-10 lg:grid-cols-5 lg:items-start">
+
+            <div className="lg:col-span-2 lg:sticky lg:top-40">
+              <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#8d6a2d]">
+                Become a CHP Growth Partner
+              </p>
+
+              <h2 className="mt-4 font-serif text-3xl font-bold leading-tight tracking-[-0.025em] text-slate-950 sm:text-4xl lg:text-5xl">
+                Become a CHP Growth Partner
+              </h2>
+
+              <p className="mt-5 text-sm leading-7 text-slate-600">
+                The CHP Growth Partnership Program is designed for
+                individuals, entrepreneurs, business professionals,
+                organizations, referral partners and community leaders who
+                want to participate in the growth of the CHP Himalayan
+                Ecosystem.
+              </p>
+
+              <div className="mt-8 space-y-3">
+                {[
+                  "Partner with CHP",
+                  "Create Opportunities",
+                  "Grow Together",
+                ].map((item) => (
+                  <div
+                    key={item}
+                    className="flex items-center gap-3 text-sm text-slate-600"
+                  >
+                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#7d9a67]">
+                      <Check className="h-4 w-4" />
+                    </span>
+
+                    {item}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="lg:col-span-3">
+              {formSubmitted ? (
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.97 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  className={`rounded-[2rem] border ${CARD_BORDER} ${CARD_BG} p-10 text-center sm:p-14`}
+                >
+                  <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-white text-[#7d9a67] shadow-sm">
+                    <CheckCircle2 className="h-9 w-9" />
+                  </div>
+
+                  <h3 className="mt-6 font-serif text-3xl font-bold text-slate-950">
+                    Application received.
+                  </h3>
+
+                  <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-slate-600">
+                    Thank you for your interest in joining CHP as a Growth
+                    Partner. Our team can review your inquiry and connect with
+                    you regarding the applicable partnership framework.
+                  </p>
+
+                  <button
+                    onClick={() => setFormSubmitted(false)}
+                    className="mt-7 text-sm font-semibold text-[#7d9a67] hover:underline"
+                  >
+                    Submit another inquiry
+                  </button>
+                </motion.div>
+              ) : (
+                <form
+                  onSubmit={handleSubmit}
+                  className={`rounded-[2rem] border ${CARD_BORDER} ${CARD_BG} p-6 shadow-sm sm:p-9`}
+                >
+                  <div className="mb-8">
+                    <h3 className="font-serif text-2xl font-bold tracking-[-0.02em] sm:text-3xl">
+                      Partner with CHP
+                    </h3>
+
+                    <p className="mt-2 text-sm text-slate-600">
+                      Share your network, expertise, business relationships or
+                      market reach.
+                    </p>
+                  </div>
+
+                  <div className="grid gap-5 sm:grid-cols-2">
+
+                    <Field label="Full Name *">
+                      <input
+                        required
+                        type="text"
+                        placeholder="Your name"
+                        value={formData.name}
+                        onChange={(e) =>
+                          setFormData({
+                            ...formData,
+                            name: e.target.value,
+                          })
+                        }
+                        className="form-input font-sans"
+                      />
+                    </Field>
+
+                    <Field label="Email Address *">
+                      <input
+                        required
+                        type="email"
+                        placeholder="you@example.com"
+                        value={formData.email}
+                        onChange={(e) =>
+                          setFormData({
+                            ...formData,
+                            email: e.target.value,
+                          })
+                        }
+                        className="form-input font-sans"
+                      />
+                    </Field>
+
+                    <Field label="Phone / WhatsApp Number *">
+                      <input
+                        required
+                        type="tel"
+                        placeholder="+91 00000 00000"
+                        value={formData.phone}
+                        onChange={(e) =>
+                          setFormData({
+                            ...formData,
+                            phone: e.target.value,
+                          })
+                        }
+                        className="form-input font-sans"
+                      />
+                    </Field>
+
+                    <Field label="City / Base Location *">
+                      <input
+                        required
+                        type="text"
+                        placeholder="Your city"
+                        value={formData.city}
+                        onChange={(e) =>
+                          setFormData({
+                            ...formData,
+                            city: e.target.value,
+                          })
+                        }
+                        className="form-input font-sans"
+                      />
+                    </Field>
+
+                    <Field label="Preferred Partnership Area">
+                      <select
+                        value={formData.interest}
+                        onChange={(e) =>
+                          setFormData({
+                            ...formData,
+                            interest: e.target.value,
+                          })
+                        }
+                        className="form-input font-sans"
+                      >
+                        <option>
+                          Business & Professional Network
+                        </option>
+                        <option>
+                          Marketing & Digital Promotion
+                        </option>
+                        <option>Travel & Tourism</option>
+                        <option>
+                          Community & Network Development
+                        </option>
+                        <option>
+                          Cottage / Facility Referrals
+                        </option>
+                        <option>
+                          Entrepreneurship / Business Collaboration
+                        </option>
+                        <option>Other</option>
+                      </select>
+                    </Field>
+
+                    <div className="sm:col-span-1" />
+                  </div>
+
+                  <Field
+                    label="Tell us about your network, expertise or partnership interest"
+                    className="mt-5"
+                  >
+                    <textarea
+                      rows={5}
+                      placeholder="Tell us about your network, business background, market reach or the opportunity you would like to explore..."
+                      value={formData.message}
+                      onChange={(e) =>
+                        setFormData({
+                          ...formData,
+                          message: e.target.value,
+                        })
+                      }
+                      className="form-input font-sans resize-none"
+                    />
+                  </Field>
+
+                  {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
+                  <button
+                    type="submit" disabled={loading}
+                    className="group mt-6 flex w-full items-center justify-center gap-3 rounded-2xl bg-[#f3c96b] px-6 py-4 text-sm font-bold text-slate-900 transition hover:bg-[#ffe09a]"
+                  >
+                    <Send className="h-4 w-4" />
+                    Submit Growth Partner Inquiry
+                    <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+                  </button>
+                </form>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FINAL CTA */}
+      <section className="bg-white py-12 sm:py-16">
+        <div className="mx-auto max-w-5xl px-5 text-center sm:px-8">
+
+          <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#8d6a2d]">
+            People. Partnerships. Possibilities.
+          </p>
+
+          <h2 className="mt-5 font-serif text-3xl font-bold leading-tight tracking-[-0.025em] sm:text-4xl lg:text-5xl">
+            Ready to Grow with CHP?
+          </h2>
+
+          <a
+            href="#apply-partner"
+            className="mt-9 inline-flex items-center gap-3 rounded-full bg-[#f3c96b] px-7 py-4 text-sm font-bold text-slate-900 transition hover:bg-[#ffe09a]"
+          >
+            Become a CHP Growth Partner
+            <ArrowRight className="h-4 w-4" />
+          </a>
+
+          <div className="mt-10 flex justify-center">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-2 rounded-full border border-green-900 bg-white px-5 py-2.5 text-sm font-semibold text-green-900 shadow-sm transition-all duration-200 hover:bg-green-900 hover:text-white"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              Back to Home
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <style jsx global>{`
+        .form-input {
+          width: 100%;
+          border-radius: 0.9rem;
+          border: 1px solid #dfe9e3;
+          background: white;
+          padding: 0.85rem 1rem;
+          color: #14231f;
+          outline: none;
+          font-size: 0.875rem;
+          transition:
+            border-color 180ms ease,
+            background 180ms ease,
+            box-shadow 180ms ease;
+        }
+
+        .form-input::placeholder {
+          color: #9aa7a1;
+        }
+
+        .form-input:focus {
+          border-color: #7d9a67;
+          background: white;
+          box-shadow: 0 0 0 3px rgba(125, 154, 103, 0.1);
+        }
+
+        .form-input option {
+          color: #14231f;
+          background: white;
+        }
+      `}</style>
+    </div>
+  );
+}
+
+function Field({
+  label,
+  children,
+  className = "",
+}: {
+  label: string;
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <div className={className}>
+      <label className="mb-2 block text-[11px] font-bold uppercase tracking-[0.16em] text-slate-600">
+        {label}
+      </label>
+
+      {children}
+    </div>
+  );
+}

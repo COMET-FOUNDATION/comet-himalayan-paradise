@@ -188,6 +188,9 @@ export async function POST(request: Request) {
   const validated = validateBody(body);
   if ("error" in validated) return Response.json({ message: validated.error }, { status: 400 });
 
+  // Use the same build-time preview flag as Holiday Camp. Never forward test enquiries.
+  if (process.env.CHP_CAMP_PREVIEW === "true") return Response.json({ preview: true });
+
   const backendUrl = process.env.CHP_BOOKING_API_URL;
   const bookingKey = process.env.CHP_BOOKING_API_KEY;
   const saved = await saveEnquiryBody(raw, "trek-enquiries");

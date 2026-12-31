@@ -6,7 +6,7 @@ import { siteEmails } from "@/lib/siteContact";
 
 const footerLinks = {
   Explore: [
-    { href: "/enclave", label: "CHP Enclave" },
+    { href: "/chp-enclave", label: "CHP Enclave" },
     { href: "/gateways", label: "Associate with CHP" },
     { href: "/camps", label: "Holiday Camps" },
     { href: "/treks", label: "Himalayan Treks" },
@@ -18,8 +18,8 @@ const footerLinks = {
     { href: "/second-home", label: "Second Home" },
     { href: "/facilities", label: "Facilities" },
     { href: "/purpose-driven-space", label: "Purpose Driven Space" },
-    { href: "/business-investment", label: "Business & Investment" },
-    { href: "/growth-partner", label: "CHP Growth Partner" },
+    { href: "/dream-spaces", label: "Dream Spaces & Business Facilities" },
+    { href: "/business-opportunities", label: "CHP Business Opportunities" },
     { href: "/comet-educational-services", label: "Comet Educational Services" },
     { href: "/sanaatan-isht-dev-sthal", label: "Sanatan Dev Sthal" },
   ],
