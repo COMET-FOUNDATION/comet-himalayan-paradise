@@ -136,6 +136,362 @@ function Closing({ heading, cta }: { heading: string; cta?: string }) {
 }
 
 const panelClass = "mx-auto max-w-6xl px-4 py-12 sm:px-8 sm:py-16";
+
+// Source: the supplied ten-page CHP Plot Investment plan PDF, including its image-only investment table.
+const investmentPlan = {
+  "projects": [
+    "Friends Only Enclave",
+    "Floral Paradise",
+    "Fruit Orchard",
+    "Vineyard Commune",
+    "Herbal World",
+    "Bonsai World",
+    "NRI Commune",
+    "C1 Officers Enclave"
+  ],
+  "groups": [
+    {
+      "heading": "01 | Investment & Cash Repayment",
+      "rows": [
+        [
+          "Initial investment",
+          "₹5,00,000",
+          "₹10,00,000",
+          "₹15,00,000",
+          "₹20,00,000"
+        ],
+        [
+          "Cash repayment (50%)",
+          "₹2,50,000",
+          "₹5,00,000",
+          "₹7,50,000",
+          "₹10,00,000"
+        ],
+        [
+          "Repayment tenure",
+          "2 years",
+          "2.5 years",
+          "3.5 years",
+          "4 years"
+        ],
+        [
+          "Net investment after cash repayment",
+          "₹2,50,000",
+          "₹5,00,000",
+          "₹7,50,000",
+          "₹10,00,000"
+        ]
+      ]
+    },
+    {
+      "heading": "02 | Land Allocation & Benefits",
+      "rows": [
+        [
+          "Total plot area under 50% sharing",
+          "2,500 sqft",
+          "5,500 sqft",
+          "8,500 sqft",
+          "11,500 sqft"
+        ],
+        [
+          "Effective 50% land share",
+          "1,250 sqft",
+          "2,750 sqft",
+          "4,250 sqft",
+          "5,750 sqft"
+        ],
+        [
+          "Current land rate per sqft",
+          "₹599",
+          "₹599",
+          "₹599",
+          "₹599"
+        ],
+        [
+          "Value of 50% plot share",
+          "₹7,48,750",
+          "₹16,47,250",
+          "₹25,45,750",
+          "₹34,44,250"
+        ],
+        [
+          "Effective discount on current land rate",
+          "66.61%",
+          "69.65%",
+          "70.54%",
+          "70.97%"
+        ]
+      ]
+    },
+    {
+      "heading": "03 | Projected Financial Returns",
+      "rows": [
+        [
+          "Total projected investment value",
+          "₹9,98,750",
+          "₹21,47,250",
+          "₹32,95,750",
+          "₹44,44,250"
+        ],
+        [
+          "Potential net gain",
+          "₹4,98,750",
+          "₹11,47,250",
+          "₹17,95,750",
+          "₹24,44,250"
+        ],
+        [
+          "Total value as % of investment",
+          "199.75%",
+          "214.73%",
+          "219.72%",
+          "222.21%"
+        ],
+        [
+          "Investment value multiplier",
+          "2.00x",
+          "2.15x",
+          "2.20x",
+          "2.22x"
+        ],
+        [
+          "Net ROI",
+          "99.75%",
+          "114.73%",
+          "119.72%",
+          "122.21%"
+        ]
+      ]
+    }
+  ],
+  "summaries": [
+    [
+      "IP1",
+      "₹5,00,000",
+      "99.75%",
+      "2 years"
+    ],
+    [
+      "IP2",
+      "₹10,00,000",
+      "114.73%",
+      "2.5 years"
+    ],
+    [
+      "IP3",
+      "₹15,00,000",
+      "119.72%",
+      "3.5 years"
+    ],
+    [
+      "IP4",
+      "₹20,00,000",
+      "122.21%",
+      "4 years"
+    ]
+  ],
+  "support": [
+    {
+      "heading": "Hospitality & Dining",
+      "items": [
+        "CHP Food Court",
+        "Cliff-edge restaurant",
+        "Destination Wedding"
+      ]
+    },
+    {
+      "heading": "Wellness & Discovery",
+      "items": [
+        "Yoga Studio",
+        "Cosmic Viewpoint",
+        "Pyramid Villa"
+      ]
+    },
+    {
+      "heading": "Adventure, fun & sports",
+      "items": [
+        "CHP Holiday camp",
+        "Himalayan adventure Club",
+        "Gravity slide",
+        "CHP Sports Centre"
+      ]
+    },
+    {
+      "heading": "Learning & creativity",
+      "items": [
+        "Creative Mind Studio",
+        "STEM Lab",
+        "Himalayan Film Studio",
+        "Himalayan Boarding School"
+      ]
+    }
+  ],
+  "advantages": [
+    "Himalayan Location Advantage.",
+    "A serene atmosphere fostering spiritual growth and holistic wellness.",
+    "Strategically located with good accessibility and mobile network connectivity.",
+    "Part of CHP Integrated Ecosystem",
+    "Rapidly Increasing Urban demand for CHP kind of environment and services.",
+    "A First-of-Its-Kind Approach to Himalayan Dream Space Ownership.",
+    "Community trust and local government authority support."
+  ],
+  "market": [
+    "Students, Educational Institutions, Corporate & Professional Groups",
+    "Families & Urban Dwellers for vacation",
+    "Summer Camp guests and Homestay guests.",
+    "Pilgrims & Cultural Travelers",
+    "Wellness Seekers & Retreat Planners",
+    "Domestic & International Tourists and Adventure seekers",
+    "Event & Destination celebration Planners"
+  ],
+  "revenue": [
+    "Entry tickets for different commercial facilities",
+    "Food & Beverage",
+    "Partnered programs for group bookings.",
+    "Adventure Sports, Outdoor Activities & Indoor sports activities",
+    "Remote Work, corporate workshops/executive meetings",
+    "Events, Celebrations & Experiences",
+    "Off-Season Programs: Homestay rental, wellness & Spiritual Programs.",
+    "Collaborations with educational institutes, adventure brands, corporates, business houses & medical tourism companies.",
+    "Guided Tours Services"
+  ],
+  "links": [
+    [
+      "Playbook",
+      "https://drive.google.com/file/d/1xOK1JQYgwUI19v_ZkSuHWnVIey3vyHpS/view?usp=sharing"
+    ],
+    [
+      "Image Gallery",
+      "https://www.thehimalayancamp.com/gallery"
+    ],
+    [
+      "Location 1",
+      "https://youtu.be/DoQSougDiA0?si=xvu8lhd81zmnJwz0"
+    ],
+    [
+      "Location 2",
+      "https://youtu.be/vZqZk08-Kbc?si=gKOlsSaj5_wNo13K"
+    ],
+    [
+      "Location 3",
+      "https://youtu.be/GyUcgB0GF1M?si=8HSXUcIP6L2NUrqY"
+    ],
+    [
+      "Location 4",
+      "https://youtu.be/RFgnRZ-6ih8?si=H1TtSWw5N5YmqAGm"
+    ],
+    [
+      "Location 5",
+      "https://youtu.be/ZOQavlcFBq8?si=R8C_J8EgJJYx6Rtr"
+    ]
+  ],
+  "enclave": [
+    [
+      "Community living",
+      "Common gardens, campfire areas, kitchen and community infrastructure."
+    ],
+    [
+      "Managed services",
+      "Security, landscaping, housekeeping and advertised utility support."
+    ],
+    [
+      "Homestay & Rental Opportunity",
+      "CHP can run homestay and rental services in profit sharing model."
+    ]
+  ]
+} as const;
+
+function PlotInvestmentPlan() {
+  return (
+    <section className={panelClass}>
+      <div className="mx-auto max-w-3xl text-center">
+        <span aria-hidden="true" className="inline-flex rounded-full border border-emerald-900/15 bg-emerald-900/5 px-4 py-1.5 font-semibold tracking-widest text-emerald-950">03.</span>
+        <h2 className="mt-4 font-serif text-3xl leading-tight text-emerald-950 sm:text-4xl">CHP Himalayan Paradise Plot Investment Plans</h2>
+      </div>
+      <section className="mt-10">
+        <ListCard heading="Applicable Projects" description="CHP Dream Spaces, themed communities Built Around Shared Passions, Interests & Lifestyles. Projects covered in this investment plan" items={investmentPlan.projects} />
+      </section>
+      <section className="mt-12">
+        <h3 className="font-serif text-3xl text-emerald-950 sm:text-4xl">Investment Plans</h3>
+        <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+          {investmentPlan.summaries.map(([id, amount, roi, term]) => (
+            <article key={id} className="rounded-xl border border-stone-200 bg-white p-4 shadow-sm sm:p-5">
+              <span className="text-xs font-semibold tracking-widest text-[#a3572b]">{id}</span>
+              <p className="mt-2 text-xl font-semibold text-emerald-950 sm:text-2xl">{amount}</p>
+              <p className="mt-3 text-xs font-medium text-stone-600">Projected ROI | tenure</p>
+              <p className="mt-1 text-sm text-stone-800">{roi} | {term}</p>
+            </article>
+          ))}
+        </div>
+        <div className="mt-6 overflow-x-auto rounded-2xl border border-stone-200 bg-white shadow-sm" tabIndex={0} role="region" aria-label="Investment plans comparison">
+          <table className="w-full min-w-[820px] border-collapse text-left text-sm">
+            <thead className="bg-emerald-950 text-white">
+              <tr>
+                <th scope="col" className="p-4 font-semibold">Investment details</th>
+                {investmentPlan.summaries.map(([id]) => <th key={id} scope="col" className="p-4 text-right font-semibold">{id}</th>)}
+              </tr>
+            </thead>
+            {investmentPlan.groups.map(({ heading, rows }) => (
+              <tbody key={heading}>
+                <tr className="bg-emerald-900/8"><th colSpan={5} scope="colgroup" className="p-4 font-semibold text-emerald-950">{heading}</th></tr>
+                {rows.map(([label, ...values], index) => (
+                  <tr key={label} className={index % 2 ? "bg-stone-50" : "bg-white"}>
+                    <th scope="row" className="border-t border-stone-100 p-3 font-medium text-stone-700">{label}</th>
+                    {values.map((value, i) => <td key={i} className="whitespace-nowrap border-t border-stone-100 p-3 text-right tabular-nums text-stone-800">{value}</td>)}
+                  </tr>
+                ))}
+              </tbody>
+            ))}
+          </table>
+        </div>
+      </section>
+      <section className="mt-12">
+        <h3 className="font-serif text-3xl text-emerald-950">Supporting Projects</h3>
+        <p className="mt-3 max-w-3xl leading-7 text-stone-600">These integrated CHP business facilities can contribute directly to the financial returns of participating Dream Space projects.</p>
+        <div className="mt-6 grid gap-5 md:grid-cols-2">
+          {investmentPlan.support.map(({ heading, items }) => <ListCard key={heading} heading={heading} items={items} />)}
+        </div>
+        <p className="mt-6 leading-7 text-stone-600">CHP offers business partnership models for these commercial facilities. Connect us to explore the opportunities</p>
+      </section>
+      <div className="mt-12 grid gap-5 lg:grid-cols-2">
+        <ListCard heading="Strategical Advantage" items={investmentPlan.advantages} />
+        <ListCard heading="Target Market Opportunity" description="Multiple Growth Drivers. One Scalable Investment Ecosystem." items={investmentPlan.market} />
+        <div className="lg:col-span-2"><ListCard heading="Business Model - Revenue Streams" description="Our revenue streams include a holistic mix of hospitality, experiences, and partnerships." items={investmentPlan.revenue} /></div>
+      </div>
+      <section className="mt-12 rounded-2xl bg-emerald-950 px-6 py-9 text-center text-white sm:px-10">
+        <h3 className="font-serif text-2xl sm:text-3xl">Begin Your Himalayan Journey with CHP</h3>
+        <p className="mt-5 font-semibold">Ram Datt Bhatt, <a className="underline underline-offset-4" href="tel:+919949994989">+91 9949 9949 89</a></p>
+        <p className="mt-2"><a className="underline underline-offset-4" href="mailto:Himalayan.pradise@gmail.com">Himalayan.pradise@gmail.com</a></p>
+        <p className="mt-3 text-white/90">Founder &amp; Managing Director</p>
+        <p className="text-white/90">CHP LLP &amp; Comet Foundation</p>
+      </section>
+      <section className="mt-12">
+        <h3 className="font-serif text-3xl text-emerald-950">Useful Links</h3>
+        <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {investmentPlan.links.map(([label, href]) => (
+            <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="rounded-xl border border-emerald-900/15 bg-white px-5 py-4 font-semibold text-emerald-950 shadow-sm hover:bg-emerald-50">{label} <span aria-hidden="true" className="float-right">↗</span></a>
+          ))}
+        </div>
+      </section>
+      <section className="mt-12 grid items-start gap-8 rounded-2xl border border-stone-200 bg-white p-6 shadow-sm md:grid-cols-2 sm:p-8">
+        <a href="/images/chp-enclave-layout.jpg" target="_blank" rel="noopener noreferrer" className="mx-auto block max-w-sm">
+          <Image src="/images/chp-enclave-layout.jpg" alt="CHP Enclave Layout" width={993} height={1583} sizes="(max-width: 768px) 80vw, 384px" className="h-auto w-full rounded-xl" />
+        </a>
+        <div className="py-3">
+          <p className="text-xs font-semibold tracking-[.18em] text-[#a3572b]">CHP ENCLAVE</p>
+          <h3 className="mt-2 font-serif text-3xl text-emerald-950">Your second home above clouds</h3>
+          <p className="mt-4 leading-7 text-stone-600">A planned mountain community with cottage ownership, leisure and shared services.</p>
+          <div className="mt-6 space-y-6">
+            {investmentPlan.enclave.map(([heading, description]) => (
+              <div key={heading}><h4 className="font-semibold text-emerald-950">{heading}</h4><p className="mt-2 leading-7 text-stone-600">{description}</p></div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </section>
+  );
+}
+
 const tabs = [
   {
     id: "partners", label: "CHP Business Partnership",
@@ -163,11 +519,7 @@ const tabs = [
   },
   {
     id: "plot", label: "CHP Plot-Based Investment",
-    content: <section className={panelClass}>
-      <PanelHeading number="03" title="CHP Plot-Based Investment" tagline={copy.plot.tagline} intro={copy.plot.intro} />
-      <div className="mx-auto mt-10 max-w-4xl"><ListCard heading="Key Highlights" items={copy.plot.highlights} /></div>
-      <Closing heading={copy.plot.closing} />
-    </section>,
+    content: <PlotInvestmentPlan />,
   },
 ];
 
