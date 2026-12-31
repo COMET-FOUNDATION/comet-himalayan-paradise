@@ -115,13 +115,23 @@ function ListCard({ heading, items, description }: { heading: string; items: rea
   );
 }
 
-function PanelHeading({ number, title: heading, tagline, intro }: { number: string; title: string; tagline?: string; intro: string }) {
+const partnershipImages = {
+  business: "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/public/images/23208c14-1d7f-4885-bafb-052fca139bf4-chp-biz-partnership-under-500kb.webp",
+  growth: "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/ef39ec48-1b22-4b32-9fb6-83caf51fa84e-chp-growth-partnership-header-under-500kb.webp",
+};
+
+function PanelHeading({ number, title: heading, tagline, intro, image }: { number: string; title: string; tagline?: string; intro: string; image: string }) {
   return (
-    <div className="mx-auto max-w-3xl text-center">
-      <span aria-hidden="true" className="inline-flex rounded-full border border-emerald-900/15 bg-emerald-900/5 px-4 py-1.5 font-semibold tracking-widest text-emerald-950">{number}.</span>
-      <h2 className="mt-4 font-serif text-3xl leading-tight text-emerald-950 sm:text-4xl">{heading}</h2>
-      {tagline && <p className="mt-4 text-lg font-medium text-[#a3572b]">{tagline}</p>}
-      <p className="mt-5 text-base leading-8 text-stone-600">{intro}</p>
+    <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm lg:grid lg:grid-cols-[1fr_1.05fr] lg:items-stretch">
+      <div className="flex flex-col items-start justify-center p-6 sm:p-10">
+        <span aria-hidden="true" className="inline-flex rounded-full border border-emerald-900/15 bg-emerald-900/5 px-4 py-1.5 font-semibold tracking-widest text-emerald-950">{number}.</span>
+        <h2 className="mt-4 font-serif text-3xl leading-tight text-emerald-950 sm:text-4xl">{heading}</h2>
+        {tagline && <p className="mt-4 text-lg font-medium leading-relaxed text-[#a3572b]">{tagline}</p>}
+        <p className="mt-5 text-base leading-8 text-stone-600">{intro}</p>
+      </div>
+      <div className="relative aspect-[16/10] min-h-56 overflow-hidden bg-emerald-950 lg:aspect-auto lg:min-h-[320px]">
+        <Image src={image} alt={heading} fill sizes="(max-width: 1024px) 100vw, 48vw" className="object-cover object-center" />
+      </div>
     </div>
   );
 }
@@ -496,7 +506,7 @@ const tabs = [
   {
     id: "partners", label: "CHP Business Partnership",
     content: <section className={panelClass}>
-      <PanelHeading number="01" title="CHP Business Partnership" intro={copy.part.intro} />
+      <PanelHeading number="01" title="CHP Business Partnership" intro={copy.part.intro} image={partnershipImages.business} />
       <div className="mt-10 grid gap-5 lg:grid-cols-2">
         <ListCard heading="Business Areas" items={copy.part.areas} />
         <ListCard heading="What CHP Brings to the Partnership" items={copy.part.brings} />
@@ -508,7 +518,7 @@ const tabs = [
   {
     id: "growth", label: "CHP Growth Partnership",
     content: <section className={panelClass}>
-      <PanelHeading number="02" title="CHP Growth Partnership" tagline={copy.growth.tagline} intro={copy.growth.intro} />
+      <PanelHeading number="02" title="CHP Growth Partnership" tagline={copy.growth.tagline} intro={copy.growth.intro} image={partnershipImages.growth} />
       <div className="mt-10 grid gap-5 lg:grid-cols-2">
         <ListCard heading="How You Can Contribute" items={copy.growth.contribute} />
         <ListCard heading="Growth Partner Benefits" items={copy.growth.benefits} />
