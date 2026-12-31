@@ -64,16 +64,16 @@ export default function CHPEnclavePage() {
       <section id="layout-plan" aria-labelledby="plan-title" className="scroll-mt-16 bg-[#f8f7f3] px-5 py-12 text-center sm:py-16">
         <h2 id="plan-title" className="text-3xl font-bold text-slate-800 sm:text-4xl">CHP Enclave Layout Plan</h2>
         <p className="mx-auto mt-3 max-w-xl leading-relaxed text-slate-600">
-          See the cottages, paths, entrance and parking in this illustrated plan.
+          Explore the numbered cottages, shared facilities, entry and security. The colors show the status in the supplied layout illustration.
         </p>
         <a
-          href="/CHPEnclave2.png" target="_blank" rel="noopener noreferrer"
+          href="/images/chp-enclave-layout.jpg" target="_blank" rel="noopener noreferrer"
           className="group mx-auto mt-7 block max-w-xl rounded-2xl border border-stone-200 bg-white p-3 shadow-sm transition-shadow hover:shadow-md sm:p-5"
         >
           <Image
-            src="/CHPEnclave2.png"
-            alt="CHP Enclave illustration with cottage rows, paths, entrance, parking and watchman’s house"
-            width={1254} height={1254}
+            src="/images/chp-enclave-layout.jpg"
+            alt="CHP Enclave illustrated layout with numbered cottages, D1–D4, shared facilities, entry and color-coded legend"
+            width={993} height={1583}
             sizes="(max-width: 640px) 100vw, 536px"
             className="h-auto w-full rounded-lg object-contain"
           />
