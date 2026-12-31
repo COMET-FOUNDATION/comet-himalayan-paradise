@@ -122,17 +122,20 @@ const partnershipImages = {
 
 function PanelHeading({ number, title: heading, tagline, intro, image }: { number: string; title: string; tagline?: string; intro: string; image: string }) {
   return (
-    <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm lg:grid lg:grid-cols-[1fr_1.05fr] lg:items-stretch">
-      <div className="flex flex-col items-start justify-center p-6 sm:p-10">
-        <span aria-hidden="true" className="inline-flex rounded-full border border-emerald-900/15 bg-emerald-900/5 px-4 py-1.5 font-semibold tracking-widest text-emerald-950">{number}.</span>
-        <h2 className="mt-4 font-serif text-3xl leading-tight text-emerald-950 sm:text-4xl">{heading}</h2>
-        {tagline && <p className="mt-4 text-lg font-medium leading-relaxed text-[#a3572b]">{tagline}</p>}
-        <p className="mt-5 text-base leading-8 text-stone-600">{intro}</p>
+    <>
+      <div className="relative isolate flex min-h-[280px] w-full items-center justify-center overflow-hidden bg-emerald-950 px-5 py-12 text-center text-white sm:min-h-[400px] lg:min-h-[440px]">
+        <Image src={image} alt={heading} fill sizes="100vw" className="-z-20 object-cover object-center" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-b from-black/40 via-black/30 to-black/65" />
+        <div className="mx-auto max-w-4xl">
+          <span aria-hidden="true" className="inline-flex rounded-full border border-white/40 bg-black/20 px-4 py-1.5 font-semibold tracking-widest text-white">{number}.</span>
+          <h2 className="mt-4 font-serif text-3xl leading-tight text-white drop-shadow-md sm:text-5xl">{heading}</h2>
+          {tagline && <p className="mt-4 text-lg font-medium leading-relaxed text-white/95 drop-shadow-md sm:text-xl">{tagline}</p>}
+        </div>
       </div>
-      <div className="relative aspect-[16/10] min-h-56 overflow-hidden bg-emerald-950 lg:aspect-auto lg:min-h-[320px]">
-        <Image src={image} alt={heading} fill sizes="(max-width: 1024px) 100vw, 48vw" className="object-cover object-center" />
+      <div className="bg-white px-5 py-10 text-center sm:px-8 sm:py-14">
+        <p className="mx-auto max-w-4xl text-base leading-8 text-stone-600">{intro}</p>
       </div>
-    </div>
+    </>
   );
 }
 
@@ -505,27 +508,31 @@ function PlotInvestmentPlan() {
 const tabs = [
   {
     id: "partners", label: "CHP Business Partnership",
-    content: <section className={panelClass}>
+    content: <>
       <PanelHeading number="01" title="CHP Business Partnership" intro={copy.part.intro} image={partnershipImages.business} />
+      <section className={panelClass}>
       <div className="mt-10 grid gap-5 lg:grid-cols-2">
         <ListCard heading="Business Areas" items={copy.part.areas} />
         <ListCard heading="What CHP Brings to the Partnership" items={copy.part.brings} />
         <div className="lg:col-span-2"><ListCard heading="Key advantages to CHP business partners" items={copy.part.advantages} description={copy.part.advantagesIntro} /></div>
       </div>
       <Closing heading={copy.part.closing} cta={copy.part.cta} />
-    </section>,
+      </section>
+    </>,
   },
   {
     id: "growth", label: "CHP Growth Partnership",
-    content: <section className={panelClass}>
+    content: <>
       <PanelHeading number="02" title="CHP Growth Partnership" tagline={copy.growth.tagline} intro={copy.growth.intro} image={partnershipImages.growth} />
+      <section className={panelClass}>
       <div className="mt-10 grid gap-5 lg:grid-cols-2">
         <ListCard heading="How You Can Contribute" items={copy.growth.contribute} />
         <ListCard heading="Growth Partner Benefits" items={copy.growth.benefits} />
       </div>
       <p className="mx-auto mt-8 max-w-3xl text-center leading-7 text-stone-600">{copy.growth.terms}</p>
       <Closing heading={copy.growth.closing} cta={copy.growth.cta} />
-    </section>,
+      </section>
+    </>,
   },
   {
     id: "plot", label: "CHP Plot-Based Investment",
