@@ -466,7 +466,7 @@ function PlotInvestmentPlan() {
         <p className="text-white/90">CHP LLP &amp; Comet Foundation</p>
       </section>
       <section className="mt-12">
-        <h3 className="font-serif text-3xl text-emerald-950">Useful Links</h3>
+        <h3 className="font-serif text-3xl text-emerald-950">CHP Resources &amp; Location Views</h3>
         <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {investmentPlan.links.map(([label, href]) => (
             <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="rounded-xl border border-emerald-900/15 bg-white px-5 py-4 font-semibold text-emerald-950 shadow-sm hover:bg-emerald-50">{label} <span aria-hidden="true" className="float-right">↗</span></a>
