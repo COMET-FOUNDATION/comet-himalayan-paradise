@@ -6,12 +6,13 @@ import { motion } from "framer-motion";
 import { Star, Quote, ArrowRight } from "lucide-react";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { testimonials } from "@/data/testimonials";
+import { GuestFeedback } from "./GuestFeedback";
 
 export function Testimonials() {
   const featured = testimonials.slice(0, 3);
 
   return (
-    <section className="py-14 lg:py-20 bg-stone-50">
+    <section id="guest-feedback" className="scroll-mt-16 py-14 lg:py-20 bg-stone-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="Testimonials"
@@ -69,7 +70,7 @@ export function Testimonials() {
           ))}
         </div>
 
-        <div className="mt-12 text-center">
+        <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
           <Link
             href="/testimonials"
             className="inline-flex items-center gap-2 bg-green-900 hover:bg-green-800 text-white font-semibold text-sm px-8 py-3.5 rounded-full transition-all duration-200 hover:shadow-lg hover:shadow-green-900/25 hover:-translate-y-0.5"
@@ -77,6 +78,7 @@ export function Testimonials() {
             Show All
             <ArrowRight className="w-4 h-4" />
           </Link>
+          {process.env.CHP_FEEDBACK_PREVIEW === "true" && <GuestFeedback />}
         </div>
       </div>
     </section>

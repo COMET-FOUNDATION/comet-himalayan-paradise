@@ -11,6 +11,8 @@ const nextConfig: NextConfig = {
   // Netlify exposes the deploy context at build time. Preview camp requests
   // run the same validation without writing to the shared bookings database.
   env: {
+    CHP_FEEDBACK_PREVIEW: String(process.env.CONTEXT === "deploy-preview" ||
+      process.env.CONTEXT === "branch-deploy"),
     CHP_CAMP_PREVIEW: String(process.env.CONTEXT === "deploy-preview" ||
       process.env.CONTEXT === "branch-deploy" || process.env.VERCEL_ENV === "preview"),
   },
