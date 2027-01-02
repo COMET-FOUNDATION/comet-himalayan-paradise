@@ -117,7 +117,7 @@ export function WhyCHP() {
 
         <div className="mt-12 text-center">
           <Link
-            href="/why-chp"
+            href="/chp-enclave#why-chp"
             className="inline-flex items-center gap-2 bg-[#1b4332] hover:bg-[#143225] text-white font-semibold text-sm px-8 py-3.5 rounded-full transition-all duration-200 hover:shadow-lg hover:shadow-green-950/25 hover:-translate-y-0.5"
           >
             All Driving factors &gt;&gt;

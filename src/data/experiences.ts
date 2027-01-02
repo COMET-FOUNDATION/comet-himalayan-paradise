@@ -21,7 +21,7 @@ export const experiences: Experience[] = [
     duration: "1–5 Days",
     category: "culture",
     highlights: [
-      "Homestays with Kumaoni families",
+      "Mountain homestays",
       "Heritage stone cottages",
       "Riverside & meadow camps",
       "Flexible short & long stays",

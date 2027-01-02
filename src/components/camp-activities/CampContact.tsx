@@ -45,8 +45,13 @@ function Field({ label, optional, children }: { label: string; optional?: boolea
   );
 }
 
-export default function CampContact({ data, onChange, preview }: {
+function followingDay(start: string) {
+  return new Date(Date.parse(start) + 86_400_000).toISOString().slice(0, 10);
+}
+
+export default function CampContact({ data, onChange, preview, trek }: {
   data: Contact; onChange: (data: Contact) => void; preview: boolean;
+  trek?: { method: string; onMethodChange: (value: string) => void };
 }) {
   function field(key: keyof Contact) {
     return {
@@ -58,6 +63,7 @@ export default function CampContact({ data, onChange, preview }: {
         const value = e.target.value;
         const next = { ...data, [key]: value };
         if (key === "arrivalDate" && (!value || data.departureDate < value)) next.departureDate = "";
+        if (trek && key === "arrivalDate" && data.departureDate === value) next.departureDate = "";
         onChange(next);
       },
     };
@@ -68,6 +74,10 @@ export default function CampContact({ data, onChange, preview }: {
       ...data, name: "Asha Verma", phone: "0000000000", email: "asha@example.com",
       city: "Hyderabad", country: "India", age: "28", arrivalDate: data.arrivalDate || todayInIndia(),
       groupType: data.groupType || "Friends",
+      ...(trek && {
+        departureDate: data.departureDate || followingDay(data.arrivalDate || todayInIndia()),
+        photoIdType: data.photoIdType || "Passport",
+      }),
     });
   }
 
@@ -86,6 +96,7 @@ export default function CampContact({ data, onChange, preview }: {
       <p className="mb-5 flex items-start gap-2.5 rounded-xl bg-[#edf5f1] px-3.5 py-3 text-[13px] leading-5 text-chp-forest">
         <ShieldCheck size={18} className="mt-0.5 shrink-0" aria-hidden />
         {preview ? "* Preview only. Use sample details. CHP won’t save this request, contact you or take payment."
+          : trek ? "CHP uses these details to plan your treks and contact you about your enquiry."
           : "CHP uses these details to plan your visit and contact you on WhatsApp about this booking."}
       </p>
       <fieldset className="min-w-0">
@@ -112,7 +123,9 @@ export default function CampContact({ data, onChange, preview }: {
         {data.bookingType !== "Individual" && (
           <div className="mt-4 space-y-4 rounded-xl bg-[#f8f8f4] p-4">
             {batch && <p className="text-sm leading-5 text-chp-forest">
-              <strong>Batch booking</strong> · Reserve an entire batch for at least {BATCH_MINIMUM} people. CHP reviews these requests first.
+              <strong>Batch booking</strong> · {trek
+                ? `Plan a trek for at least ${BATCH_MINIMUM} people.`
+                : `Reserve an entire batch for at least ${BATCH_MINIMUM} people. CHP reviews these requests first.`}
             </p>}
             <div className="grid grid-cols-2 gap-4">
               <Field label="Adults">
@@ -150,7 +163,7 @@ export default function CampContact({ data, onChange, preview }: {
         <Field label="Full name">
           <input {...field("name")} autoComplete={preview ? "off" : "name"} placeholder="Your full name" required minLength={2} maxLength={120} />
         </Field>
-        {preview ? (
+        {preview && !trek ? (
           <div className="min-w-0">
             <Field label="Aadhaar number (required)">
               {/* Intentionally unnamed and uncontrolled. Digits stay in this input until the step unmounts. */}
@@ -187,7 +200,7 @@ export default function CampContact({ data, onChange, preview }: {
             <p id="camp-id-hint" className="mt-1.5 text-xs leading-5 text-stone-600" aria-live="polite">
               {data.photoIdType === "Aadhaar"
                 ? "Show the secure QR code on your Aadhaar at check-in."
-                : "Bring the selected ID to camp."} Do not enter your ID number here.
+                : trek ? "Bring the selected ID to check-in." : "Bring the selected ID to camp."} Do not enter your ID number here.
             </p>
           </div>
         )}
@@ -207,19 +220,34 @@ export default function CampContact({ data, onChange, preview }: {
         </Field>
         <div className="col-span-2 sm:col-span-1">
           <Field label="Country">
-            <input {...field("country")} autoComplete="country-name" maxLength={96} />
+            <input {...field("country")} autoComplete="country-name" maxLength={96} required={!!trek} minLength={trek ? 2 : undefined} />
           </Field>
         </div>
       </div>
+      {trek && (
+        <div className="mt-4">
+          <Field label="Preferred contact method">
+            <select className={inputClass} name="preferredContactMethod" required value={trek.method}
+              onChange={(event) => trek.onMethodChange(event.target.value)}>
+              <option>WhatsApp</option>
+              <option>Phone</option>
+              <option>Email</option>
+            </select>
+          </Field>
+        </div>
+      )}
       <hr className="my-6 border-stone-200" />
-      <h3 className={heading}><CalendarDays size={19} aria-hidden /> Camp dates</h3>
+      <h3 className={heading}><CalendarDays size={19} aria-hidden /> {trek ? "Trek dates" : "Camp dates"}</h3>
       <div className={grid}>
         <Field label="Arrival date">
           <input {...field("arrivalDate")} type="date" required onFocus={(e) => { e.currentTarget.min = todayInIndia(); }} />
         </Field>
-        <Field label="Last day" optional>
-          <input {...field("departureDate")} type="date" min={data.arrivalDate || undefined} disabled={!data.arrivalDate} />
-          <span className="mt-1.5 block text-xs text-stone-500">Leave blank for a one-day visit.</span>
+        <Field label={trek ? "Departure date" : "Last day"} optional={!trek}>
+          <input {...field("departureDate")} type="date" required={!!trek} disabled={!data.arrivalDate}
+            min={trek && data.arrivalDate ? followingDay(data.arrivalDate) : data.arrivalDate || undefined} />
+          <span className="mt-1.5 block text-xs text-stone-500">
+            {trek ? "Choose a date after arrival for the whole trip." : "Leave blank for a one-day visit."}
+          </span>
         </Field>
       </div>
     </>

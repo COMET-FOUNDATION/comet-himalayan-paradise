@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowLeft, Filter } from "lucide-react";
 import { TrekCard } from "@/components/TrekCard";
+import { WhyChooseCHP } from "../chp-enclave/WhyChooseCHP";
 import { treks, TrekCategory, Difficulty } from "@/data/treks";
 
 /* =========================================================
@@ -268,6 +269,7 @@ export default function TreksPage() {
           )}
         </div>
       </section>
+      <WhyChooseCHP audience="treks" />
     </>
   );
 }

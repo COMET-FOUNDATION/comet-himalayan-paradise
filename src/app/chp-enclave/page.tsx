@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, CalendarCheck } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, CalendarCheck } from "lucide-react";
+import { WhyChooseCHP } from "./WhyChooseCHP";
+import { BylawsButton } from "./BylawsButton";
+import { AerialView } from "./AerialView";
 import { CHPEnclaveHero } from "./CHPEnclaveHero";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
@@ -28,13 +31,13 @@ export const metadata: Metadata = {
     title: "CHP Enclave | CHP Himalayan Paradise",
     description: "A thoughtfully planned Himalayan mountain community — premium cottages, sweeping views, and a shared-services lifestyle.",
     url: "https://comet-himalayan-paradise.vercel.app/chp-enclave",
-    images: [{ url: "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/8a2998d6-8c90-4122-848d-917500bfc92d-scaled-chp-enclave-2.webp", width: 1200, height: 630, alt: "CHP Enclave" }],
+    images: [{ url: "/CHPEnclave2.png", width: 1254, height: 1254, alt: "CHP Enclave" }],
   },
 };
 
 const locationHighlights = [
-  { src: "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/f0841be0-04b5-4136-ae0f-da5e299c6ae7-scaled-zero-risk-zone.webp", alt: "Zero risk zone" },
-  { src: "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/218a7bc0-de4b-47ee-81f2-3dfec8de611b-scaled-location2.webp", alt: "CHP Enclave location" },
+  { src: "/zero risk zone.png", alt: "Zero risk zone" },
+  { src: "/location2.png", alt: "CHP Enclave location" },
 ];
 
 export default function CHPEnclavePage() {
@@ -42,67 +45,49 @@ export default function CHPEnclavePage() {
     <>
       <CHPEnclaveHero />
 
-      {/* Intro */}
-      <section id="intro" className="py-8 sm:py-10 bg-white overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-center">
-            <ScrollReveal direction="left">
-              <div className="flex items-center gap-3 mb-4">
-                <span className="h-px w-8 bg-orange-500" />
-                <p className="text-orange-500 text-xs font-semibold uppercase tracking-[0.2em]">
-                  Welcome
-                </p>
-              </div>
-              <h2 className="text-slate-800 text-3xl sm:text-4xl font-bold mb-6 leading-tight">
-                A Mountain Community, Thoughtfully Planned
-              </h2>
-              <p className="text-slate-600 leading-relaxed text-lg text-justify">
-                CHP Himalayan Paradise Enclave is CHP&apos;s first thoughtfully planned mountain community where nature, comfort, and opportunity come together. Enjoy <Highlight>premium cottages</Highlight>, <Highlight>breathtaking Himalayan views</Highlight>, and a vibrant ecosystem designed for leisure, wellness, remote work, and meaningful living.
-              </p>
-            </ScrollReveal>
+      <nav aria-label="On the CHP Enclave page" className="flex flex-wrap justify-center gap-x-6 gap-y-3 border-b border-stone-200 bg-stone-50 px-4 py-4 text-sm font-semibold text-emerald-950">
+        <a className="hover:underline" href="#layout-plan">Layout Plan &amp; 360° Aerial View</a>
+        <a className="hover:underline" href="#why-chp">Why Choose CHP Enclave</a>
+        <Link className="hover:underline" href="/chp-enclave/bylaws">CHP Bylaws</Link>
+      </nav>
 
-            <ScrollReveal direction="right">
-              <div className="flex w-full justify-center lg:justify-start">
-                <Image
-                  src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/62177696-0ba9-4d9f-aaf5-75b042433e8f-scaled-chp-enclave-2.webp"
-                  alt="CHP Enclave"
-                  width={640}
-                  height={480}
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className={IMAGE_FRAME_CLASS}
-                />
-              </div>
-            </ScrollReveal>
-          </div>
-        </div>
+      <section id="intro" className="bg-white px-5 py-10 text-center sm:py-14">
+        <h2 className="text-3xl font-bold leading-tight text-slate-800 sm:text-4xl">
+          A Mountain Community, Thoughtfully Planned
+        </h2>
+        <p className="mx-auto mt-5 max-w-3xl text-lg leading-relaxed text-slate-600">
+          CHP Himalayan Paradise Enclave is CHP&apos;s first thoughtfully planned mountain community where nature, comfort, and opportunity come together. Enjoy <Highlight>premium cottages</Highlight>, <Highlight>breathtaking Himalayan views</Highlight>, and a vibrant ecosystem designed for leisure, wellness, remote work, and meaningful living.
+        </p>
       </section>
 
-      {/* Aerial Tour */}
-      <section id="aerial-tour" className="py-6 sm:py-8 bg-stone-50 overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <ScrollReveal direction="up">
-            <div className="mx-auto max-w-2xl">
-              <div className="flex items-center gap-3 mb-4">
-                <span className="h-px w-8 bg-orange-500" />
-                <p className="text-orange-500 text-xs font-semibold uppercase tracking-[0.2em]">
-                  Aerial Tour
-                </p>
-              </div>
-              <h2 className="text-slate-800 text-2xl sm:text-3xl font-bold mb-4 leading-tight">
-                CHP Enclave: 360° Aerial Tour
-              </h2>
-              <div className="aspect-video overflow-hidden rounded-2xl bg-slate-900 shadow-xl">
-                <iframe
-                  className="h-full w-full"
-                  src="https://www.youtube-nocookie.com/embed/2btkK1ktfCA?rel=0"
-                  title="360° Aerial Drone View of CHP Enclave"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  referrerPolicy="strict-origin-when-cross-origin"
-                  allowFullScreen
-                />
-              </div>
-            </div>
-          </ScrollReveal>
+      <section id="layout-plan" aria-labelledby="plan-title" className="scroll-mt-16 bg-[#f8f7f3] px-4 py-10 text-center sm:px-6 sm:py-14">
+        <h2 id="plan-title" className="text-balance text-3xl font-bold text-slate-800 sm:text-4xl">
+          CHP Enclave Layout Plan &amp; 360° Aerial View
+        </h2>
+        <p className="mx-auto mt-3 max-w-2xl text-pretty leading-relaxed text-slate-600">
+          Find the cottages and shared facilities on the plan, then see the site from above.
+          The colour key shows each cottage’s status at the time of the plan.
+        </p>
+        <a href="#aerial-tour" className="mt-3 inline-block py-2 text-sm font-semibold text-green-900 underline underline-offset-4 lg:hidden">
+          Jump to aerial view
+        </a>
+        <div className="mx-auto mt-5 grid max-w-6xl overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm lg:mt-8 lg:grid-cols-[1fr_2fr]">
+          <a
+            href="/images/chp-enclave-layout.jpg" target="_blank" rel="noopener noreferrer"
+            className="group mx-auto flex w-full max-w-md flex-col justify-center p-4 focus-visible:-outline-offset-4 sm:p-5"
+          >
+            <Image
+              src="/images/chp-enclave-layout.jpg"
+              alt="CHP Enclave illustrated layout with numbered cottages, D1–D4, shared facilities, entry and color-coded legend"
+              width={993} height={1583}
+              sizes="(min-width: 1024px) 344px, (min-width: 480px) 416px, 100vw"
+              className="h-auto w-full rounded-lg object-contain"
+            />
+            <span className="mt-3 flex items-center justify-center gap-2 py-1 text-sm font-semibold text-green-900 group-hover:underline">
+              Open full-size plan <ArrowUpRight size={16} aria-hidden />
+            </span>
+          </a>
+          <AerialView />
         </div>
       </section>
 
@@ -150,7 +135,7 @@ export default function CHPEnclavePage() {
             <ScrollReveal direction="left">
               <div className="flex w-full justify-center lg:justify-start">
                 <Image
-                  src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/98ed1fbb-3c18-468e-a819-01a7af55bd32-scaled-shared-services.webp"
+                  src="/sharedservices.png"
                   alt="Shared Services"
                   width={640}
                   height={480}
@@ -224,7 +209,7 @@ export default function CHPEnclavePage() {
             <ScrollReveal direction="right">
               <div className="flex w-full justify-center lg:justify-start">
                 <Image
-                  src="https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/2725e0fe-1197-442c-96ff-fd337bc4d6e0-scaled-temples.webp"
+                  src="/temples.png"
                   alt="Nearby Temples & Spiritual Destinations"
                   width={640}
                   height={480}
@@ -242,8 +227,7 @@ export default function CHPEnclavePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="text-3xl font-bold text-slate-800">Homestay Services</h2>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-slate-600">
-            Stay with a Kumaoni family, share home-cooked meals, and experience daily life in the hills.
-            You can also explore cottage stays and enquire about dates for your visit.
+            Explore our cottages and enquire about availability for your stay.
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-5">
             <Link href="/accommodation" className={BUTTON_CLASS}>Explore homestay options</Link>
@@ -254,6 +238,10 @@ export default function CHPEnclavePage() {
         </div>
       </section>
 
+      <WhyChooseCHP />
+      <div id="chp-bylaws" className="flex scroll-mt-20 justify-center bg-white px-4 pb-6">
+        <BylawsButton />
+      </div>
       <div className="py-6 text-center">
         <Link
           href="/"
@@ -264,6 +252,6 @@ export default function CHPEnclavePage() {
         </Link>
       </div>
 
-</>
+    </>
   );
 }

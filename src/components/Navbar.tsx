@@ -25,19 +25,11 @@ const navGroups = [
       { href: "/camps", label: "Holiday Camp" },
       { href: "/treks", label: "Treks & Trails" },
       { href: "/facilities", label: "Remote Work from himalayas" },
-      { href: "/why-chp", label: "Why Choose CHP" },
+      { href: "/dream-spaces", label: "Dream Spaces & Business Facilities" },
       { href: "/gallery", label: "CHP Gallery" },
     ],
   },
-  {
-    label: "CHP Business Opportunities",
-    items: [
-      { href: "/group-ownership-model", label: "Group Ownership Model" },
-      { href: "/chp-biz-partnership", label: "CHP Business Partnership" },
-      { href: "/growth-partner", label: "CHP Growth Partnership" },
-      { href: "/business-investment", label: "Investment Options" },
-    ],
-  },
+  { href: "/business-opportunities", label: "CHP Business Opportunities" },
   {
     label: "Bookings",
     items: [
@@ -170,6 +162,25 @@ export function Navbar() {
 
               {/* Dropdown Groups */}
               {navGroups.map((group) => {
+                if (!group.items) {
+                  return (
+                    <li key={group.href}>
+                      <Link
+                        href={group.href}
+                        aria-current={pathname === group.href ? "page" : undefined}
+                        className={cn(
+                          desktopLink,
+                          pathname === group.href
+                            ? "bg-green-900/10 text-green-900 font-semibold"
+                            : desktopText
+                        )}
+                      >
+                        {group.label}
+                      </Link>
+                    </li>
+                  );
+                }
+
                 const isGroupActive = group.items.some(
                   (item) =>
                     item.href &&
@@ -181,12 +192,18 @@ export function Navbar() {
                   <li
                     key={group.label}
                     className="relative group"
-                    onMouseEnter={() =>
-                      setOpenGroup(group.label)
-                    }
-                    onMouseLeave={() =>
-                      setOpenGroup(null)
-                    }
+                    onPointerEnter={(event) => {
+                      if (event.pointerType === "mouse") setOpenGroup(group.label);
+                    }}
+                    onPointerLeave={(event) => {
+                      if (event.pointerType === "mouse") setOpenGroup(null);
+                    }}
+                    onKeyDown={(event) => {
+                      if (event.key === "Escape") {
+                        setOpenGroup(null);
+                        event.currentTarget.querySelector("button")?.focus();
+                      }
+                    }}
                   >
                     <button
                       type="button"
@@ -194,13 +211,11 @@ export function Navbar() {
                       aria-expanded={
                         openGroup === group.label
                       }
-                      onClick={() =>
-                        setOpenGroup(
-                          openGroup === group.label
-                            ? null
-                            : group.label
-                        )
-                      }
+                      onClick={(event) => {
+                        // A mouse click immediately follows hover on desktop.
+                        const hover = event.detail > 0 && window.matchMedia("(hover: hover)").matches;
+                        setOpenGroup(!hover && openGroup === group.label ? null : group.label);
+                      }}
                       className={cn(
                         desktopLink,
                         "flex items-center gap-1",
@@ -231,7 +246,7 @@ export function Navbar() {
                       )}
                     >
                       <ul
-                        className="min-w-[220px] bg-white rounded-xl shadow-lg shadow-black/10 border border-slate-100 py-2 z-50"
+                        className="min-w-[220px] w-max bg-white rounded-xl shadow-lg shadow-black/10 border border-slate-100 py-2 z-50"
                         role="menu"
                         aria-label={group.label}
                       >
@@ -248,6 +263,7 @@ export function Navbar() {
                               <Link
                                 href={item.href}
                                 role="menuitem"
+                                onClick={() => setOpenGroup(null)}
                                 className="block px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors"
                               >
                                 {item.label}
@@ -437,31 +453,35 @@ export function Navbar() {
                     }}
                     className="pt-3"
                   >
-                    <span className="block px-4 pb-1 text-xs font-semibold uppercase tracking-widest text-slate-400">
-                      {group.label}
-                    </span>
-
-                    <ul>
-                      {group.items.map((item) => (
-                        <li key={item.label}>
-                          {item.href ? (
-                            <Link
-                              href={item.href}
-                              onClick={() =>
-                                setMenuOpen(false)
-                              }
-                              className="flex items-center py-2.5 px-4 rounded-xl text-base font-medium text-slate-500 hover:bg-slate-50 hover:text-slate-900 transition-colors"
-                            >
-                              {item.label}
-                            </Link>
-                          ) : (
-                            <span className="flex items-center py-2.5 px-4 text-base font-medium text-slate-500">
-                              {item.label}
-                            </span>
-                          )}
-                        </li>
-                      ))}
-                    </ul>
+                    {!group.items ? (
+                      <Link
+                        href={group.href}
+                        aria-current={pathname === group.href ? "page" : undefined}
+                        onClick={() => setMenuOpen(false)}
+                        className="block rounded-xl px-4 py-3 text-lg font-medium text-slate-700 aria-[current=page]:bg-green-900/10 aria-[current=page]:text-green-900"
+                      >
+                        {group.label}
+                      </Link>
+                    ) : (
+                      <>
+                        <span className="block px-4 pb-1 text-xs font-semibold uppercase tracking-widest text-slate-400">
+                          {group.label}
+                        </span>
+                        <ul>
+                          {group.items.map((item) => (
+                            <li key={item.label}>
+                              <Link
+                                href={item.href}
+                                onClick={() => setMenuOpen(false)}
+                                className="flex items-center py-2.5 px-4 rounded-xl text-base font-medium text-slate-500 hover:bg-slate-50 hover:text-slate-900 transition-colors"
+                              >
+                                {item.label}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </>
+                    )}
                   </motion.li>
                 )
               )}

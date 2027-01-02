@@ -11,8 +11,8 @@ import CampActivityPicker, { type Activity, type Selections, formatDate } from "
 import CampStay, { pickupLabel } from "./CampStay";
 import CampPayment, { CampCost, CampPlan, dailyRate } from "./CampPayment";
 
-const steps = ["Contact Details", "Activities", "Stay & Transportation", "Review", "Payment"] as const;
-const shortLabels = ["Contact", "Activities", "Stay & travel", "Review", "Payment"];
+const steps = ["Contact Details", "Activities", "Stay & Transportation", "Review and Payment"] as const;
+const shortLabels = ["Contact", "Activities", "Stay & travel", "Review & payment"];
 const button = "inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold transition-colors disabled:opacity-60";
 const primary = `${button} bg-chp-forest text-white hover:bg-green-900`;
 const secondary = `${button} border border-stone-200 text-chp-forest hover:bg-stone-50`;
@@ -132,8 +132,7 @@ export default function CampBookingForm({ activities, initialActivityId, notice,
     if (pending.current) return;
     const notesError = campNotesError(requests);
     if (notesError) return setError(notesError);
-    if (currentStep === "Review") return moveTo(4);
-    if (currentStep !== "Payment" || !transport) return;
+    if (currentStep !== "Review and Payment" || !transport) return;
     const payload = {
       mode: "activities", accommodation: null, arrivalDate: data.arrivalDate, departureDate: data.departureDate || null,
       dates, participants: people,
@@ -273,7 +272,7 @@ export default function CampBookingForm({ activities, initialActivityId, notice,
               </form>
             )}
 
-            {currentStep === "Review" && (
+            {currentStep === "Review and Payment" && (
               <form id="camp-review" onSubmit={submit}>
                 <h2 className="font-serif text-3xl text-chp-forest">Review your request</h2>
                 <div className="mt-6 space-y-5 divide-y divide-stone-200 text-sm">
@@ -319,18 +318,14 @@ export default function CampBookingForm({ activities, initialActivityId, notice,
                     {itinerary}
                   </div>
                 </div>
-                <div className="mt-4 rounded-xl bg-[#f0f6f2] p-4 lg:hidden"><CampCost count={total} days={dates.length} /></div>
                 <label className="mt-5 block text-sm font-medium">
                   Special requests (optional)
                   <textarea rows={3} maxLength={4000} value={requests} disabled={submitting} placeholder="Leave out ID numbers."
                     onChange={(e) => { setRequests(e.target.value); setError(""); }} className="mt-2 block w-full border p-3 text-base font-normal sm:text-sm" />
                 </label>
-              </form>
-            )}
-
-            {currentStep === "Payment" && (
-              <form id="camp-payment" onSubmit={submit}>
-                <CampPayment count={total} days={dates.length} preview={preview} />
+                <div className="mt-7 border-t border-stone-200 pt-7">
+                  <CampPayment count={total} days={dates.length} preview={preview} />
+                </div>
               </form>
             )}
 
@@ -354,13 +349,8 @@ export default function CampBookingForm({ activities, initialActivityId, notice,
                   Review booking <ArrowRight size={16} aria-hidden />
                 </button>
               )}
-              {currentStep === "Review" && (
+              {currentStep === "Review and Payment" && (
                 <button type="submit" form="camp-review" disabled={submitting} className={`${primary} max-sm:px-3`}>
-                  Continue to payment
-                </button>
-              )}
-              {currentStep === "Payment" && (
-                <button type="submit" form="camp-payment" disabled={submitting} className={`${primary} max-sm:px-3`}>
                   {submitting ? "Submitting…" : preview ? "Finish preview" : "Request booking"} <Check size={16} aria-hidden />
                 </button>
               )}

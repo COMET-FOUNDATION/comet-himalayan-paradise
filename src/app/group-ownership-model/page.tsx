@@ -2,23 +2,17 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  Users,
   Wallet,
   Gem,
   ShieldCheck,
   TrendingUp,
   HeartHandshake,
-  FileText,
-  Hammer,
-  CalendarDays,
-  Coins,
-  Settings,
   CheckCircle2,
-  Home,
   Sparkles,
   ArrowLeft,
   ArrowRight,
 } from "lucide-react";
+import { governance, groupOwnershipSteps, managedServices } from "@/data/groupOwnership";
 import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/ui/ScrollReveal";
 
 export const metadata: Metadata = {
@@ -41,7 +35,6 @@ const HERO_TITLE_CLASS =
 const HERO_TAG_CLASS =
   "inline-block rounded-full bg-green-900 px-4 py-1.5 text-white text-xs font-semibold uppercase tracking-[0.18em] mb-4";
 const KEY = "font-bold text-slate-900";
-const KEY_GREEN = "font-bold text-blue-800";
 
 // Which part of the image stays visible when it is cropped to fit the header.
 // Options: "object-center", "object-top", "object-bottom", "object-left", "object-right"
@@ -114,16 +107,6 @@ const advantages = [
   },
 ];
 
-const steps = [
-  { icon: Users, title: "Form a Group", desc: "A group of interested owners comes together to purchase a cottage." },
-  { icon: Coins, title: "Shared Investment", desc: "The plot and construction costs are divided among all group members." },
-  { icon: FileText, title: "Legal Ownership", desc: "The property is registered or leased in the names of the group owners." },
-  { icon: Hammer, title: "Professional Construction", desc: "The CHP team manages the complete construction process." },
-  { icon: CalendarDays, title: "Rotational Holiday Usage", desc: "Owners enjoy the cottage based on a pre-defined rotation schedule." },
-  { icon: Home, title: "Rental Income", desc: "Whenever the cottage is vacant, CHP operates it as a homestay and shares the rental income with the owners." },
-  { icon: Settings, title: "Complete Property Management", desc: "CHP handles maintenance, housekeeping, operations, and guest management, ensuring a hassle-free ownership experience." },
-];
-
 const financialBenefits = [
   { title: "Lower Initial Investment", desc: "Own a premium Himalayan guest house with only a fraction of the total investment." },
   { title: "Shared Costs", desc: "Construction, maintenance, and operational expenses are distributed among all owners." },
@@ -148,24 +131,6 @@ const ecosystem = [
   "Organic Farming",
   "Gaushala",
   "Spiritual & Cultural Experiences",
-];
-
-const hassleFree = [
-  "Cottage construction",
-  "Property management",
-  "Maintenance",
-  "Housekeeping",
-  "Guest bookings",
-  "Homestay operations",
-  "Rental management",
-];
-
-const governance = [
-  "Transparent governance",
-  "Clearly defined ownership structure",
-  "Shared decision-making",
-  "Professionally managed operations",
-  "Fair rotation-based usage system",
 ];
 
 const standsOut = [
@@ -289,7 +254,7 @@ export default function GroupOwnershipPage() {
             className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"
             staggerDelay={0.06}
           >
-            {steps.map((s, i) => (
+            {groupOwnershipSteps.map((s, i) => (
               <StaggerItem key={s.title}>
                 <div className="h-full rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
                   <div className="mb-3 flex items-center gap-3">
@@ -394,7 +359,7 @@ export default function GroupOwnershipPage() {
                   Unlike conventional holiday homes, CHP takes care of:
                 </p>
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-4">
-                  {hassleFree.map((h) => (
+                  {managedServices.map((h) => (
                     <li key={h} className="flex items-center gap-2 text-sm font-bold text-slate-900">
                       <CheckCircle2 className="h-4 w-4 shrink-0 text-slate-700" /> {h}
                     </li>

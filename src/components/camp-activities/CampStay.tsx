@@ -6,7 +6,8 @@ const input = "mt-2 block w-full min-w-0 border bg-[#fcfdfb] px-3.5 py-2.5 text-
 export const pickupLabel = (value: CampTransport) =>
   value.needed ? value.point === "Other" ? value.other : value.point : "Arranging my own travel";
 
-export default function CampStay({ value, onChange }: {
+export default function CampStay({ value, onChange, trek = false }: {
+  trek?: boolean;
   value: CampTransport | null; onChange: (next: CampTransport) => void;
 }) {
   return (
@@ -31,7 +32,10 @@ export default function CampStay({ value, onChange }: {
         <legend className="flex items-center gap-2 font-semibold text-chp-forest">
           <BusFront size={20} className="shrink-0" aria-hidden /> Do you need transportation?
         </legend>
-        <p className="mt-2 text-sm leading-6 text-stone-600">Transportation is not included in the camp fee. CHP will confirm the fare before you book.</p>
+        <p className="mt-2 text-sm leading-6 text-stone-600">
+          {trek ? "CHP will confirm your pickup arrangements and fare before you book."
+            : "Transportation is not included in the camp fee. CHP will confirm the fare before you book."}
+        </p>
         <div className="mt-4 grid grid-cols-2 gap-3">
           {[true, false].map((needed) => (
             <label key={String(needed)} className="relative cursor-pointer">
