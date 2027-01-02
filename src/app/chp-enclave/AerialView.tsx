@@ -12,10 +12,11 @@ export function AerialView() {
   const [selected, setSelected] = useState(views[0]);
 
   return (
-    <div id="aerial-tour" className="flex min-w-0 scroll-mt-16 items-center bg-[#13382d] px-3 py-6 text-center text-white sm:px-7 sm:py-8">
+    <section id="aerial-tour" aria-labelledby="view-title" className="scroll-mt-16 bg-[#13382d] px-4 py-10 text-center text-white sm:px-7 sm:py-14">
       <div className="mx-auto w-full max-w-4xl">
-        <h3 id="view-title" className="text-lg font-semibold sm:text-xl">Choose an aerial view</h3>
-        <div role="group" aria-labelledby="view-title" className="mb-5 mt-4 flex flex-wrap justify-center gap-2">
+        <h2 id="view-title" className="text-3xl font-bold sm:text-4xl">360° Aerial View</h2>
+        <p className="mt-3 leading-relaxed text-white/80">Choose a location to watch CHP’s drone footage.</p>
+        <div role="group" aria-label="Drone locations" className="mb-5 mt-4 flex flex-wrap justify-center gap-2">
           {views.map((view) => (
             <button
               key={view.video}
@@ -46,6 +47,6 @@ export function AerialView() {
           Watch {selected.label} on YouTube <ArrowUpRight size={16} aria-hidden />
         </a>
       </div>
-    </div>
+    </section>
   );
 }
