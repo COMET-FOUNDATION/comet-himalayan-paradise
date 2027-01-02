@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { connection } from "next/server";
-import { Building2, Mountain, HeartPulse, GraduationCap, Leaf, Sparkles, Video, MapPin, Factory, Network, Megaphone, Users, Handshake, BriefcaseBusiness, TrendingUp, WalletCards, CheckCircle2, type LucideIcon } from "lucide-react";
+import { ArrowUpRight, FileText, Building2, Mountain, HeartPulse, GraduationCap, Leaf, Sparkles, Video, MapPin, Factory, Network, Megaphone, Users, Handshake, BriefcaseBusiness, TrendingUp, WalletCards, CheckCircle2, type LucideIcon } from "lucide-react";
 import { CollectionTabs } from "@/components/navigation/CollectionTabs";
 import { governance, groupOwnershipSteps, managedServices } from "@/data/groupOwnership";
 
@@ -599,6 +599,20 @@ const tabs = [
         <PartnershipGrid heading="Growth Partner Benefits" items={copy.growth.benefits} icons={[Megaphone, WalletCards, TrendingUp, CheckCircle2, Mountain, Sparkles, Handshake]} />
         <p className="mx-auto mt-8 max-w-3xl text-center leading-7 text-stone-600">{copy.growth.terms}</p>
         <Closing heading={copy.growth.closing} cta={copy.growth.cta} />
+        <a
+          id="growth-mou"
+          href="https://drive.google.com/file/d/1FIS_V-HlNn2FcHtkdaa66xZ74B1HC5cD/view?usp=sharing"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group mx-auto mt-6 flex max-w-xl scroll-mt-[clamp(13rem,50vh,28rem)]! items-center gap-4 rounded-2xl border border-emerald-900/15 bg-white p-5 text-emerald-950 shadow-sm hover:bg-emerald-50 sm:px-7"
+        >
+          <FileText className="size-6 shrink-0" aria-hidden="true" />
+          <span>
+            <span className="block font-semibold group-hover:underline group-hover:underline-offset-4">MOU – CHP Growth Partnership</span>
+            <span className="mt-1 block text-sm text-stone-600">Memorandum of Understanding · PDF · Opens in a new tab</span>
+          </span>
+          <ArrowUpRight className="ml-auto size-5 shrink-0" aria-hidden="true" />
+        </a>
       </section>
     ),
   },

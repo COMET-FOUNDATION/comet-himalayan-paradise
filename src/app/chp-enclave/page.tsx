@@ -46,50 +46,48 @@ export default function CHPEnclavePage() {
       <CHPEnclaveHero />
 
       <nav aria-label="On the CHP Enclave page" className="flex flex-wrap justify-center gap-x-6 gap-y-3 border-b border-stone-200 bg-stone-50 px-4 py-4 text-sm font-semibold text-emerald-950">
-        <a className="hover:underline" href="#layout-plan">Layout Plan &amp; 360° Aerial View</a>
+        <a className="hover:underline" href="#layout-plan">Layout Plan</a>
+        <a className="hover:underline" href="#aerial-tour">360° Aerial View</a>
         <a className="hover:underline" href="#why-chp">Why Choose CHP Enclave</a>
         <Link className="hover:underline" href="/chp-enclave/bylaws">CHP Bylaws</Link>
       </nav>
 
-      <section id="intro" className="bg-white px-5 py-10 text-center sm:py-14">
-        <h2 className="text-3xl font-bold leading-tight text-slate-800 sm:text-4xl">
-          A Mountain Community, Thoughtfully Planned
-        </h2>
-        <p className="mx-auto mt-5 max-w-3xl text-lg leading-relaxed text-slate-600">
-          CHP Himalayan Paradise Enclave is CHP&apos;s first thoughtfully planned mountain community where nature, comfort, and opportunity come together. Enjoy <Highlight>premium cottages</Highlight>, <Highlight>breathtaking Himalayan views</Highlight>, and a vibrant ecosystem designed for leisure, wellness, remote work, and meaningful living.
-        </p>
-      </section>
-
-      <section id="layout-plan" aria-labelledby="plan-title" className="scroll-mt-16 bg-[#f8f7f3] px-4 py-10 text-center sm:px-6 sm:py-14">
-        <h2 id="plan-title" className="text-balance text-3xl font-bold text-slate-800 sm:text-4xl">
-          CHP Enclave Layout Plan &amp; 360° Aerial View
-        </h2>
-        <p className="mx-auto mt-3 max-w-2xl text-pretty leading-relaxed text-slate-600">
-          Find the cottages and shared facilities on the plan, then see the site from above.
-          The colour key shows each cottage’s status at the time of the plan.
-        </p>
-        <a href="#aerial-tour" className="mt-3 inline-block py-2 text-sm font-semibold text-green-900 underline underline-offset-4 lg:hidden">
-          Jump to aerial view
-        </a>
-        <div className="mx-auto mt-5 grid max-w-6xl overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm lg:mt-8 lg:grid-cols-[1fr_2fr]">
+      <section id="layout-plan" aria-labelledby="intro" className="scroll-mt-16 bg-white px-5 py-10 sm:px-8 sm:py-14">
+        <div className="mx-auto grid max-w-6xl items-center gap-7 md:grid-cols-[3fr_2fr] md:gap-10 lg:gap-16">
+          <div>
+            <h2 id="intro" className="scroll-mt-24 text-balance text-3xl font-bold leading-tight text-slate-800 sm:text-4xl">
+              A Mountain Community, Thoughtfully Planned
+            </h2>
+            <p className="mt-5 text-lg leading-relaxed text-slate-600">
+              CHP Himalayan Paradise Enclave is CHP&apos;s first thoughtfully planned mountain community where nature, comfort, and opportunity come together. Enjoy <Highlight>premium cottages</Highlight>, <Highlight>breathtaking Himalayan views</Highlight>, and a vibrant ecosystem designed for leisure, wellness, remote work, and meaningful living.
+            </p>
+            <div className="mt-7 border-t border-stone-200 pt-6">
+              <h3 className="text-xl font-bold text-slate-800 sm:text-2xl">CHP Enclave Layout Plan</h3>
+              <p className="mt-3 leading-relaxed text-slate-600">
+                Find the numbered cottages, shared facilities and entrance on the plan.
+                The colour key shows each cottage’s status when the plan was drawn.
+              </p>
+            </div>
+          </div>
           <a
             href="/images/chp-enclave-layout.jpg" target="_blank" rel="noopener noreferrer"
-            className="group mx-auto flex w-full max-w-md flex-col justify-center p-4 focus-visible:-outline-offset-4 sm:p-5"
+            className="group mx-auto block w-full max-w-sm rounded-2xl border border-stone-200 bg-white p-3 shadow-sm transition-shadow hover:shadow-md"
           >
             <Image
               src="/images/chp-enclave-layout.jpg"
               alt="CHP Enclave illustrated layout with numbered cottages, D1–D4, shared facilities, entry and color-coded legend"
               width={993} height={1583}
-              sizes="(min-width: 1024px) 344px, (min-width: 480px) 416px, 100vw"
+              sizes="(min-width: 1024px) 358px, (min-width: 768px) 36vw, (min-width: 424px) 358px, 100vw"
               className="h-auto w-full rounded-lg object-contain"
             />
             <span className="mt-3 flex items-center justify-center gap-2 py-1 text-sm font-semibold text-green-900 group-hover:underline">
               Open full-size plan <ArrowUpRight size={16} aria-hidden />
             </span>
           </a>
-          <AerialView />
         </div>
       </section>
+
+      <AerialView />
 
       {/* Location Matters */}
       <section id="location" className="py-8 sm:py-10 bg-white overflow-hidden">
