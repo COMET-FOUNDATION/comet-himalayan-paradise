@@ -6,11 +6,11 @@ import { PopularTreks } from "@/components/home/PopularTreks";
 import { CHPFacilities } from "@/components/home/CHPFacilities";
 import { PurposeDrivenSpace } from "@/components/home/PurposeDrivenSpace";
 import { CHPGatewaysSection } from "@/components/home/CHPGatewaysSection";
-import { Testimonials } from "@/components/home/Testimonials";
-import { StatsSection } from "@/components/home/StatsSection";
-import { GallerySection } from "@/components/home/GallerySection";
 import { WhyCHP } from "@/components/home/WhyCHP";
 import { DreamLocations } from "@/components/home/DreamLocations";
+import { Testimonials } from "@/components/home/Testimonials";
+import { GallerySection } from "@/components/home/GallerySection";
+import { StatsSection } from "@/components/home/StatsSection";
 
 export const metadata: Metadata = {
   title: {
@@ -32,11 +32,11 @@ export default function HomePage() {
         <CHPFacilities />
         <PurposeDrivenSpace />
         <CHPGatewaysSection />
-        <Testimonials />
-        <StatsSection />
-        <GallerySection />
         <WhyCHP />
         <DreamLocations />
+        <Testimonials />
+        <GallerySection />
+        <StatsSection />
       </div>
     </>
   );

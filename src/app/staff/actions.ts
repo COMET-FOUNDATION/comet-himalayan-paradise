@@ -14,6 +14,9 @@ export async function unlock(form: FormData) {
     redirect("/staff?notice=" + notice);
   }
   (await cookies()).set("chp_panel", result.ticket, { ...cookieOptions, maxAge: 28800 });
+  if (process.env.CHP_FEEDBACK_PREVIEW === "true" && form.get("view") === "feedback") {
+    redirect("/staff/feedback");
+  }
   redirect("/staff");
 }
 
