@@ -46,8 +46,7 @@ export default function CHPEnclavePage() {
       <CHPEnclaveHero />
 
       <nav aria-label="On the CHP Enclave page" className="flex flex-wrap justify-center gap-x-6 gap-y-3 border-b border-stone-200 bg-stone-50 px-4 py-4 text-sm font-semibold text-emerald-950">
-        <a className="hover:underline" href="#layout-plan">Layout Plan</a>
-        <a className="hover:underline" href="#aerial-tour">360° Aerial View</a>
+        <a className="hover:underline" href="#layout-plan">Layout Plan &amp; 360° Aerial View</a>
         <a className="hover:underline" href="#why-chp">Why Choose CHP Enclave</a>
         <Link className="hover:underline" href="/chp-enclave/bylaws">CHP Bylaws</Link>
       </nav>
@@ -61,29 +60,36 @@ export default function CHPEnclavePage() {
         </p>
       </section>
 
-      <section id="layout-plan" aria-labelledby="plan-title" className="scroll-mt-16 bg-[#f8f7f3] px-5 py-12 text-center sm:py-16">
-        <h2 id="plan-title" className="text-3xl font-bold text-slate-800 sm:text-4xl">CHP Enclave Layout Plan</h2>
-        <p className="mx-auto mt-3 max-w-xl leading-relaxed text-slate-600">
-          Explore the numbered cottages, shared facilities, entry and security. The colors show the status in the supplied layout illustration.
+      <section id="layout-plan" aria-labelledby="plan-title" className="scroll-mt-16 bg-[#f8f7f3] px-4 py-10 text-center sm:px-6 sm:py-14">
+        <h2 id="plan-title" className="text-balance text-3xl font-bold text-slate-800 sm:text-4xl">
+          CHP Enclave Layout Plan &amp; 360° Aerial View
+        </h2>
+        <p className="mx-auto mt-3 max-w-2xl text-pretty leading-relaxed text-slate-600">
+          Find the cottages and shared facilities on the plan, then see the site from above.
+          The colour key shows each cottage’s status at the time of the plan.
         </p>
-        <a
-          href="/images/chp-enclave-layout.jpg" target="_blank" rel="noopener noreferrer"
-          className="group mx-auto mt-7 block max-w-xl rounded-2xl border border-stone-200 bg-white p-3 shadow-sm transition-shadow hover:shadow-md sm:p-5"
-        >
-          <Image
-            src="/images/chp-enclave-layout.jpg"
-            alt="CHP Enclave illustrated layout with numbered cottages, D1–D4, shared facilities, entry and color-coded legend"
-            width={993} height={1583}
-            sizes="(max-width: 640px) 100vw, 536px"
-            className="h-auto w-full rounded-lg object-contain"
-          />
-          <span className="mt-4 flex items-center justify-center gap-2 py-1 text-sm font-semibold text-green-900 group-hover:underline">
-            Open full-size plan <ArrowUpRight size={16} aria-hidden />
-          </span>
+        <a href="#aerial-tour" className="mt-3 inline-block py-2 text-sm font-semibold text-green-900 underline underline-offset-4 lg:hidden">
+          Jump to aerial view
         </a>
+        <div className="mx-auto mt-5 grid max-w-6xl overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm lg:mt-8 lg:grid-cols-[1fr_2fr]">
+          <a
+            href="/images/chp-enclave-layout.jpg" target="_blank" rel="noopener noreferrer"
+            className="group mx-auto flex w-full max-w-md flex-col justify-center p-4 focus-visible:-outline-offset-4 sm:p-5"
+          >
+            <Image
+              src="/images/chp-enclave-layout.jpg"
+              alt="CHP Enclave illustrated layout with numbered cottages, D1–D4, shared facilities, entry and color-coded legend"
+              width={993} height={1583}
+              sizes="(min-width: 1024px) 344px, (min-width: 480px) 416px, 100vw"
+              className="h-auto w-full rounded-lg object-contain"
+            />
+            <span className="mt-3 flex items-center justify-center gap-2 py-1 text-sm font-semibold text-green-900 group-hover:underline">
+              Open full-size plan <ArrowUpRight size={16} aria-hidden />
+            </span>
+          </a>
+          <AerialView />
+        </div>
       </section>
-
-      <AerialView />
 
       {/* Location Matters */}
       <section id="location" className="py-8 sm:py-10 bg-white overflow-hidden">
@@ -221,8 +227,7 @@ export default function CHPEnclavePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="text-3xl font-bold text-slate-800">Homestay Services</h2>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-slate-600">
-            Stay with a Kumaoni family, share home-cooked meals, and experience daily life in the hills.
-            You can also explore cottage stays and enquire about dates for your visit.
+            Explore our cottages and enquire about availability for your stay.
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-5">
             <Link href="/accommodation" className={BUTTON_CLASS}>Explore homestay options</Link>

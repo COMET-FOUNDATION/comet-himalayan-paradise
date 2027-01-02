@@ -33,7 +33,7 @@ const faqs = [
   },
   {
     q: "What accommodation options are available?",
-    a: "We offer five types of accommodation to suit all preferences: comfortable hotels, traditional homestays with local families, heritage houses, high-quality camping tents, and luxury cottages. Each type offers a distinct experience and can be chosen based on your budget and comfort preferences.",
+    a: "We offer five types of accommodation to suit all preferences: comfortable hotels, traditional homestays, heritage houses, high-quality camping tents, and luxury cottages. Each type offers a distinct experience and can be chosen based on your budget and comfort preferences.",
   },
   {
     q: "Is solo travel supported?",

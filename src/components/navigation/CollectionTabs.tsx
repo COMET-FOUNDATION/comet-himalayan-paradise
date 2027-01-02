@@ -2,6 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { useRef, type KeyboardEvent, type ReactNode } from "react";
+import { cn } from "@/lib/utils";
 
 type Tab = { id: string; label: string; content: ReactNode };
 
@@ -43,7 +44,16 @@ export function CollectionTabs({ title, tabs }: { title: string; tabs: Tab[] }) 
   return (
     <div ref={container} className="scroll-mt-16">
       <div className="sticky top-16 z-30 border-b border-stone-200 bg-white shadow-sm min-[1100px]:max-[1221px]:top-14 min-[1221px]:max-[1351px]:top-[60px]">
-        <div role="tablist" aria-label={title} className="mx-auto grid max-w-4xl grid-cols-3 px-1 sm:px-5">
+        <div
+          role="tablist"
+          aria-label={title}
+          className={cn(
+            "mx-auto grid px-1 sm:px-5",
+            tabs.length === 4
+              ? "max-w-6xl grid-cols-2 sm:grid-cols-4 max-sm:[&>button]:min-h-14 max-sm:[&>button]:py-2 max-sm:[&>button]:text-sm"
+              : "max-w-4xl grid-cols-3",
+          )}
+        >
           {tabs.map(({ id, label }, index) => (
             <button
               type="button"

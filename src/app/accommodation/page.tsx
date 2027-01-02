@@ -8,7 +8,7 @@ import { StaggerContainer, StaggerItem } from "@/components/ui/ScrollReveal";
 export const metadata: Metadata = {
   title: "Accommodation",
   description:
-    "Stay in Himalayan hotels, homestays with local families, traditional stone houses, camping tents, or luxury cottages in Munsiyari, Kumaon, Uttarakhand.",
+    "Stay in Himalayan hotels, homestays, traditional stone houses, camping tents, or luxury cottages in Munsiyari, Kumaon, Uttarakhand.",
   alternates: {
     canonical: "https://comet-himalayan-paradise.vercel.app/accommodation",
   },
@@ -48,9 +48,8 @@ const stays: {
     tagline: "Live as a local — genuinely",
     description: (
       <>
-        Stay with <Hl>warm Kumaoni families</Hl> in their homes. Share meals at
-        the family table, learn about daily mountain life, and form
-        friendships that last long after you leave.
+        Stay in a <Hl>traditional stone house</Hl>, enjoy home-cooked meals
+        and explore the rhythms of daily life in the mountains.
       </>
     ),
     image:
@@ -138,8 +137,8 @@ export default function AccommodationPage() {
             </p>
 
             <p className="mt-4 max-w-xl text-center text-xl font-bold leading-relaxed text-white/90 sm:mt-6 sm:text-2xl md:text-[28px]">
-  Don't just visit the Himalayas — live like you belong here.
-</p>
+              Don&apos;t just visit the Himalayas — live like you belong here.
+            </p>
           </div>
         </div>
       </section>

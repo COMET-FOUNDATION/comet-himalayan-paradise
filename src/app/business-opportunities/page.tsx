@@ -4,6 +4,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { Building2, Mountain, HeartPulse, GraduationCap, Leaf, Sparkles, Video, MapPin, Factory, Network, Megaphone, Users, Handshake, BriefcaseBusiness, TrendingUp, WalletCards, CheckCircle2, type LucideIcon } from "lucide-react";
 import { CollectionTabs } from "@/components/navigation/CollectionTabs";
+import { governance, groupOwnershipSteps, managedServices } from "@/data/groupOwnership";
 
 const title = "CHP Business Opportunities";
 export const metadata: Metadata = {
@@ -116,27 +117,19 @@ function ListCard({ heading, items, description }: { heading: string; items: rea
   );
 }
 
-const partnershipImages = {
-  business: "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/public/images/23208c14-1d7f-4885-bafb-052fca139bf4-chp-biz-partnership-under-500kb.webp",
-  growth: "https://gmnnifngyjjksorcziow.supabase.co/storage/v1/object/public/images/website-images/ef39ec48-1b22-4b32-9fb6-83caf51fa84e-chp-growth-partnership-header-under-500kb.webp",
-};
-
-function PanelHeading({ number, title: heading, tagline, intro, image }: { number: string; title: string; tagline?: string; intro: string; image: string }) {
+function PanelHeading({ number, title, tagline, intro }: {
+  number: string;
+  title: string;
+  tagline?: string;
+  intro?: string;
+}) {
   return (
-    <>
-      <div className="relative isolate flex min-h-[280px] w-full items-center justify-center overflow-hidden bg-emerald-950 px-5 py-12 text-center text-white sm:min-h-[400px] lg:min-h-[440px]">
-        <Image src={image} alt={heading} fill sizes="100vw" className="-z-20 object-cover object-center" />
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-b from-black/40 via-black/30 to-black/65" />
-        <div className="mx-auto max-w-4xl">
-          <span aria-hidden="true" className="inline-flex rounded-full border border-white/40 bg-black/20 px-4 py-1.5 font-semibold tracking-widest text-white">{number}.</span>
-          <h2 className="mt-4 font-serif text-3xl leading-tight text-white drop-shadow-md sm:text-5xl">{heading}</h2>
-          {tagline && <p className="mt-4 text-lg font-medium leading-relaxed text-white/95 drop-shadow-md sm:text-xl">{tagline}</p>}
-        </div>
-      </div>
-      <div className="bg-white px-5 py-10 text-center sm:px-8 sm:py-14">
-        <p className="mx-auto max-w-4xl text-base leading-8 text-stone-600">{intro}</p>
-      </div>
-    </>
+    <div className="mx-auto max-w-4xl text-center">
+      <span aria-hidden="true" className="inline-flex rounded-full border border-emerald-900/15 bg-emerald-900/5 px-4 py-1.5 font-semibold tracking-widest text-emerald-950">{number}.</span>
+      <h2 className="mt-4 text-balance font-serif text-3xl leading-tight text-emerald-950 sm:text-4xl">{title}</h2>
+      {tagline && <p className="mt-4 text-balance text-lg font-medium text-emerald-900">{tagline}</p>}
+      {intro && <p className="mt-5 text-pretty leading-8 text-stone-600">{intro}</p>}
+    </div>
   );
 }
 
@@ -418,10 +411,7 @@ const investmentPlan = {
 function PlotInvestmentPlan() {
   return (
     <section className={panelClass}>
-      <div className="mx-auto max-w-3xl text-center">
-        <span aria-hidden="true" className="inline-flex rounded-full border border-emerald-900/15 bg-emerald-900/5 px-4 py-1.5 font-semibold tracking-widest text-emerald-950">03.</span>
-        <h2 className="mt-4 font-serif text-3xl leading-tight text-emerald-950 sm:text-4xl">CHP Himalayan Paradise Plot Investment Plans</h2>
-      </div>
+      <PanelHeading number="03" title="CHP Himalayan Paradise Plot Investment Plans" />
       <section className="mt-10">
         <ListCard heading="Applicable Projects" description="CHP Dream Spaces, themed communities Built Around Shared Passions, Interests & Lifestyles. Projects covered in this investment plan" items={investmentPlan.projects} />
       </section>
@@ -545,34 +535,80 @@ function PartnershipGrid({ heading, items, icons, description }: { heading: stri
   );
 }
 
+function GroupOwnershipPlan() {
+  return (
+    <section className={panelClass}>
+      <PanelHeading
+        number="04"
+        title="Group Ownership Model"
+        intro="Friends, families or colleagues can own a Himalayan cottage together. The group shares the cost of the land and construction, agrees on a holiday schedule and leaves day-to-day management to CHP."
+      />
+      <div className="mt-10 grid items-start gap-6 lg:grid-cols-[3fr_2fr]">
+        <section className="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
+          <h3 className="font-serif text-2xl leading-tight text-emerald-950 sm:text-3xl">How group ownership works</h3>
+          <ol className="mt-7">
+            {groupOwnershipSteps.map(({ title, desc }, index) => (
+              <li key={title} className="relative flex gap-4 pb-6 last:pb-0 before:absolute before:inset-y-0 before:left-4 before:w-px before:bg-emerald-900/15 last:before:hidden">
+                <span aria-hidden="true" className="relative grid size-8 shrink-0 place-items-center rounded-full bg-emerald-950 text-sm font-semibold text-white">
+                  {index + 1}
+                </span>
+                <div>
+                  <h4 className="pt-1 font-semibold text-emerald-950">{title}</h4>
+                  <p className="mt-1 leading-relaxed text-stone-600">{desc}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+        <div className="space-y-6">
+          <ListCard heading="What CHP manages" items={managedServices} />
+          <ListCard heading="Group governance" items={governance} />
+        </div>
+      </div>
+      <div className="mt-10 flex flex-wrap items-center justify-center gap-4 text-center text-sm font-semibold">
+        <Link href="/group-ownership-model" className="rounded-full border border-emerald-900/30 px-6 py-3 text-emerald-950 hover:bg-emerald-50">
+          View the full ownership model
+        </Link>
+        <Link href="/contact" className="rounded-full bg-emerald-950 px-6 py-3 text-white hover:bg-emerald-800">
+          Enquire about group ownership
+        </Link>
+      </div>
+    </section>
+  );
+}
+
 const tabs = [
   {
     id: "partners", label: "CHP Business Partnership",
-    content: <>
-      <PanelHeading number="01" title="CHP Business Partnership" intro={copy.part.intro} image={partnershipImages.business} />
+    content: (
       <section className={panelClass}>
-      <PartnershipGrid heading="Business Areas" items={copy.part.areas} icons={[Building2, Building2, Mountain, HeartPulse, GraduationCap, Leaf, Sparkles, Video]} />
-      <PartnershipGrid heading="What CHP Brings to the Partnership" items={copy.part.brings} icons={[MapPin, Factory, Network, Megaphone, Users, Handshake]} />
-      <PartnershipGrid heading="Key advantages to CHP business partners" items={copy.part.advantages} description={copy.part.advantagesIntro} icons={[MapPin, Network, Building2, Users, Megaphone, Handshake, BriefcaseBusiness, TrendingUp, CheckCircle2]} />
-      <Closing heading={copy.part.closing} cta={copy.part.cta} />
+        <PanelHeading number="01" title="CHP Business Partnership" intro={copy.part.intro} />
+        <PartnershipGrid heading="Business Areas" items={copy.part.areas} icons={[Building2, Building2, Mountain, HeartPulse, GraduationCap, Leaf, Sparkles, Video]} />
+        <PartnershipGrid heading="What CHP Brings to the Partnership" items={copy.part.brings} icons={[MapPin, Factory, Network, Megaphone, Users, Handshake]} />
+        <PartnershipGrid heading="Key advantages to CHP business partners" items={copy.part.advantages} description={copy.part.advantagesIntro} icons={[MapPin, Network, Building2, Users, Megaphone, Handshake, BriefcaseBusiness, TrendingUp, CheckCircle2]} />
+        <Closing heading={copy.part.closing} cta={copy.part.cta} />
       </section>
-    </>,
+    ),
   },
   {
     id: "growth", label: "CHP Growth Partnership",
-    content: <>
-      <PanelHeading number="02" title="CHP Growth Partnership" tagline={copy.growth.tagline} intro={copy.growth.intro} image={partnershipImages.growth} />
+    content: (
       <section className={panelClass}>
-      <PartnershipGrid heading="How You Can Contribute" items={copy.growth.contribute} icons={[Megaphone, Users, Handshake, Building2, Mountain, Sparkles, TrendingUp]} />
-      <PartnershipGrid heading="Growth Partner Benefits" items={copy.growth.benefits} icons={[Megaphone, WalletCards, TrendingUp, CheckCircle2, Mountain, Sparkles, Handshake]} />
-      <p className="mx-auto mt-8 max-w-3xl text-center leading-7 text-stone-600">{copy.growth.terms}</p>
-      <Closing heading={copy.growth.closing} cta={copy.growth.cta} />
+        <PanelHeading number="02" title="CHP Growth Partnership" tagline={copy.growth.tagline} intro={copy.growth.intro} />
+        <PartnershipGrid heading="How You Can Contribute" items={copy.growth.contribute} icons={[Megaphone, Users, Handshake, Building2, Mountain, Sparkles, TrendingUp]} />
+        <PartnershipGrid heading="Growth Partner Benefits" items={copy.growth.benefits} icons={[Megaphone, WalletCards, TrendingUp, CheckCircle2, Mountain, Sparkles, Handshake]} />
+        <p className="mx-auto mt-8 max-w-3xl text-center leading-7 text-stone-600">{copy.growth.terms}</p>
+        <Closing heading={copy.growth.closing} cta={copy.growth.cta} />
       </section>
-    </>,
+    ),
   },
   {
     id: "plot", label: "CHP Plot-Based Investment",
     content: <PlotInvestmentPlan />,
+  },
+  {
+    id: "group-ownership", label: "Group Ownership Model",
+    content: <GroupOwnershipPlan />,
   },
 ];
 
@@ -593,7 +629,7 @@ export default async function BusinessOpportunitiesPage() {
           <h2 className="font-serif text-3xl text-emerald-950 sm:text-4xl">{copy.intro.sub}</h2>
           <p className="mt-5 leading-8 text-stone-600">{copy.intro.body}</p>
           <p className="mt-6 font-semibold text-emerald-950">{copy.intro.closing}</p>
-          <p className="mt-9 text-xs font-bold tracking-[0.19em] text-[#a3572b]">THREE WAYS TO PARTNER WITH CHP</p>
+          <p className="mt-9 text-xs font-bold tracking-[0.19em] text-[#a3572b]">FOUR WAYS TO PARTNER WITH CHP</p>
         </div>
       </section>
       <CollectionTabs title={title} tabs={tabs} />
