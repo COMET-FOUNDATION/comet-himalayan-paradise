@@ -77,7 +77,7 @@ export function ExperiencesSection() {
         >
           {experiences.slice(0, 3).map((exp) => (
             <StaggerItem key={exp.title}>
-              <Link href={exp.href} className="group block">
+              <Link href={exp.href} className="group block text-[#0000ee]">
                 <motion.article
                   whileHover={{ y: -3 }}
                   transition={{ duration: 0.2 }}
@@ -108,7 +108,7 @@ export function ExperiencesSection() {
                       {exp.description}
                     </p>
 
-                    <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-orange-600 group-hover:gap-2.5 transition-all duration-200">
+                    <span className="inline-flex items-center gap-1.5 text-sm font-semibold group-hover:gap-2.5 transition-all duration-200">
                       Explore
                       <ArrowRight className="w-3.5 h-3.5" />
                     </span>
