@@ -1,8 +1,9 @@
-import { previewFeedback } from "@/lib/previewFeedback";
+import { isLiveSite } from "@/lib/liveSite";
+import { guestFeedback } from "@/lib/guestFeedback";
 import { readLimitedBody } from "@/lib/readLimitedBody";
 
 export async function POST(request: Request) {
-  if (process.env.CHP_FEEDBACK_PREVIEW !== "true") return new Response(null, { status: 404 });
+  if (!(await isLiveSite())) return new Response(null, { status: 404 });
   if (request.headers.get("sec-fetch-site") === "cross-site" ||
       request.headers.get("content-type")?.split(";")[0].trim() !== "application/json") {
     return Response.json({ error: "Use the feedback form on this page." }, { status: 400 });
@@ -10,7 +11,7 @@ export async function POST(request: Request) {
   try {
     const body = await readLimitedBody(request, 14000);
     if (body === null) return Response.json({ error: "Your message is too long." }, { status: 413 });
-    const response = await previewFeedback("submit", body);
+    const response = await guestFeedback("submit", body);
     const result = await response.json();
     if (response.ok && typeof result.reference === "string" && result.reference) {
       return Response.json({ reference: result.reference }, { status: 201 });

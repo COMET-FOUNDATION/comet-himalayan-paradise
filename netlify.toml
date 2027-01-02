@@ -1,0 +1,21 @@
+# Netlify hosts redirects only. The Next.js app and staff tools run on the live domain.
+[build]
+  base = "netlify-redirect"
+  publish = "public"
+  command = "echo 'Using static CHP redirects'"
+
+[build.environment]
+  NETLIFY_NEXT_PLUGIN_SKIP = "true"
+
+# Do not forward form bodies from old tabs or publish an API here.
+[[redirects]]
+  from = "/api/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/*"
+  to = "https://www.thehimalayancamp.com/:splat"
+  status = 302
+  force = true

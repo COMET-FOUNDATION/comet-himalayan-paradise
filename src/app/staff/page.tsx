@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { notFound } from "next/navigation";
+import { isLiveSite } from "@/lib/liveSite";
 import { cookies } from "next/headers";
 import { LockKeyhole, ChevronDown, House, TentTree, Mountain, MapPinned } from "lucide-react";
 import { lock, unlock } from "./actions";
@@ -32,9 +34,9 @@ const notices: Record<string,string> = { denied:"That access code didn’t match
 const button = "rounded-lg bg-emerald-900 px-5 py-2.5 font-semibold text-white hover:bg-emerald-800";
 function pageUrl(category: string, page: number) { return "/staff?" + new URLSearchParams({ category, page:String(page) }); }
 export default async function Panel({searchParams}:{searchParams:Promise<{notice?:string;page?:string;category?:string;view?:string}>}) {
+  if (!(await isLiveSite())) notFound();
   const params = await searchParams;
-  const feedbackPreview = process.env.CHP_FEEDBACK_PREVIEW === "true";
-  const openFeedback = feedbackPreview && params.view === "feedback";
+  const openFeedback = params.view === "feedback";
   const page = Math.min(100000000, Math.max(1, Math.floor(Number(params.page) || 1)));
   const category = typeof params.category === "string" ? params.category.slice(0,80) : "";
   const selected = bookings.find(item => item.id === category);
@@ -53,11 +55,9 @@ export default async function Panel({searchParams}:{searchParams:Promise<{notice
     {notice && <p role="alert" className="text-sm text-red-700">{notice}</p>}<button className={button}>Open panel</button></form></section></main>;
   return <main className="min-h-screen bg-slate-50 px-4 pb-20 pt-32 text-slate-900"><div className="mx-auto max-w-5xl">
     <header className="flex flex-wrap items-center justify-between gap-4"><div><h1 className="text-3xl font-semibold">Admin Panel</h1><p className="mt-1 text-slate-600">Customer enquiries and booking requests</p></div><form action={lock}><button className="rounded-lg border bg-white px-4 py-2">Lock panel</button></form></header>
-    {feedbackPreview && (
-      <Link href="/staff/feedback" className="mt-6 flex items-center justify-between rounded-xl border border-emerald-900/15 bg-emerald-50 p-4 font-semibold text-chp-forest hover:bg-emerald-100">
-        Guest feedback <span className="text-sm">View messages →</span>
-      </Link>
-    )}
+    <Link href="/staff/feedback" className="mt-6 flex items-center justify-between rounded-xl border border-emerald-900/15 bg-emerald-50 p-4 font-semibold text-chp-forest hover:bg-emerald-100">
+      Guest feedback <span className="text-sm">View messages →</span>
+    </Link>
     <nav aria-label="Booking categories" className="mt-7 grid grid-cols-2 gap-3 md:grid-cols-4">
       {bookings.map(({ id, title, icon: Icon }) => (
         <Link key={id} href={pageUrl(id, 1)} aria-current={id === category ? "page" : undefined}

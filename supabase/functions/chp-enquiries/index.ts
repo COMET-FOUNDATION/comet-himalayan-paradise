@@ -14,6 +14,10 @@ const handlers = {
 
 Deno.serve(async (request) => {
   if (request.method !== "POST") return failure("Use POST.", 405);
+  // Old Netlify copies predate this site marker. Keep validation and storage off for them.
+  if (request.headers.get("X-CHP-Site") !== "www.thehimalayancamp.com") {
+    return failure("Please submit your request on www.thehimalayancamp.com.", 403);
+  }
   const route = new URL(request.url).pathname.split("/").pop() || "";
   if (!Object.hasOwn(handlers, route)) return failure("Unknown form route.", 404);
   const handler = handlers[route as keyof typeof handlers];

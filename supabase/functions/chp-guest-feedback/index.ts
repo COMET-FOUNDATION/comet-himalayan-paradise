@@ -3,10 +3,10 @@ import { readLimitedBody } from "../../../src/lib/readLimitedBody.ts";
 const rest = Deno.env.get("SUPABASE_URL") + "/rest/v1/";
 const service = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const anon = Deno.env.get("SUPABASE_ANON_KEY")!;
-const table = rest + "chp_preview_guest_feedback";
+const table = rest + "chp_guest_feedback";
 const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i;
 const headers = (key: string) => ({
-  apikey: key, Authorization: "Bearer " + key, "Content-Type": "application/json",
+  "X-CHP-Site": "www.thehimalayancamp.com", apikey: key, Authorization: "Bearer " + key, "Content-Type": "application/json",
 });
 function reply(data: object, status = 200) {
   return Response.json(data, { status, headers: { "Cache-Control": "no-store" } });
@@ -20,7 +20,7 @@ async function inbox({ ticket, page }: Record<string, unknown>) {
   // Validate the existing staff session on every request. Never return booking data here.
   const session = await fetch(rest + "rpc/chp_panel_feed", {
     method: "POST", headers: headers(anon),
-    body: JSON.stringify({ ticket, page_number: 1, category: "preview-guest-feedback" }),
+    body: JSON.stringify({ ticket, page_number: 1, category: "guest-feedback" }),
     signal: AbortSignal.timeout(5000),
   });
   if (!session.ok) return fail("Could not check the staff session.", 503);
@@ -76,6 +76,9 @@ async function submit(fields: Record<string, unknown>) {
 
 Deno.serve(async (request) => {
   if (request.method !== "POST") return fail("Use POST.", 405);
+  if (request.headers.get("X-CHP-Site") !== "www.thehimalayancamp.com") {
+    return fail("Use the live CHP website.", 403);
+  }
   const route = new URL(request.url).pathname.split("/").pop();
   if (route !== "submit" && route !== "staff") return fail("Unknown route.", 404);
   try {
