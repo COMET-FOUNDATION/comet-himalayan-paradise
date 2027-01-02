@@ -1,3 +1,4 @@
+import { isLiveSite, siteHeaders } from "./liveSite";
 import { readLimitedBody } from "./readLimitedBody";
 
 import { projectUrl, anonKey } from "./chpSupabase";
@@ -11,10 +12,14 @@ export async function forwardEnquiry(request: Request, route: string, maxBytes: 
 }
 
 export async function saveEnquiryBody(body: string, route: string) {
+  if (!(await isLiveSite())) {
+    const message = "Please submit your request on www.thehimalayancamp.com.";
+    return Response.json({ error: message, message }, { status: 403 });
+  }
   try {
     const upstream = await fetch(endpoint + "/" + route, {
       method: "POST",
-      headers: { Authorization: "Bearer " + anonKey, "Content-Type": "application/json" },
+      headers: { ...siteHeaders, Authorization: "Bearer " + anonKey, "Content-Type": "application/json" },
       body, cache: "no-store", signal: AbortSignal.timeout(15000),
     });
     const result = await upstream.json();

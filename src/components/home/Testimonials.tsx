@@ -78,7 +78,7 @@ export function Testimonials() {
             Show All
             <ArrowRight className="w-4 h-4" />
           </Link>
-          {process.env.CHP_FEEDBACK_PREVIEW === "true" && <GuestFeedback />}
+          {process.env.CHP_LIVE_SITE === "true" && <GuestFeedback />}
         </div>
       </div>
     </section>

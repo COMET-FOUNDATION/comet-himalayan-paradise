@@ -8,11 +8,11 @@ const supabaseHostname = process.env.NEXT_PUBLIC_SUPABASE_URL
 const supabaseAssetHostname = "gmnnifngyjjksorcziow.supabase.co";
 
 const nextConfig: NextConfig = {
-  // Netlify exposes the deploy context at build time. Preview camp requests
-  // run the same validation without writing to the shared bookings database.
   env: {
-    CHP_FEEDBACK_PREVIEW: String(process.env.CONTEXT === "deploy-preview" ||
-      process.env.CONTEXT === "branch-deploy"),
+    // Netlify publishes only redirects. Exclude other test deployments as well.
+    CHP_LIVE_SITE: String(process.env.NETLIFY !== "true" &&
+      process.env.CONTEXT !== "deploy-preview" && process.env.CONTEXT !== "branch-deploy" &&
+      process.env.VERCEL_ENV !== "preview" && process.env.VERCEL_GIT_REPO_OWNER?.toLowerCase() !== "x3samm"),
     CHP_CAMP_PREVIEW: String(process.env.CONTEXT === "deploy-preview" ||
       process.env.CONTEXT === "branch-deploy" || process.env.VERCEL_ENV === "preview"),
   },

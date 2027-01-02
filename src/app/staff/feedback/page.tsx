@@ -2,7 +2,8 @@ import Link from "next/link";
 import { cookies } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 import { ArrowLeft, MessageSquareText } from "lucide-react";
-import { previewFeedback } from "@/lib/previewFeedback";
+import { isLiveSite } from "@/lib/liveSite";
+import { guestFeedback } from "@/lib/guestFeedback";
 import { lock } from "../actions";
 
 export const metadata = { title: "Guest feedback", robots: { index: false, follow: false } };
@@ -22,7 +23,7 @@ const stamp = new Intl.DateTimeFormat("en-IN", {
 
 async function readInbox(ticket: string, page: number): Promise<Inbox | "expired" | null> {
   try {
-    const response = await previewFeedback("staff", JSON.stringify({ ticket, page }));
+    const response = await guestFeedback("staff", JSON.stringify({ ticket, page }));
     if (response.status === 401) return "expired";
     if (!response.ok) return null;
     const result = await response.json();
@@ -35,7 +36,7 @@ async function readInbox(ticket: string, page: number): Promise<Inbox | "expired
 export default async function GuestFeedbackInbox({ searchParams }: {
   searchParams: Promise<{ page?: string }>;
 }) {
-  if (process.env.CHP_FEEDBACK_PREVIEW !== "true") notFound();
+  if (!(await isLiveSite())) notFound();
   const ticket = (await cookies()).get("chp_panel")?.value;
   if (!ticket) redirect("/staff?view=feedback");
   const number = Number((await searchParams).page);
@@ -52,7 +53,7 @@ export default async function GuestFeedbackInbox({ searchParams }: {
         <form action={lock}><button className="rounded-lg border bg-white px-4 py-2">Lock panel</button></form>
       </div>
       <h1 className="mt-8 text-3xl font-bold text-chp-forest">Guest feedback</h1>
-      <p className="mt-2 text-sm text-stone-600">Private messages from the homepage preview. Times are in IST.</p>
+      <p className="mt-2 text-sm text-stone-600">Private messages from the CHP homepage. Times are in IST.</p>
       <div className="mt-6 space-y-4">
         {!inbox ? (
           <p role="alert">Feedback is temporarily unavailable. Please reload this page.</p>
