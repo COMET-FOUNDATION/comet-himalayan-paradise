@@ -39,7 +39,7 @@ export function DreamLocations() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`Location ${number} – Watch the 360° drone video on YouTube (opens in a new tab)`}
-                className="group block rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-900"
+                className="group block rounded-xl text-[#0000ee] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current"
               >
                 <Image
                   src={`/images/dream-locations/location-${String(number).padStart(2, "0")}.webp`}
@@ -49,7 +49,7 @@ export function DreamLocations() {
                   sizes="(min-width: 1280px) 286px, (min-width: 1024px) 23vw, (min-width: 640px) 31vw, 47vw"
                   className="aspect-video w-full rounded-xl bg-stone-100 object-contain shadow-sm transition-shadow group-hover:shadow-md"
                 />
-                <span className="mt-2 flex items-center justify-between gap-1 px-1 text-sm font-semibold text-[#173f32] group-hover:underline group-hover:underline-offset-4 sm:text-base">
+                <span className="mt-2 flex items-center justify-between gap-1 px-1 text-sm font-semibold group-hover:underline group-hover:underline-offset-4 sm:text-base">
                   Location {number}
                   <ArrowUpRight size={17} aria-hidden="true" />
                 </span>

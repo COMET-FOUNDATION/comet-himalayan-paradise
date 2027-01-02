@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
 import { Marquee } from "@/components/home/Marquee";
 import { Hero } from "@/components/home/Hero";
-import { DreamLocations } from "@/components/home/DreamLocations";
-import { WhyCHP } from "@/components/home/WhyCHP";
 import { ExperiencesSection } from "@/components/home/ExperiencesSection";
 import { PopularTreks } from "@/components/home/PopularTreks";
-import { StatsSection } from "@/components/home/StatsSection";
 import { CHPFacilities } from "@/components/home/CHPFacilities";
 import { PurposeDrivenSpace } from "@/components/home/PurposeDrivenSpace";
 import { CHPGatewaysSection } from "@/components/home/CHPGatewaysSection";
-import { GallerySection } from "@/components/home/GallerySection";
 import { Testimonials } from "@/components/home/Testimonials";
+import { StatsSection } from "@/components/home/StatsSection";
+import { GallerySection } from "@/components/home/GallerySection";
+import { WhyCHP } from "@/components/home/WhyCHP";
+import { DreamLocations } from "@/components/home/DreamLocations";
 
 export const metadata: Metadata = {
   title: {
@@ -26,9 +26,7 @@ export default function HomePage() {
     <>
       <Marquee />
       <Hero />
-      <DreamLocations />
-      <div className="[&>section:nth-child(odd)]:bg-stone-50 [&>section:nth-child(even)]:bg-white">
-        <WhyCHP />
+      <div className="[&>section:nth-child(odd)]:bg-white [&>section:nth-child(even)]:bg-stone-50">
         <ExperiencesSection />
         <PopularTreks />
         <CHPFacilities />
@@ -37,8 +35,9 @@ export default function HomePage() {
         <Testimonials />
         <StatsSection />
         <GallerySection />
+        <WhyCHP />
+        <DreamLocations />
       </div>
-     
     </>
   );
 }

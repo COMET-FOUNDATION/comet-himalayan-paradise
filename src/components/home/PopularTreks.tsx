@@ -34,7 +34,7 @@ export function PopularTreks() {
             <StaggerItem key={trek.id}>
               <TrekCard
                 trek={{ ...trek, image: homeImage(trek.image) }}
-                className="h-full"
+                className="h-full [&_a]:text-[#0000ee]!"
               />
             </StaggerItem>
           ))}
